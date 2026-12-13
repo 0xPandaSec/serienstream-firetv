@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         SerienStream – Keine Popups / Popunders / Extra-Tabs
 // @namespace    https://github.com/0xPandaSec/serienstream-firetv
-// @version      1.2
-// @description  Killt Popups/Popunders auf serienstream.to UND im Player (allisonargueworker/voe/dood) + Push-Prompt
+// @version      1.3
+// @description  Dynamische Popup-Blockierung (keine Domainliste): alles Fremde wird kassiert, auch wenn serienstream die Ad-Domains rotiert
 // @author       0xPandaSec
 // @match        *://serienstream.to/*
 // @match        *://*.serienstream.to/*
@@ -33,50 +33,47 @@
 
     // unsafeWindow = echtes Seitenfenster (Tampermonkey-Sandbox umgehen)
     var W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
-    var IS_SERIEN = /(^|\.)serienstream\.(to|cx|ro|ms)$/.test(location.hostname);
+    var SERIEN_RE = /(^|\.)serienstream\.(to|cx|ro|ms)$/;
+    var IS_SERIEN = SERIEN_RE.test(location.hostname);
     var TAG = '[SS]';
-
-    // Ad-/Popunder-Netzwerke + bekannte Redirect-Landungen
-    var AD_HOSTS = [
-        'llvpn.com', 'ueuee.com', 'adbmi.com', 'hilltopads.net', 'popcash.net',
-        'exoclick.com', 'propellerpops.com', 'adcash.com', 'clickadu.com',
-        'coin-have.com', 'crypto-loot.com', 'webminepool.com', 'adnxs.com',
-        'doubleclick.net', 'googlesyndication.com', 'periodpennavigation.com',
-        'ablelaunchshorts.com'
-    ];
 
     function hostnameOf(url) {
         try { return new URL(url, location.href).hostname.toLowerCase(); } catch (e) { return ''; }
-    }
-
-    function isAdHost(url) {
-        var h = hostnameOf(url);
-        if (!h) return false;
-        for (var i = 0; i < AD_HOSTS.length; i++) {
-            if (h === AD_HOSTS[i] || h.slice(-(AD_HOSTS[i].length + 1)) === '.' + AD_HOSTS[i]) return true;
-        }
-        return false;
-    }
-
-    function isSerienUrl(url) {
-        var h = hostnameOf(url);
-        return /(^|\.)serienstream\.(to|cx|ro|ms)$/.test(h);
     }
 
     function log(msg) {
         try { console.log(TAG, msg); } catch (e) { }
     }
 
-    // --- window.open-Hook: hart verankern, damit die Seite ihn nicht zurueckschreiben kann ---
+    /**
+     * DYNAMISCHE REGEL (statt statischer Domainliste):
+     *  - Player-Frame (voe/dood/allisonargueworker/…): ALLES kassieren.
+     *    Der Player braucht nie ein Popup — der Popunder sitzt genau hier.
+     *  - Serienstream-Frame: nur serienstream-Origin + relative Ziele gehen
+     *    im selben Tab weiter; JEDE fremde Domain (neu oder alt) wird kassiert.
+     * =>Wenn serienstream die Ad-Domains rotiert, greift die Regel automatisch.
+     */
+    function decide(url) {
+        if (!IS_SERIEN) return 'kill';
+        var h = hostnameOf(url);
+        if (!h) return 'nav';
+        if (SERIEN_RE.test(h)) return 'nav';
+        return 'kill';
+    }
+
     var openKiller = function (url) {
-        log('window.open kassiert: ' + url);
-        if (url && !IS_SERIEN && isSerienUrl(url)) {
+        var action = decide(url);
+        if (action === 'nav') {
             try { location.href = url; } catch (e) { }
+            log('window.open im selben Tab: ' + url);
+        } else {
+            log('window.open GEBLOCKT (fremde/unbekannte Domain): ' + url);
         }
         return null;
     };
 
     function patch() {
+        // window.open hart verankern (Seite kann den Hook nicht zurueckschreiben)
         try {
             Object.defineProperty(W, 'open', {
                 value: openKiller, writable: false, configurable: false
@@ -100,7 +97,7 @@
     document.addEventListener('DOMContentLoaded', patch);
     window.addEventListener('load', patch);
 
-    // Re-Assertion: falls etwas window.open doch umschreibt, zurueckholen (~45s lang)
+    // Re-Assertion: falls etwas window.open doch umschreibt, zurueckholen (~45s)
     var reAssertions = 0;
     var iv = setInterval(function () {
         reAssertions++;
@@ -114,9 +111,12 @@
         if (reAssertions > 60) clearInterval(iv);
     }, 750);
 
-    // --- Klick-Intercept: target=_blank ---
-    // Serienstream-Seite: Ad-Ziele kassieren, normale Links im selben Tab oeffnen.
-    // Player-Iframe: ALLES kassieren (kein iframe-eigene Navigation, die den Player braeuchte).
+    /**
+     * Klick-Intercept: target=_blank.
+     * Serienstream: immer im selben Tab (keine Extra-Tabs, Links bleiben nutzbar).
+     * Player-Frame: kassieren (keine Navigation — wuerde den Player ersetzen).
+     * Strg/Meta/Mittelklick bleiben dem Nutzer ueberlassen (bewusster neuer Tab).
+     */
     document.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.button !== 0) return;
         var t = e.target;
@@ -126,22 +126,27 @@
         if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
         if ((a.getAttribute('target') || '').toLowerCase() !== '_blank') return;
         e.preventDefault();
-        log('_blank-Klick abgefangen: ' + href);
-        if (!IS_SERIEN) return;
-        if (isAdHost(href)) return;
-        try { location.href = href; } catch (err) { }
+        if (IS_SERIEN) {
+            log('_blank im selben Tab geoffnet: ' + href);
+            try { location.href = href; } catch (err) { }
+        } else {
+            log('_blank im Player-Frame GEBLOCKT: ' + href);
+        }
     }, true);
 
-    // --- Formulare mit target=_blank ---
+    // Formulare mit target=_blank: gleiche Regel
     document.addEventListener('submit', function (e) {
         var f = e.target;
         if (f && (f.getAttribute('target') || '').toLowerCase() === '_blank') {
             e.preventDefault();
-            log('Formular-Submit (target=_blank) kassiert');
+            log('Formular-Submit (target=_blank) ' + (IS_SERIEN ? 'im selben Tab' : 'GEBLOCKT (Player-Frame)'));
         }
     }, true);
 
-    // --- Spaeter per JS eingefuegte Ad-Links (_blank) neutralisieren ---
+    /**
+     * Spaeter per JS eingefuegte target=_blank-Links neutralisieren —
+     * ohne Liste: ALLEN Ankern wird target=_blank abgenommen (dynamisch).
+     */
     var mo = new MutationObserver(function (records) {
         for (var i = 0; i < records.length; i++) {
             var added = records[i].addedNodes;
@@ -155,10 +160,8 @@
                 }
                 for (var k = 0; k < list.length; k++) {
                     var la = list[k];
-                    if ((la.getAttribute('target') || '') === '_blank' &&
-                        isAdHost(la.getAttribute('href') || '')) {
+                    if ((la.getAttribute('target') || '') === '_blank') {
                         la.removeAttribute('target');
-                        la.removeAttribute('href');
                     }
                 }
             }
@@ -174,5 +177,6 @@
     startObserver();
     document.addEventListener('DOMContentLoaded', startObserver);
 
-    log('aktiv auf ' + location.hostname + (IS_SERIEN ? ' (Serienstream)' : ' (Player/Frame)'));
+    log('aktiv (dynamische Regel, keine Domainliste) auf ' + location.hostname +
+        (IS_SERIEN ? ' [Serienstream]' : ' [Player-Frame]'));
 })();

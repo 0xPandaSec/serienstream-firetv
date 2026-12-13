@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
     /** Öffentliches GitHub-Repo für den Update-Check (Releases mit APK). */
     private static final String GITHUB_REPO = "0xPandaSec/serienstream-firetv";
     /** Installierte Version – muss zu android:versionCode im Manifest passen. */
-    private static final int CURRENT_VERSION_CODE = 6;
+    private static final int CURRENT_VERSION_CODE = 7;
 
     /** Eingebaute Blockliste (Domains, Subdomains werden automatisch mit erfasst). */
     private static final List<String> BUILTIN_BLOCKED = Arrays.asList(
@@ -289,6 +289,8 @@ public class MainActivity extends Activity {
         root = new FrameLayout(this);
 
         webView = new WebView(this);
+        // Remote-Debugging erlauben (CDP via "adb forward") – fuer Tests/Fehlersuche
+        webView.setWebContentsDebuggingEnabled(true);
         webView.setLayoutParams(new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         webView.setFocusable(true);
