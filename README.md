@@ -132,6 +132,23 @@ Format: eine Domain pro Zeile (`#` = Kommentar). Subdomains werden automatisch
 mit blockiert. **Nicht** die Player-Domains blockieren (voe.sx, voe.st,
 dood.stream, dood.so, serienstream.to selbst …), sonst läuft kein Video.
 
+## PC-Browser: Popups an serienstream.to blockieren
+
+Die Seite öffnet beim Play-Klick neue Tabs (Popunder-Netzwerke). Dieselbe Logik
+wie in der App gibt es als Userskript für den PC: `pc/serienstream-ohne-popups.user.js`
+
+1. **Tampermonkey** (oder Violentmonkey) installieren – Chrome: Web Store,
+   Edge: Edge Add-ons, Firefox: addons.mozilla.org
+2. Tampermonkey → neues Skript → Inhalt der Datei einfügen → speichern
+3. serienstream.to neu laden
+
+Das Skript kassiert `window.open` (keine Ad-Tabs), verschluckt `target=_blank`-Ad-Links
+und lehnt den Push-Benachrichtigungs-Prompt ab. Strg/⌘-Klick bleibt erlaubt
+(= bewusst neuer Tab).
+
+Ergänzend netzwerkweit: die drei Popunder-Domains `llvpn.com`, `ueuee.com`,
+`adbmi.com` in die Pi-hole-Blockliste eintragen (Vorschlag in `pihole-blocklist.txt`).
+
 ## Neu bauen (nach Änderungen am Code)
 
 ```powershell
