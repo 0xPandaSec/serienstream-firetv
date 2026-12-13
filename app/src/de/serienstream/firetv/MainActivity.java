@@ -85,13 +85,15 @@ public class MainActivity extends Activity {
     /** Öffentliches GitHub-Repo für den Update-Check (Releases mit APK). */
     private static final String GITHUB_REPO = "0xPandaSec/serienstream-firetv";
     /** Installierte Version – muss zu android:versionCode im Manifest passen. */
-    private static final int CURRENT_VERSION_CODE = 5;
+    private static final int CURRENT_VERSION_CODE = 6;
 
     /** Eingebaute Blockliste (Domains, Subdomains werden automatisch mit erfasst). */
     private static final List<String> BUILTIN_BLOCKED = Arrays.asList(
             // SerienStream-Popunder/Ad-Netzwerke ( Stand: Dez 2026 )
             "llvpn.com",
             "ueuee.com",
+            "ablelaunchshorts.com",
+            "periodpennavigation.com",
             // Defensive: gängige Ad-/Tracker-/Push-Netzwerke
             "doubleclick.net",
             "2mdn.net",
