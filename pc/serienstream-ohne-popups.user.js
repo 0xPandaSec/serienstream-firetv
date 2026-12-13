@@ -1,11 +1,29 @@
 // ==UserScript==
 // @name         SerienStream – Keine Popups / Popunders / Extra-Tabs
 // @namespace    https://github.com/0xPandaSec/serienstream-firetv
-// @version      1.0
-// @description  Killt auf serienstream.to alle window.open-Popups, target=_blank-Ad-Links und den Push-Prompt (gleiche Logik wie die Fire-TV-App)
+// @version      1.1
+// @description  Killt Popups/Popunders auf serienstream.to UND im Player (allisonargueworker/voe/dood) + Push-Prompt
 // @author       0xPandaSec
 // @match        *://serienstream.to/*
 // @match        *://*.serienstream.to/*
+// @match        *://serienstream.cx/*
+// @match        *://*.serienstream.cx/*
+// @match        *://serienstream.ro/*
+// @match        *://*.serienstream.ro/*
+// @match        *://allisonargueworker.com/*
+// @match        *://*.allisonargueworker.com/*
+// @match        *://voe.sx/*
+// @match        *://*.voe.sx/*
+// @match        *://voe.st/*
+// @match        *://voe.su/*
+// @match        *://voe.wf/*
+// @match        *://dood.stream/*
+// @match        *://*.dood.stream/*
+// @match        *://dood.so/*
+// @match        *://*.dood.so/*
+// @match        *://dood.wf/*
+// @match        *://dood.sh/*
+// @match        *://dood.press/*
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
@@ -13,12 +31,17 @@
 (function () {
     'use strict';
 
-    // Ad-/Popunder-Netzwerke (identisch mit pihole-blocklist.txt + App-AD_JS)
+    // unsafeWindow = echtes Seitenfenster (Tampermonkey-Sandbox umgehen)
+    var W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
+    var IS_SERIEN = /(^|\.)serienstream\.(to|cx|ro|ms)$/.test(location.hostname);
+    var TAG = '[SS]';
+
+    // Ad-/Popunder-Netzwerke + bekannte Redirect-Landungen
     var AD_HOSTS = [
         'llvpn.com', 'ueuee.com', 'adbmi.com', 'hilltopads.net', 'popcash.net',
         'exoclick.com', 'propellerpops.com', 'adcash.com', 'clickadu.com',
         'coin-have.com', 'crypto-loot.com', 'webminepool.com', 'adnxs.com',
-        'doubleclick.net', 'googlesyndication.com'
+        'doubleclick.net', 'googlesyndication.com', 'periodpennavigation.com'
     ];
 
     function hostnameOf(url) {
@@ -34,27 +57,40 @@
         return false;
     }
 
-    function isSerien(url) {
+    function isSerienUrl(url) {
         var h = hostnameOf(url);
-        return h === 'serienstream.to' || h.slice(-16) === '.serienstream.to';
+        return /(^|\.)serienstream\.(to|cx|ro|ms)$/.test(h);
     }
 
+    function log(msg) {
+        try { console.log(TAG, msg); } catch (e) { }
+    }
+
+    // --- window.open-Hook: hart verankern, damit die Seite ihn nicht zurueckschreiben kann ---
+    var openKiller = function (url) {
+        log('window.open kassiert: ' + url);
+        if (url && !IS_SERIEN && isSerienUrl(url)) {
+            try { location.href = url; } catch (e) { }
+        }
+        return null;
+    };
+
     function patch() {
-        // 1) window.open kassieren (Ad-Tabs). Nur echte Serienstream-Ziele gehen im selben Tab weiter.
-        window.open = function (url) {
-            if (url && !isAdHost(url) && isSerien(url)) {
-                try { location.href = url; } catch (e) { }
-            }
-            return null;
-        };
-        // 2) Dialoge stumm schalten
-        try { window.alert = function () { }; } catch (e) { }
-        try { window.confirm = function () { return true; }; } catch (e) { }
-        try { window.prompt = function () { return ''; }; } catch (e) { }
-        // 3) Push-Benachrichtigungs-Prompt automatisch ablehnen
         try {
-            if (window.Notification && Notification.requestPermission) {
-                Notification.requestPermission = function (cb) { if (cb) cb('denied'); };
+            Object.defineProperty(W, 'open', {
+                value: openKiller, writable: false, configurable: false
+            });
+        } catch (e) {
+            try { W.open = openKiller; } catch (e2) { }
+        }
+        // Dialoge stumm schalten
+        try { W.alert = function () { }; } catch (e) { }
+        try { W.confirm = function () { return true; }; } catch (e) { }
+        try { W.prompt = function () { return ''; }; } catch (e) { }
+        // Push-Benachrichtigungs-Prompt automatisch ablehnen
+        try {
+            if (W.Notification && W.Notification.requestPermission) {
+                W.Notification.requestPermission = function (cb) { if (cb) cb('denied'); };
             }
         } catch (e) { }
     }
@@ -63,8 +99,23 @@
     document.addEventListener('DOMContentLoaded', patch);
     window.addEventListener('load', patch);
 
-    // 4) Klicks auf target=_blank-Links: Ad-Links verschlucken, alles andere im selben Tab oeffnen.
-    //    (Strg/Meta/Mittelklick bleiben erlaubt – da will der Nutzer bewusst einen neuen Tab.)
+    // Re-Assertion: falls etwas window.open doch umschreibt, zurueckholen (~45s lang)
+    var reAssertions = 0;
+    var iv = setInterval(function () {
+        reAssertions++;
+        try {
+            var d = Object.getOwnPropertyDescriptor(W, 'open');
+            if (!d || d.writable !== false) {
+                patch();
+                log('window.open neu verankert');
+            }
+        } catch (e) { patch(); }
+        if (reAssertions > 60) clearInterval(iv);
+    }, 750);
+
+    // --- Klick-Intercept: target=_blank ---
+    // Serienstream-Seite: Ad-Ziele kassieren, normale Links im selben Tab oeffnen.
+    // Player-Iframe: ALLES kassieren (kein iframe-eigene Navigation, die den Player braeuchte).
     document.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.button !== 0) return;
         var t = e.target;
@@ -74,11 +125,22 @@
         if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
         if ((a.getAttribute('target') || '').toLowerCase() !== '_blank') return;
         e.preventDefault();
-        if (isAdHost(href)) return; // Ad-Ziel: komplett kassieren
+        log('_blank-Klick abgefangen: ' + href);
+        if (!IS_SERIEN) return;
+        if (isAdHost(href)) return;
         try { location.href = href; } catch (err) { }
     }, true);
 
-    // 5) Spaeter per JS eingefuegte Ad-Links (_blank) neutralisieren
+    // --- Formulare mit target=_blank ---
+    document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f && (f.getAttribute('target') || '').toLowerCase() === '_blank') {
+            e.preventDefault();
+            log('Formular-Submit (target=_blank) kassiert');
+        }
+    }, true);
+
+    // --- Spaeter per JS eingefuegte Ad-Links (_blank) neutralisieren ---
     var mo = new MutationObserver(function (records) {
         for (var i = 0; i < records.length; i++) {
             var added = records[i].addedNodes;
@@ -110,4 +172,6 @@
 
     startObserver();
     document.addEventListener('DOMContentLoaded', startObserver);
+
+    log('aktiv auf ' + location.hostname + (IS_SERIEN ? ' (Serienstream)' : ' (Player/Frame)'));
 })();
