@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
     /** Öffentliches GitHub-Repo für den Update-Check (Releases mit APK). */
     private static final String GITHUB_REPO = "0xPandaSec/serienstream-firetv";
     /** Installierte Version – muss zu android:versionCode im Manifest passen. */
-    private static final int CURRENT_VERSION_CODE = 1;
+    private static final int CURRENT_VERSION_CODE = 2;
 
     /** Eingebaute Blockliste (Domains, Subdomains werden automatisch mit erfasst). */
     private static final List<String> BUILTIN_BLOCKED = Arrays.asList(
@@ -260,6 +260,7 @@ public class MainActivity extends Activity {
     private long ffPressTime;
     private boolean ffLongFired;
     private boolean endedHintShown;
+    private boolean cacheClearedForBlock = false;
 
     private View fullscreenContainer;
     private WebChromeClient.CustomViewCallback videoCallback;
@@ -490,8 +491,19 @@ public class MainActivity extends Activity {
             if (baseHost != null && baseHost.equalsIgnoreCase(pageHost)) {
                 webView.evaluateJavascript(BLOCK_CHECK_JS, new android.webkit.ValueCallback<String>() {
                     @Override public void onReceiveValue(String value) {
+                        Log.i(TAG, "CUII-Inhaltscheck: " + value + " (" + url + ")");
                         if ("\"1\"".equals(value)) {
-                            showDnsOverlay();
+                            if (!cacheClearedForBlock) {
+                                // Sonderfall: ALTE CUII-Seite im WebView-Cache, obwohl das
+                                // DNS inzwischen sauber ist -> einmal Cache leeren + neu laden
+                                cacheClearedForBlock = true;
+                                Log.w(TAG, "CUII-Seite erkannt – Cache leeren + neu laden (veraltete Sperseite?)");
+                                toast("Gesperrte Seite im Cache – leeren und neu laden…");
+                                webView.clearCache(true);
+                                webView.loadUrl(currentBase());
+                            } else {
+                                showDnsOverlay();
+                            }
                         }
                     }
                 });
@@ -524,13 +536,28 @@ public class MainActivity extends Activity {
 
         @Override
         public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-            String host = Uri.parse(lastUrl).getHost();
-            boolean isMain = host != null && (host.endsWith("serienstream.to") || host.endsWith("serienstream.cx")
-                    || host.equals("serienstream.to") || host.equals("serienstream.cx"));
-            if (isMain) {
-                handler.proceed(); // Daten Dome / unvollständige Ketten auf dem Fire TV tolerieren
+            // Robust: error.getUrl() bevorzugen – lastUrl ist beim ersten Seitenlauf
+            // noch leer, was sonst zu "Zertifikat abgelehnt: null" + abgebrochenem Load führt
+            String failedUrl = null;
+            try { failedUrl = (error != null) ? error.getUrl() : null; } catch (Throwable ignored) { }
+            String url = (failedUrl != null && !failedUrl.isEmpty()) ? failedUrl
+                    : ((lastUrl != null && !lastUrl.isEmpty()) ? lastUrl : null);
+            String host = null;
+            if (url != null) {
+                try { host = Uri.parse(url).getHost(); } catch (Throwable ignored) { }
+            }
+            boolean isMain = host != null && (
+                    host.equals("serienstream.to") || host.endsWith(".serienstream.to")
+                 || host.equals("serienstream.cx")  || host.endsWith(".serienstream.cx"));
+            if (isMain || host == null) {
+                // Daten Dome / unvollständige Ketten auf dem Fire TV tolerieren.
+                // host == null (URL nicht ermittelbar) ebenfalls weitermachen statt den Start zu brechen.
+                handler.proceed();
+                Log.w(TAG, "SSL-Fehler (proceed): url=" + url + " host=" + host
+                        + " code=" + ((error != null) ? error.getPrimaryError() : -1));
             } else {
                 handler.cancel();
+                Log.w(TAG, "SSL-Fehler (cancel): host=" + host + " url=" + url);
                 toast("Zertifikat abgelehnt: " + host);
             }
         }
@@ -1000,9 +1027,11 @@ public class MainActivity extends Activity {
                                 ? ("DNS liefert " + sys + " statt " + real)
                                 : "DNS ok (" + real + ")";
                     }
+                    Log.i(TAG, "DNS-Check: system=" + sys + " doh=" + real + " -> blocked=" + blockedResult);
                 } catch (Throwable t) {
                     blockedResult = false;
                     detailResult = "Check fehlgeschlagen: " + t;
+                    Log.w(TAG, "DNS-Check Fehler: " + t);
                 }
                 dnsCheckRunning = false;
                 final boolean blocked = blockedResult;
@@ -1230,6 +1259,8 @@ public class MainActivity extends Activity {
                 final String fErr = err;
                 main.post(new Runnable() {
                     @Override public void run() {
+                        Log.i(TAG, "Update-Check: latest=" + fTag + " (code " + fCode + ") vs. installiert v"
+                                + CURRENT_VERSION_CODE + (fErr != null ? (" err=" + fErr) : ""));
                         if (fCode > CURRENT_VERSION_CODE && fUrl != null) {
                             showUpdateOffer(fTag, fCode, fUrl);
                         } else if (userRequested) {
