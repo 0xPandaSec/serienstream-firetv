@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
     /** Öffentliches GitHub-Repo für den Update-Check (Releases mit APK). */
     private static final String GITHUB_REPO = "0xPandaSec/serienstream-firetv";
     /** Installierte Version – muss zu android:versionCode im Manifest passen. */
-    private static final int CURRENT_VERSION_CODE = 3;
+    private static final int CURRENT_VERSION_CODE = 4;
 
     /** Eingebaute Blockliste (Domains, Subdomains werden automatisch mit erfasst). */
     private static final List<String> BUILTIN_BLOCKED = Arrays.asList(
@@ -882,6 +882,20 @@ public class MainActivity extends Activity {
 
     // ------------------------------------------------------------------ Overlays
 
+    /** Fire-TV-tauglicher Fokus-Look: Fokus sichtbar machen (Alpha + leichte Skalierung). */
+    private void applyTvFocusStyle(final Button b) {
+        b.setFocusable(true);
+        b.setFocusableInTouchMode(true);
+        b.setAlpha(0.55f);
+        b.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override public void onFocusChange(View v, boolean hasFocus) {
+                v.setAlpha(hasFocus ? 1.0f : 0.55f);
+                v.setScaleX(hasFocus ? 1.06f : 1.0f);
+                v.setScaleY(hasFocus ? 1.06f : 1.0f);
+            }
+        });
+    }
+
     private void showOverlay(String title, String body, final String[] buttons, final Runnable[] actions) {
         overlayContainer.removeAllViews();
 
@@ -913,6 +927,7 @@ public class MainActivity extends Activity {
         btnRow.setOrientation(LinearLayout.HORIZONTAL);
         btnRow.setGravity(Gravity.CENTER);
         btnRow.setPadding(0, dp(20), 0, 0);
+        Button firstBtn = null;
         for (int i = 0; i < buttons.length; i++) {
             final int idx = i;
             Button b = new Button(this);
@@ -923,6 +938,8 @@ public class MainActivity extends Activity {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.setMargins(dp(6), dp(6), dp(6), dp(6));
             b.setLayoutParams(lp);
+            applyTvFocusStyle(b);
+            if (i == 0) firstBtn = b;
             b.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     hideOverlay();
@@ -939,6 +956,11 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         overlayContainer.setVisibility(View.VISIBLE);
         overlayVisible = true;
+        // Fire-TV-Fokus: erster Button bekommt den Fokus, sonst lahmt die Fernbedienung
+        if (firstBtn != null) {
+            boolean focused = firstBtn.requestFocus();
+            Log.i(TAG, "Overlay-Fokus auf '" + firstBtn.getText() + "' angefordert: " + focused);
+        }
     }
 
     private void hideOverlay() {
@@ -1303,6 +1325,7 @@ public class MainActivity extends Activity {
         showUpdateProgressOverlay();
         io.execute(new Runnable() {
             @Override public void run() {
+                Log.i(TAG, "Update-Download gestartet: " + apkUrl);
                 String err = null;
                 java.io.File out = null;
                 try {
@@ -1364,9 +1387,11 @@ public class MainActivity extends Activity {
                     @Override public void run() {
                         hideOverlay();
                         if (fErr == null) {
+                            Log.i(TAG, "Update-Download fertig: " + (fOut != null ? fOut.length() : -1) + " Bytes");
                             toast("Update geladen – Installer wird geöffnet");
                             installApk(fOut);
                         } else {
+                            Log.w(TAG, "Update-Download Fehler: " + fErr);
                             if (fOut != null && fOut.exists()) fOut.delete();
                             toast((fErr != null && fErr.contains("cancel"))
                                     ? "Update abgebrochen"
@@ -1389,6 +1414,7 @@ public class MainActivity extends Activity {
         Button cancel = new Button(this);
         cancel.setText("Abbrechen");
         cancel.setAllCaps(false);
+        applyTvFocusStyle(cancel);
         cancel.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { updateCancelRequested = true; }
         });
@@ -1426,7 +1452,9 @@ public class MainActivity extends Activity {
 
     private void installApk(java.io.File f) {
         try {
-            if (android.os.Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            boolean canInstall = (android.os.Build.VERSION.SDK_INT < 26) || getPackageManager().canRequestPackageInstalls();
+            Log.i(TAG, "installApk: pfad=" + f + " canInstall=" + canInstall);
+            if (!canInstall) {
                 toast("Fire TV: bitte 'Unbekannte Apps' für SerienStream erlauben");
                 try {
                     Intent si = new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
@@ -1442,7 +1470,9 @@ public class MainActivity extends Activity {
             i.setDataAndType(Uri.fromFile(f), "application/vnd.android.package-archive");
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
+            Log.i(TAG, "Installer-Intent gesendet: " + f);
         } catch (Throwable t) {
+            Log.w(TAG, "Installer-Fehler: " + t);
             toast("Installer konnte nicht geöffnet werden: " + t);
         }
     }
