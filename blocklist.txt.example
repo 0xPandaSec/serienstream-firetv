@@ -1,0 +1,15 @@
+# Optionale, zusätzliche Blockliste für die SerienStream App.
+#
+# Auf dem Fire TV/Handy ablegen unter:
+#   /sdcard/Android/data/de.serienstream.firetv/files/blocklist.txt
+# (per ADB: adb push blocklist.txt /sdcard/Android/data/de.serienstream.firetv/files/)
+#
+# Format: eine Domain pro Zeile. Subdomains werden automatisch mit blockiert.
+# Zeilen beginnend mit # sind Kommentare.
+#
+# Wichtig: Player-Domains NICHT blockieren (sonst läuft kein Video), z.B.:
+#   voe.sx / voe.st / dood.stream / dood.so / serienstream.to selbst
+#
+# Beispiele:
+# popcash.net
+# propellerads.com
