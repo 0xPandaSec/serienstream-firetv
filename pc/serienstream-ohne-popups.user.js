@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SerienStream – Keine Popups / Popunders / Extra-Tabs
 // @namespace    https://github.com/0xPandaSec/serienstream-firetv
-// @version      1.1
+// @version      1.2
 // @description  Killt Popups/Popunders auf serienstream.to UND im Player (allisonargueworker/voe/dood) + Push-Prompt
 // @author       0xPandaSec
 // @match        *://serienstream.to/*
@@ -41,7 +41,8 @@
         'llvpn.com', 'ueuee.com', 'adbmi.com', 'hilltopads.net', 'popcash.net',
         'exoclick.com', 'propellerpops.com', 'adcash.com', 'clickadu.com',
         'coin-have.com', 'crypto-loot.com', 'webminepool.com', 'adnxs.com',
-        'doubleclick.net', 'googlesyndication.com', 'periodpennavigation.com'
+        'doubleclick.net', 'googlesyndication.com', 'periodpennavigation.com',
+        'ablelaunchshorts.com'
     ];
 
     function hostnameOf(url) {
