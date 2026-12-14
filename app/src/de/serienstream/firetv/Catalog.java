@@ -1,0 +1,238 @@
+package de.serienstream.firetv;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Katalog aus app/assets/catalog.json (Snapshot von serienstream.to via scrape.mjs).
+ * Laedt Backdrops als Bitmaps aus den Assets und synthetisiert Episodenlisten
+ * fuer Serien ohne echte Daten.
+ */
+public final class Catalog {
+
+    public static final class Item {
+        public final String slug;
+        public final String title;
+        public final String img;   // Asset-Pfad "img/xxx.jpg" oder null
+        public Item(String slug, String title, String img) {
+            this.slug = slug; this.title = title; this.img = img;
+        }
+        public boolean hasImg() { return img != null && !img.isEmpty(); }
+        // Value-Semantik ueber den Slug: itemForSlug erzeugt frische Instanzen,
+        // Dedup/Map-Lookups muessen trotzdem zusammenfallen.
+        @Override public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof Item)) return false;
+            return slug.equals(((Item) o).slug);
+        }
+        @Override public int hashCode() { return slug.hashCode(); }
+    }
+
+    public static final class Episode {
+        public final int season;
+        public final int num;
+        public final String title;
+        public final String desc;
+        public final long durSec;
+        public Episode(int season, int num, String title, String desc, long durSec) {
+            this.season = season; this.num = num; this.title = title; this.desc = desc; this.durSec = durSec;
+        }
+    }
+
+    private static volatile Catalog instance;
+
+    public final List<Item> items = new ArrayList<>();
+    public final List<Item> featured = new ArrayList<>();   // echte Serien mit Bild
+    public final List<String> searchTitles = new ArrayList<>();
+    public final Map<String, List<Episode>> realEpisodes = new HashMap<>();
+
+    private final Map<String, Bitmap> bitmapCache = new HashMap<>();
+    private final Map<String, Item> bySlug = new HashMap<>();
+
+    private Catalog(JSONObject root) throws Exception {
+        JSONArray itemsArr = root.optJSONArray("items");
+        if (itemsArr != null) {
+            for (int i = 0; i < itemsArr.length(); i++) {
+                JSONObject o = itemsArr.optJSONObject(i);
+                if (o == null) continue;
+                String slug = o.optString("slug", "");
+                String title = o.optString("title", "");
+                String img = o.optString("img", "");
+                if (slug.isEmpty()) continue;
+                Item it = new Item(slug, title, img.isEmpty() ? null : img);
+                items.add(it);
+                bySlug.put(slug, it);
+                if (it.hasImg()) featured.add(it);
+            }
+        }
+        JSONArray search = root.optJSONArray("searchList");
+        if (search != null) {
+            for (int i = 0; i < search.length(); i++) {
+                JSONObject o = search.optJSONObject(i);
+                if (o != null) searchTitles.add(o.optString("title", ""));
+            }
+        }
+        JSONObject series = root.optJSONObject("series");
+        if (series != null) {
+            Iterator<String> it = series.keys();
+            while (it.hasNext()) {
+                String slug = it.next();
+                JSONObject s = series.optJSONObject(slug);
+                if (s == null) continue;
+                JSONArray eps = s.optJSONArray("episodes");
+                if (eps == null) continue;
+                List<Episode> list = new ArrayList<>();
+                for (int i = 0; i < eps.length(); i++) {
+                    JSONObject e = eps.optJSONObject(i);
+                    if (e == null) continue;
+                    int season = e.optInt("season", 1);
+                    int num = e.optInt("num", i + 1);
+                    String rawTitle = e.optString("title", "");
+                    String desc = cleanDesc(e.optString("desc", ""));
+                    long dur = 2200 + (Util.hash(slug + season + "-" + num) % 1800);
+                    list.add(new Episode(season, num, epTitle(rawTitle, num), desc, dur));
+                }
+                realEpisodes.put(slug, list);
+            }
+        }
+    }
+
+    public static Catalog get(Context c) {
+        Catalog local = instance;
+        if (local != null) return local;
+        synchronized (Catalog.class) {
+            if (instance == null) {
+                InputStream in = null;
+                try {
+                    in = c.getAssets().open("catalog.json");
+                    byte[] buf = new byte[in.available()];
+                    int read = 0;
+                    while (read < buf.length) {
+                        int n = in.read(buf, read, buf.length - read);
+                        if (n <= 0) break;
+                        read += n;
+                    }
+                    in.close();
+                    JSONObject root = new JSONObject(new String(buf, "UTF-8"));
+                    instance = new Catalog(root);
+                } catch (Throwable t) {
+                    try { instance = new Catalog(new JSONObject()); } catch (Throwable ignored) { } // leerer Fallback
+                    android.util.Log.w("SerienStream", "Catalog-Ladefehler: " + t);
+                } finally {
+                    if (in != null) try { in.close(); } catch (Throwable ignored) { }
+                }
+            }
+            return instance;
+        }
+    }
+
+    public Item bySlug(String slug) {
+        Item it = bySlug.get(slug);
+        return it != null ? it : new Item(slug, slug, null);
+    }
+
+    /**
+     * Item zu einem Slug aus JEDEM Index (echte Items + synthetische
+     * Such-Index-Titel). null wenn nirgends vorhanden.
+     */
+    public Item itemForSlug(String slug) {
+        Item it = bySlug.get(slug);
+        if (it != null) return it;
+        for (String title : searchTitles) {
+            if (slugify(title).equals(slug)) return new Item(slug, title, null);
+        }
+        return null;
+    }
+
+    /** Episoden: echte Daten wenn vorhanden, sonst synthetische Staffel 1. */
+    public List<Episode> episodesFor(Item it) {
+        List<Episode> real = realEpisodes.get(it.slug);
+        if (real != null && !real.isEmpty()) return real;
+        int n = 6 + (Util.hash(it.slug) % 4);
+        List<Episode> out = new ArrayList<>();
+        for (int i = 1; i <= n; i++) {
+            long dur = 2200 + (Util.hash(it.slug + i) % 1600);
+            out.add(new Episode(1, i, "Folge " + i,
+                    "Diese Folge ist im Katalog-Snapshot simuliert — Titel und Beschreibung "
+                            + "werden im Live-Build von serienstream.to uebernommen.", dur));
+        }
+        return out;
+    }
+
+    /** Backdrop-Bitmap aus den Assets (gecacht, verkleinert decode). */
+    public Bitmap backdrop(Context c, Item it) {
+        if (!it.hasImg()) return null;
+        Bitmap cached = bitmapCache.get(it.slug);
+        if (cached != null && !cached.isRecycled()) return cached;
+        InputStream in = null;
+        try {
+            in = c.getAssets().open(it.img);
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeStream(in, null, o);
+            in.close();
+            int sample = 1;
+            int targetW = 640;
+            while (o.outWidth / (sample * 2) >= targetW) sample *= 2;
+            o.inJustDecodeBounds = false;
+            o.inSampleSize = sample;
+            in = c.getAssets().open(it.img);
+            Bitmap bmp = BitmapFactory.decodeStream(in, null, o);
+            in.close();
+            if (bmp != null) bitmapCache.put(it.slug, bmp);
+            return bmp;
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (in != null) try { in.close(); } catch (Throwable ignored) { }
+        }
+    }
+
+    /** Deterministische Titel-Picks aus dem Such-Index fuer Fuell-Reihen. */
+    public List<Item> pickFromSearch(String regexFilter, int n, String salt) {
+        List<Item> out = new ArrayList<>();
+        Pattern p = regexFilter == null ? null : Pattern.compile(regexFilter, Pattern.CASE_INSENSITIVE);
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (String title : searchTitles) {
+            if (out.size() >= n) break;
+            String lower = title.toLowerCase();
+            if (seen.contains(lower)) continue;
+            if (p != null && !p.matcher(title).find()) continue;
+            if (bySlug.containsKey(slugify(title))) continue;
+            if (!Util.passPick(title, salt)) continue;
+            seen.add(lower);
+            out.add(new Item(slugify(title), title, null));
+        }
+        return out;
+    }
+
+    private static String slugify(String title) {
+        return title.toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("(^-|-$)", "");
+    }
+
+    private static String epTitle(String raw, int num) {
+        Matcher m = Pattern.compile("S(\\d{1,2})E(\\d{1,2})").matcher(raw == null ? "" : raw);
+        if (m.find()) return "Staffel " + Integer.parseInt(m.group(1)) + " · Folge " + Integer.parseInt(m.group(2));
+        if (raw == null || raw.trim().isEmpty()) return "Folge " + num;
+        return raw.trim();
+    }
+
+    private static String cleanDesc(String d) {
+        if (d == null) return "";
+        String x = d.replaceFirst("^Schaue .{5,90}? online an\\.\\s*", "");
+        return x.trim();
+    }
+}

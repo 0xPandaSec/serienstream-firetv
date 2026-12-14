@@ -57,15 +57,21 @@ Assert-Cond ($LASTEXITCODE -eq 0) 'aapt2 compile fehlgeschlagen'
 
 # --- 2) Linken (Manifest + Ressourcen -> base.apk, R.java erzeugen) ---
 $baseApk = Join-Path $build 'base.apk'
-& $aapt2 link -o $baseApk -I $platformJar --manifest (Join-Path $root 'app\AndroidManifest.xml') --java $gen $resZip
+$assetsDir = Join-Path $root 'app\assets'
+$aaptLinkArgs = @('link', '-o', $baseApk, '-I', $platformJar, '--manifest', (Join-Path $root 'app\AndroidManifest.xml'), '--java', $gen, $resZip)
+if (Test-Path $assetsDir) { $aaptLinkArgs += @('-A', $assetsDir) }
+& $aapt2 @aaptLinkArgs
 Assert-Cond ($LASTEXITCODE -eq 0) 'aapt2 link fehlgeschlagen'
 
-# --- 3) Java kompilieren ---
+# --- 3) Java kompilieren (Media3-Jars im Klassenpfad) ---
 $sources = @()
 $sources += (Get-ChildItem -Recurse -Filter *.java (Join-Path $root 'app\src')).FullName
 $sources += (Get-ChildItem -Recurse -Filter *.java $gen).FullName
 Assert-Cond ($sources.Count -gt 0) 'Keine Java-Quellen gefunden'
-& javac -source 8 -target 8 -encoding UTF-8 -bootclasspath $platformJar -d $classes $sources '-Xlint:-options'
+$libDir = Join-Path $root 'libs'
+$libArgs = @()
+if (Test-Path $libDir) { $libArgs = @('-cp', "$libDir\*") }
+& javac -source 8 -target 8 -encoding UTF-8 -bootclasspath $platformJar @libArgs -d $classes $sources '-Xlint:-options'
 Assert-Cond ($LASTEXITCODE -eq 0) 'javac fehlgeschlagen'
 
 # --- 4) DEXen ---
@@ -84,8 +90,13 @@ if (-not ((Test-Path $r8Jar) -and ((Get-Item $r8Jar).Length -gt 1MB))) {
     curl.exe -sL --retry 2 -o $r8Jar 'https://dl.google.com/dl/android/maven2/com/android/tools/r8/9.6.1/r8-9.6.1.jar'
 }
 
+# Media3-Jars direkt an d8 uebergeben (d8 dexed sie mit; bei >64K Methoden
+# erzeugt er automatisch classes2.dex — ab API 21 nativ supportet).
+$d8Inputs = @($classFiles)
+if (Test-Path $libDir) { $d8Inputs += (Get-ChildItem -Filter *.jar $libDir).FullName }
+
 if ((Test-Path $r8Jar) -and ((Get-Item $r8Jar).Length -gt 1MB)) {
-    & $javaExe -cp $r8Jar com.android.tools.r8.D8 --release --min-api 21 --lib $platformJar --output $dex $classFiles
+    & $javaExe -cp $r8Jar com.android.tools.r8.D8 --release --min-api 21 --lib $platformJar --output $dex @d8Inputs
     Assert-Cond ($LASTEXITCODE -eq 0) 'R8/d8 (9.6.1) fehlgeschlagen'
 } else {
     Write-Host 'WARNUNG: R8-Jar nicht verfügbar – Fallback auf SDK-d8 (unter JDK 21 bekanntermaßen defekt).'
@@ -100,20 +111,27 @@ if ((Test-Path $r8Jar) -and ((Get-Item $r8Jar).Length -gt 1MB)) {
 $dexFile = Join-Path $dex 'classes.dex'
 Assert-Cond (Test-Path $dexFile) 'classes.dex fehlt nach d8'
 
-# --- 5) classes.dex ins APK legen (stored/ungecompressiert, wie es Android will) ---
-Add-Type -AssemblyName System.IO.Compression
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip = [System.IO.Compression.ZipFile]::Open($baseApk, [System.IO.Compression.ZipArchiveMode]::Update)
-try {
-    $entry = $zip.CreateEntry('classes.dex', [System.IO.Compression.CompressionLevel]::NoCompression)
-    $es = $entry.Open()
-    $fs = [System.IO.File]::OpenRead($dexFile)
-    try { $fs.CopyTo($es) } finally { $fs.Dispose(); $es.Dispose() }
-} finally { $zip.Dispose() }
+# --- 5) APK-Zip normalisieren + classes.dex als STORED-Eintrag anhaengen ---
+# Zwei Probleme, die .NET unter Windows nicht loest:
+#   a) aapt2 schreibt Asset-Namen mit '\' statt '/' -> AssetManager findet sie nicht
+#   b) .NET Framework 4.x deflateed trotz CompressionLevel.NoCompression
+# Deshalb macht das ein kleines Java-Tool (tools\FixApkZip.java, JDK ist immer da).
+$toolsSrc = Join-Path $root 'tools'
+$toolsOut = Join-Path $build 'toolsrc'
+New-Item -ItemType Directory -Force -Path $toolsOut | Out-Null
+$fixClass = Join-Path $toolsOut 'FixApkZip.class'
+if (-not (Test-Path $fixClass)) {
+    & javac -d $toolsOut (Join-Path $toolsSrc 'FixApkZip.java')
+    Assert-Cond ($LASTEXITCODE -eq 0) 'javac (FixApkZip) fehlgeschlagen'
+}
+$baseFixed = Join-Path $build 'base-fixed.apk'
+if (Test-Path $baseFixed) { Remove-Item $baseFixed -Force }
+& $javaExe -cp $toolsOut FixApkZip $baseApk $baseFixed --dexdir $dex
+Assert-Cond ($LASTEXITCODE -eq 0) 'FixApkZip fehlgeschlagen'
 
 # --- 6) zipalign ---
 $aligned = Join-Path $build 'aligned.apk'
-& $zipalign -f 4 $baseApk $aligned
+& $zipalign -f 4 $baseFixed $aligned
 Assert-Cond ($LASTEXITCODE -eq 0) 'zipalign fehlgeschlagen'
 
 # --- 7) Keystore (einmalig; muss im Projekt bleiben, damit Updates dieselbe Signatur haben) ---

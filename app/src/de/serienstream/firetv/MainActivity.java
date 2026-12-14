@@ -327,7 +327,12 @@ public class MainActivity extends Activity {
                 webView.loadUrl(currentBase());
             }
         } else {
-            webView.loadUrl(currentBase());
+            String startUrl = getIntent().getStringExtra("startUrl");
+            if (startUrl != null && startUrl.startsWith("http")) {
+                webView.loadUrl(startUrl);
+            } else {
+                webView.loadUrl(currentBase());
+            }
         }
 
         main.postDelayed(new Runnable() {
