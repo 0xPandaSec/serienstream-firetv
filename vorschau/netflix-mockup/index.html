@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SerienStream — Netflix-Stil Mockup</title>
+<link rel="icon" href="img/panda.png">
+<style>
+  :root{
+    --bg:#141414; --bg2:#181818; --red:#e50914; --text:#f5f5f5; --mut:#b3b3b3;
+    --card-w:260px; --card-h:146px; --nav-h:68px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  body.noscroll{overflow:hidden}
+  button{font:inherit; color:inherit; background:none; border:none; cursor:pointer}
+  img{display:block}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#333;border-radius:5px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- Top-Nav ---------- */
+  #topnav{
+    position:fixed; top:0; left:0; right:0; z-index:50; height:var(--nav-h);
+    display:flex; align-items:center; gap:26px; padding:0 4vw;
+    background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0));
+    transition:background .3s;
+  }
+  #topnav.scrolled{background:#141414}
+  #topnav .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+  #topnav .logo img{width:38px;height:38px;border-radius:9px}
+  #topnav .logo .word{color:var(--red);font-size:21px}
+  #topnav nav{display:flex;gap:20px;font-size:14px;color:#e5e5e5}
+  #topnav nav a{color:inherit;text-decoration:none;opacity:.85}
+  #topnav nav a.active{opacity:1;font-weight:600}
+  #topnav nav a:hover{opacity:1}
+  #topnav .right{margin-left:auto;display:flex;align-items:center;gap:18px}
+  #topnav .iconbtn{font-size:19px;line-height:1;padding:8px;border-radius:6px}
+  #topnav .iconbtn:hover{background:#ffffff22}
+  #topnav .iconbtn.focused,#topnav nav a.focused{outline:2px solid #fff;outline-offset:2px;background:#ffffff22}
+  #topnav .avatar{width:34px;height:34px;border-radius:6px;background:linear-gradient(135deg,#222,#444);
+    display:flex;align-items:center;justify-content:center;font-size:18px}
+
+  /* ---------- Hero ---------- */
+  #hero{position:relative;height:78vh;min-height:520px}
+  #hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+  #hero .shade{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,20,20,.55) 0%,rgba(20,20,20,.12) 45%,rgba(20,20,20,.85) 92%,var(--bg) 100%),
+               linear-gradient(90deg,rgba(20,20,20,.85) 0%,rgba(20,20,20,.25) 55%,transparent 80%)}
+  #hero .content{position:absolute;left:4vw;bottom:16%;max-width:640px;z-index:2}
+  #hero .kind{display:flex;align-items:center;gap:8px;color:#ddd;font-size:15px;letter-spacing:2px;margin-bottom:10px}
+  #hero .kind img{width:26px;height:26px;border-radius:6px}
+  #hero h1{font-size:clamp(34px,5vw,64px);font-weight:800;line-height:1.05;margin-bottom:14px;text-shadow:0 2px 12px #0008}
+  #hero .meta{display:flex;gap:12px;align-items:center;color:#cfcfcf;font-size:14px;margin-bottom:12px}
+  #hero .meta .rate{border:1px solid #888;padding:1px 7px;font-size:12px}
+  #hero .meta .hd{border:1px solid #888;padding:1px 6px;font-size:11px;border-radius:3px}
+  #hero .desc{font-size:16px;line-height:1.45;color:#e8e8e8;margin-bottom:22px;text-shadow:0 1px 6px #000a;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #hero .btns{display:flex;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:10px 26px;border-radius:5px;font-size:17px;font-weight:600;
+    transition:transform .12s,background .15s,box-shadow .15s;white-space:nowrap}
+  .btn.focused{outline:3px solid #fff;outline-offset:2px}
+  .btn:active{transform:scale(.97)}
+  .btn.white{background:#fff;color:#111}
+  .btn.white:hover{background:#ffffffcc}
+  .btn.gray{background:#6d6d6eB3;color:#fff}
+  .btn.gray:hover{background:#6d6d6e80}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.red:hover{background:#f6121d}
+  #hero .maturity{position:absolute;right:0;bottom:22%;z-index:2;border-left:3px solid #ddd;background:#3337;padding:6px 12px 6px 14px;font-size:15px}
+
+  /* ---------- Reihen ---------- */
+  #rows{position:relative;z-index:5;margin-top:-90px;padding-bottom:60px}
+  .row{margin:0 0 42px 4vw}
+  .row h2{font-size:20px;font-weight:700;margin-bottom:12px;display:flex;align-items:baseline;gap:12px}
+  .row h2 .seeall{font-size:12px;color:#54b9c5;font-weight:600;opacity:0;transition:opacity .2s}
+  .row:hover h2 .seeall{opacity:1}
+  .slider{display:flex;gap:8px;overflow-x:auto;overflow-y:visible;padding:14px 4vw 14px 0;scrollbar-width:none;scroll-snap-type:x proximity}
+  .slider::-webkit-scrollbar{display:none}
+  .card{
+    position:relative;flex:0 0 auto;width:var(--card-w);height:var(--card-h);border-radius:6px;overflow:visible;
+    background:#222;scroll-snap-align:start;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer;
+  }
+  .card .frame{position:absolute;inset:0;border-radius:6px;overflow:hidden;background-size:cover;background-position:center}
+  .card img{width:100%;height:100%;object-fit:cover}
+  .card .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;
+    font-weight:700;font-size:16px;color:#ffffffd9;text-shadow:0 1px 8px #000c;line-height:1.3}
+  .card .label{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 5px;font-size:12px;font-weight:600;
+    background:linear-gradient(180deg,transparent,#000c);opacity:0;transition:opacity .15s;border-radius:0 0 6px 6px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card:hover .label,.card.focused .label{opacity:1}
+  .card .prog{position:absolute;left:6px;right:6px;bottom:5px;height:4px;background:#ffffff4d;border-radius:2px;overflow:hidden}
+  .card .prog i{display:block;height:100%;background:var(--red)}
+  .card .sub{position:absolute;top:6px;left:8px;font-size:11px;font-weight:700;background:#000a;padding:2px 7px;border-radius:3px;color:#eee}
+  .card:hover,.card.focused{transform:scale(1.16);z-index:20;box-shadow:0 10px 30px #000c}
+  .card.focused{outline:3px solid #fff;outline-offset:2px}
+  .card .hoverinfo{
+    position:absolute;top:100%;left:-10%;right:-10%;margin-top:8px;background:#1f1f1f;border-radius:6px;padding:10px 12px;
+    box-shadow:0 8px 24px #000d;opacity:0;pointer-events:none;transition:opacity .15s .25s;z-index:25;font-size:12px}
+  .card:hover .hoverinfo{opacity:1}
+  .hoverinfo .hi-btns{display:flex;gap:7px;margin-bottom:7px}
+  .hoverinfo .hi-btns button{width:28px;height:28px;border-radius:50%;border:1.6px solid #777;display:flex;align-items:center;justify-content:center;font-size:13px;background:#2a2a2a}
+  .hoverinfo .hi-btns button:hover{border-color:#fff;background:#3a3a3a}
+  .hoverinfo .hi-meta{color:#ddd;font-size:11px;margin-bottom:4px}
+  .hoverinfo .hi-genre{color:#aaa;font-size:11px}
+
+  /* Top-10-Reihe */
+  .row.top10 .slider{gap:0;align-items:flex-end;padding-left:56px}
+  .row.top10 .card{width:190px;height:112px;margin-right:64px}
+  .row.top10 .rank{position:absolute;top:-14px;left:-46px;font-size:92px;font-weight:800;line-height:1;color:var(--bg);
+    -webkit-text-stroke:3px #6a6a6a;z-index:-1;letter-spacing:-8px;user-select:none}
+  .row.top10 .card:nth-child(even){margin-right:52px}
+
+  /* ---------- Overlays (Detail / Suche / Player) ---------- */
+  .overlay{position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto}
+  .overlay.hidden{display:none}
+
+  /* Detail */
+  #detail .dhero{position:relative;height:56vh;min-height:400px}
+  #detail .dhero img{width:100%;height:100%;object-fit:cover}
+  #detail .dhero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#14141466,transparent 30%,var(--bg) 96%),linear-gradient(90deg,#141414d9,transparent 65%)}
+  #detail .dhero .dcontent{position:absolute;left:4vw;bottom:10%;max-width:620px;z-index:2}
+  #detail .dhero h1{font-size:clamp(30px,4vw,52px);font-weight:800;margin-bottom:12px;text-shadow:0 2px 10px #000a}
+  #detail .closebtn{position:absolute;top:24px;right:4vw;z-index:5;width:42px;height:42px;border-radius:50%;background:#141414d9;
+    border:2px solid #555;font-size:19px;color:#fff}
+  #detail .closebtn:hover{border-color:#fff}
+  #detail .closebtn.focused{outline:3px solid #fff}
+  #detail .dbody{padding:10px 4vw 70px;display:flex;gap:40px}
+  #detail .dmain{flex:1.6;min-width:0}
+  #detail .dside{flex:1;color:var(--mut);font-size:13px;line-height:1.8}
+  #detail .dside b{color:#ddd;font-weight:600}
+  #detail .ddesc{font-size:15px;line-height:1.55;color:#e8e8e8;margin:14px 0 20px}
+  #detail .dbtns{display:flex;gap:10px;margin-bottom:8px}
+  .iconcircle{width:40px;height:40px;border-radius:50%;border:2px solid #777;background:#2a2a2a66;font-size:16px;
+    display:flex;align-items:center;justify-content:center}
+  .iconcircle:hover{border-color:#fff}
+  .iconcircle.focused{outline:3px solid #fff;outline-offset:2px}
+  .iconcircle.on{border-color:#fff;background:#fff;color:#111}
+  #detail h3.sect{font-size:20px;margin:26px 0 6px;display:flex;align-items:center;gap:14px}
+  #detail .seasonsel{background:#2a2a2a;color:#fff;border:1px solid #555;border-radius:4px;padding:7px 12px;font-size:14px}
+  .ep{display:flex;gap:14px;align-items:center;padding:14px 10px;border-bottom:1px solid #333;cursor:pointer;border-radius:6px;transition:background .15s}
+  .ep:hover,.ep.focused{background:#ffffff14;outline:none}
+  .ep.focused{outline:2px solid #fff}
+  .ep .num{width:26px;text-align:center;color:var(--mut);font-size:17px;flex:0 0 auto}
+  .ep .thumb{position:relative;flex:0 0 148px;height:83px;border-radius:4px;overflow:hidden;background-size:cover;background-position:center}
+  .ep .thumb .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0006;opacity:0;transition:opacity .15s;font-size:22px}
+  .ep:hover .thumb .pl,.ep.focused .thumb .pl{opacity:1}
+  .ep .thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#ffffffcc}
+  .ep .info{flex:1;min-width:0}
+  .ep .info .t{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:600;margin-bottom:5px}
+  .ep .info .t span:last-child{color:var(--mut);font-weight:400;font-size:13px;flex:0 0 auto}
+  .ep .info .d{font-size:13px;color:#cfcfcf;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ep .progressline{height:3px;background:#ffffff33;margin-top:8px;border-radius:2px;overflow:hidden;max-width:320px}
+  .ep .progressline i{display:block;height:100%;background:var(--red)}
+
+  /* Suche */
+  #search{background:#141414f2}
+  #search .bar{position:sticky;top:0;display:flex;align-items:center;gap:14px;padding:22px 4vw;background:#141414;z-index:5;border-bottom:1px solid #222}
+  #search .bar .ic{font-size:24px}
+  #search input{flex:1;background:#222;border:1.5px solid #444;color:#fff;font-size:19px;padding:13px 18px;border-radius:5px;outline:none}
+  #search input:focus{border-color:#fff}
+  #search .closebtn{position:static;width:40px;height:40px;border-radius:50%;border:2px solid #555;font-size:18px;color:#fff;background:none}
+  #search .hint{color:var(--mut);font-size:13px;padding:14px 4vw 0}
+  #results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:18px 4vw 80px}
+  #results .card{width:auto;height:128px}
+
+  /* Player */
+  #player{background:#000;overflow:hidden;user-select:none}
+  #player .stage{position:absolute;inset:0}
+  #player .stage .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.5) saturate(.9)}
+  #player .stage .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000c)}
+  #player .stage .centerinfo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 8vw}
+  #player .stage .centerinfo .now{font-size:14px;letter-spacing:3px;color:#bbb;text-transform:uppercase}
+  #player .stage .centerinfo h2{font-size:clamp(26px,3.6vw,46px);font-weight:800;text-shadow:0 2px 14px #000}
+  #player .stage .centerinfo .epname{color:#ddd;font-size:17px}
+  #player .stage .centerinfo .simnote{margin-top:26px;color:#888;font-size:12.5px;border:1px dashed #444;padding:7px 14px;border-radius:6px}
+  #player .stage .bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;color:#ffffffe6;text-shadow:0 4px 30px #000;opacity:0;transition:opacity .2s;pointer-events:none}
+  #player .stage .bigplay.show{opacity:1;pointer-events:auto}
+  #player .stage video.realvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none}
+  #player .centerinfo.hidden{display:none}
+  .spinner{display:inline-block;width:17px;height:17px;border:3px solid #ffffff30;border-top-color:#e50914;border-radius:50%;animation:spin .9s linear infinite;vertical-align:-4px;margin-right:10px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .prepnote{margin-top:26px;color:#ddd;font-size:14px;border:1px solid #444;padding:10px 18px;border-radius:8px;background:#000a;max-width:560px}
+  #player .skipintro{position:absolute;right:5vw;bottom:130px;z-index:8;background:#f5f5f5;color:#111;font-weight:700;
+    padding:12px 26px;border-radius:3px;font-size:16px;display:none}
+  #player .skipintro.show{display:block}
+  #player .skipintro.focused{outline:3px solid var(--red)}
+  #player .ctrls{position:absolute;left:0;right:0;bottom:0;z-index:9;padding:14px 4vw 22px;
+    background:linear-gradient(180deg,transparent,#000d 40%,#000e);transition:opacity .3s,transform .3s}
+  #player.hideui .ctrls{opacity:0;transform:translateY(12px);pointer-events:none}
+  #player.hideui .stage{cursor:none}
+  #player .timeline{position:relative;height:5px;background:#ffffff40;border-radius:3px;cursor:pointer;margin-bottom:14px}
+  #player .timeline .buf{position:absolute;top:0;bottom:0;left:0;background:#ffffff66;border-radius:3px}
+  #player .timeline .pos{position:absolute;top:0;bottom:0;left:0;background:var(--red);border-radius:3px}
+  #player .timeline .knob{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;background:var(--red);transform:translate(-50%,-50%) scale(0);transition:transform .15s}
+  #player .timeline:hover .knob{transform:translate(-50%,-50%) scale(1)}
+  #player .btnrow{display:flex;align-items:center;gap:20px}
+  #player .btnrow .pbtn{font-size:26px;line-height:1;padding:6px;border-radius:8px}
+  #player .btnrow .pbtn:hover{background:#ffffff22}
+  #player .btnrow .pbtn.focused{outline:2px solid #fff}
+  #player .btnrow .pbtn.small{font-size:17px}
+  #player .btnrow .pbtn.on{outline:2px solid #fff}
+  #player .time{font-size:13.5px;color:#ddd;margin-left:6px;white-space:nowrap}
+  #player .spacer{flex:1}
+  #player .nextbtn{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#ddd;padding:7px 12px;border-radius:6px}
+  #player .nextbtn:hover{background:#ffffff22;color:#fff}
+  #player .nextbtn.focused{outline:2px solid #fff}
+  #player .srcbadge{position:absolute;top:22px;left:4vw;z-index:9;color:#999;font-size:12.5px;background:#0009;border:1px solid #333;padding:6px 12px;border-radius:6px}
+  #player .backbtn{position:absolute;top:18px;right:4vw;z-index:9;width:44px;height:44px;border-radius:50%;background:#0009;border:2px solid #555;color:#fff;font-size:20px}
+  #player .backbtn:hover{border-color:#fff}
+  #player .backbtn.focused{outline:3px solid #fff}
+  #player .countdown{position:absolute;inset:0;z-index:20;background:#000d;display:none;align-items:flex-end;justify-content:flex-end;padding:0 6vw 18vh}
+  #player .countdown.show{display:flex}
+  #player .countdown .box{background:#1f1f1f;border-radius:8px;padding:22px 26px;max-width:420px;box-shadow:0 12px 40px #000}
+  #player .countdown .box .lbl{color:#bbb;font-size:13px;margin-bottom:6px}
+  #player .countdown .box .ttl{font-size:20px;font-weight:700;margin-bottom:14px}
+  #player .countdown .box .row2{display:flex;gap:10px}
+  #player .countdown .circle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  #player .countdown .circle span{font-size:110px;font-weight:800;color:#ffffff2e}
+
+  /* Toast + Hilfe */
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);z-index:300;background:#f5f5f5;color:#111;
+    padding:11px 22px;border-radius:6px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;box-shadow:0 6px 24px #000a}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #helpbar{position:fixed;left:14px;bottom:12px;z-index:60;background:#000c;border:1px solid #333;color:#9a9a9a;
+    font-size:11.5px;padding:7px 12px;border-radius:7px;line-height:1.6;max-width:340px}
+  #helpbar b{color:#ddd}
+  #helpbar .x{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:#333;color:#ccc;font-size:11px;line-height:20px;text-align:center}
+
+  @media (max-width:900px){
+    :root{--card-w:200px;--card-h:113px}
+    #topnav nav{display:none}
+    #hero .content{max-width:86vw}
+    #detail .dbody{flex-direction:column;gap:10px}
+    .row.top10 .card{margin-right:44px}
+    .row.top10 .rank{left:-34px;font-size:66px}
+  }
+</style>
+</head>
+<body>
+
+<header id="topnav">
+  <div class="logo"><img src="img/panda.png" alt=""><span class="word">SERIENSTREAM</span></div>
+  <nav id="mainnav">
+    <a href="#" class="active" data-nav="start">Start</a>
+    <a href="#" data-nav="serien">Serien</a>
+    <a href="#" data-nav="neu">Neu &amp; Beliebt</a>
+    <a href="#" data-nav="listen">Meine Liste</a>
+  </nav>
+  <div class="right">
+    <button class="iconbtn" id="searchBtn" title="Suche (S)">🔍</button>
+    <button class="iconbtn" id="bellBtn" title="Benachrichtigungen">🔔</button>
+    <div class="avatar" title="Panda">🐼</div>
+  </div>
+</header>
+
+<section id="hero">
+  <img class="bgimg" id="heroImg" src="" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="kind"><img src="img/panda.png" alt=""> S&nbsp;SERIENSTREAM</div>
+    <h1 id="heroTitle"></h1>
+    <div class="meta">
+      <span id="heroMatch">96 % Übereinstimmung</span><span>2025</span>
+      <span class="rate">FSK 16</span><span class="hd">HD</span><span id="heroSeasons"></span>
+    </div>
+    <p class="desc" id="heroDesc"></p>
+    <div class="btns">
+      <button class="btn white" id="heroPlay">▶&nbsp; Abspielen</button>
+      <button class="btn gray" id="heroInfo">ⓘ&nbsp; Mehr Infos</button>
+    </div>
+  </div>
+  <div class="maturity">16</div>
+</section>
+
+<main id="rows"></main>
+
+<!-- Detail-Overlay -->
+<div class="overlay hidden" id="detail">
+  <button class="closebtn" id="detailClose" title="Zurück (Esc)">✕</button>
+  <div class="dhero">
+    <img id="detailImg" src="" alt="">
+    <div class="shade"></div>
+    <div class="dcontent">
+      <h1 id="detailTitle"></h1>
+      <div class="dbtns">
+        <button class="btn white" id="detailPlay">▶&nbsp; Abspielen</button>
+        <button class="iconcircle" id="detailList" title="Zu meiner Liste">＋</button>
+        <button class="iconcircle" id="detailLike" title="Gefällt mir">👍</button>
+      </div>
+    </div>
+  </div>
+  <div class="dbody">
+    <div class="dmain">
+      <div class="meta" style="display:flex;gap:12px;align-items:center;color:#cfcfcf;font-size:14px;margin-bottom:4px">
+        <span id="detailMatch" style="color:#46d369;font-weight:700"></span><span id="detailYear"></span>
+        <span class="rate" style="border:1px solid #888;padding:1px 7px;font-size:12px">FSK 16</span><span id="detailSeasonCount"></span>
+      </div>
+      <p class="ddesc" id="detailDesc"></p>
+      <h3 class="sect">Episoden
+        <select class="seasonsel" id="seasonSel"></select>
+      </h3>
+      <div id="epList"></div>
+    </div>
+    <div class="dside" id="detailSide"></div>
+  </div>
+</div>
+
+<!-- Suche-Overlay -->
+<div class="overlay hidden" id="search">
+  <div class="bar">
+    <span class="ic">🔍</span>
+    <input id="searchInput" type="text" placeholder="Titel, Genres, Personen — z.&nbsp;B. „Dexter"&" autocomplete="off">
+    <button class="closebtn" id="searchClose" title="Schließen (Esc)">✕</button>
+  </div>
+  <div class="hint" id="searchHint"></div>
+  <div id="results"></div>
+</div>
+
+<!-- Player-Overlay (simuliert) -->
+<div class="overlay hidden" id="player">
+  <div class="srcbadge" id="srcBadge">Quelle: serienstream.to &nbsp;·&nbsp; Player simuliert (echter Player folgt im Fire-TV-Build)</div>
+  <button class="backbtn" id="playerBack" title="Zurück (Esc)">←</button>
+  <div class="stage">
+    <div class="bg" id="playerBg"></div>
+    <video id="realVideo" class="realvid" playsinline></video>
+    <div class="vignette"></div>
+    <div class="centerinfo" id="centerInfo">
+      <div class="now" id="playerNow">Jetzt wird abgespielt</div>
+      <h2 id="playerSeries"></h2>
+      <div class="epname" id="playerEp"></div>
+      <div class="simnote" id="simNote">▶ Simulation: Timeline klicken = springen · Leertaste = Pause · ←/→ = ±10 s · N = nächste Folge</div>
+      <div class="prepnote" id="prepNote" style="display:none"><span class="spinner"></span><span id="prepText">Stream wird aufgelöst…</span></div>
+    </div>
+    <div class="bigplay" id="playerBigPlay">▶</div>
+  </div>
+  <button class="skipintro" id="skipIntro">Intro überspringen ⏭</button>
+  <div class="ctrls" id="playerCtrls">
+    <div class="timeline" id="timeline">
+      <div class="buf" id="tlBuf"></div><div class="pos" id="tlPos"></div><div class="knob" id="tlKnob"></div>
+    </div>
+    <div class="btnrow">
+      <button class="pbtn" id="pBack10" title="Zurück 10 s (←)">⟲ 10s</button>
+      <button class="pbtn" id="pPlay" title="Play/Pause (Leertaste)">▶</button>
+      <button class="pbtn" id="pFwd10" title="Vor 10 s (→)">10s ⟳</button>
+      <span class="time" id="pTime">0:00 / 0:00</span>
+      <div class="spacer"></div>
+      <button class="nextbtn" id="pNext" title="Nächste Folge (N)">⏭ Nächste Folge</button>
+      <button class="pbtn small" id="pSubs" title="Untertitel">CC</button>
+      <button class="pbtn small" id="pSpeed" title="Geschwindigkeit">1×</button>
+      <button class="pbtn small" id="pVol" title="Lautstärke">🔊</button>
+    </div>
+  </div>
+  <div class="countdown" id="countdown">
+    <div class="circle"><span id="cdNum">5</span></div>
+    <div class="box">
+      <div class="lbl">Nächste Folge startet in <b id="cdNum2">5</b> Sekunden…</div>
+      <div class="ttl" id="cdTitle"></div>
+      <div class="row2">
+        <button class="btn red" id="cdPlay">▶ Jetzt abspielen</button>
+        <button class="btn gray" id="cdCancel">Abbrechen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="helpbar">
+  <span class="x" id="helpClose">✕</span>
+  <b>Mockup-Steuerung:</b> Pfeile = navigieren (wie Fire-TV-Fernbedienung) · <b>Enter</b> = öffnen · <b>Esc</b> = zurück ·
+  <b>S</b> = Suche · <b>Leertaste</b> = Play/Pause im Player<br>Daten &amp; Bilder: echtes serienstream.to (Stand heute)
+</div>
+
+<script src="data.js"></script>
+<script src="vendor/hls.min.js"></script>
+<script>
+"use strict";
+/* ================= SerienStream Netflix-Mockup =================
+   Reines Frontend-Mockup: echtes Katalog-Rendering + simulierter Player.
+   Keyboard = Fire-TV-Fernbedienung-Simulation.                       */
+
+const D = window.DATA;
+const $ = (id) => document.getElementById(id);
+
+/* ---------- Helpers ---------- */
+function hash(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
+function hueFor(s){return hash(s)%360;}
+function gradCss(title){
+  const h=hueFor(title);
+  return `linear-gradient(135deg,hsl(${h},42%,26%),hsl(${(h+45)%360},50%,12%))`;
+}
+function fmt(sec){
+  sec=Math.max(0,Math.floor(sec));
+  const m=Math.floor(sec/60), s=sec%60, h=Math.floor(m/60);
+  return h? `${h}:`+String(m%60).padStart(2,'0')+':'+String(s).padStart(2,'0')
+          : m+':'+String(s).padStart(2,'0');
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let toastTimer=null;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ---------- Daten-Vorbereitung ---------- */
+const bySlug = {};
+for (const it of D.items) bySlug[it.slug]=it;
+
+// Zusaetzliche Karten aus dem Such-Index (deterministisch, fuer volle Reihen)
+function pickFromSearch(filter, n, salt){
+  const out=[], seen=new Set();
+  const re = filter? new RegExp(filter,'i') : null;
+  for (const s of D.searchList){
+    if (seen.has(s.title.toLowerCase())) continue;
+    if (re && !re.test(s.title)) continue;
+    if (bySlug[s.slug]) continue;
+    if (hash(s.title+salt)%7 > 2) continue; // duennen
+    seen.add(s.title.toLowerCase());
+    out.push({slug:s.slug,title:s.title,img:null});
+    if (out.length>=n) break;
+  }
+  return out;
+}
+
+const extraPool = [
+  ...pickFromSearch(null, 60, 'x1'),
+];
+
+// Beschreibungen (handgeschnitzt fuer die Hauptserien, sonst generisch)
+const SYNOPSIS = {
+  'dexter-wiedererwachen':'Dexter Morgan erwacht nach einem zehnwöchigen Koma in eine Welt, die weiterläuft ohne ihn. Zwischen Genesung, Masken und neuen Triebfeder-Mustern muss er sich fragen, ob der Monstrous-Tod noch ein Ort der Wahrheit ist — oder bloß die letzte Lüge.',
+  'percy-jackson-die-serie':'Percy Jackson glaubt, ein gewöhnlicher Teenager mit einem gewöhnlichen Problem zu sein: Legende. Bis Halbgott, Götter Olymp und ein Camp, das nur er sehen kann, sein Leben auf den Kopf stellen — und eine Prophezeiung ihn in eine Mission voller Gefahr stößt.',
+  'tulsa-king':'Dwight „Stretch" Manuel kommt nach 25 Jahren Haft frei — und wird direkt von der Mafia aus New York in Tulsa verbannt. Der Old-School-Gangster baut sich mit knallharter Loyalität und fraglichen Verbündeten ein neues Empire im Südwesten auf.',
+  'swat-exiles':'Nach einem verheerenden Einsatz zwischen den Welten: Eine Spezialeinheit sieht sich gezwungen, ihren Rückhalt zu verlieren. Neue Gesetze, alte Feinde und eine Stadt, die zwischen den Welten zerfällt — S.W.A.T. Exiles zeigt den Kampf um jede Straße.',
+  'the-institute':'An einer Elite-Schule für besondere Kinder zeigt sich: Some of them are born. Some are made. And some — are dangerous. Ein Mystery-Thriller über Macht, Genetik und die Frage, was ein Kind wirklich kann.',
+  'game-of-thrones':'Vorerzählung der Sage von Westeros: zur Zeit der „Tanz der Drachen", als sieben Könige um den Thron von King\'s Landing stritten und das Eis im Norden erwachte. Häuser, Rache und Drachen — und ein Thron, der aus Feuer und Stein geschmiedet wurde.',
+  'the-walking-dead':'Die Zombie-Apokalypse kennt keine Gnade: Sheriff Rick Grimes erwacht aus dem Koma in eine Welt, die in sich zusammenbrach. Zwischen Gruppen, Betrug und todbringenden Walkern sucht er nach einem Ort, an dem der Mensch noch Mensch sein darf.',
+  'the-rookie':'Nach einer verletzungsbedingten Karriere-Ende im Baseball fängt Mid-Career-Einsteiger John Nolan bei der LAPD von neu an — als „Rookie" mit Lebenserfahrung, frischem Elan und Partnern, die ihn erst kennenlernen müssen.',
+  'one-piece':'Monkey D. Luffy, ein Junge mit einem Gummikörper und einem Traum: König der Piraten werden. Mit seiner Crew zieht er durch die Grand Line, besiegt Piraten, Marine und die Gesetze der Welt — angeführt von einer Schatzkarte, die alles verändert.',
+  'mobland':'Zwischen Dubliner Schnapsbuden und Nobelvillen: Die Harringtons bauen ein Criminal-Empire auf — zwischen Loyalität, Verrat und einem Killer, der nearer ist als gedacht. Hart, britisch, kompromisslos.',
+  'nocturne':'Ein Götter-Fluch, ein Paris der 1920er und eine Macht, die durch Musik fließt. Nocturne verwandelt Horror-Oper und Dark Fantasy zu einem Sog, aus dem man nur schwer wieder herausfindet.',
+  'scrubs-2026':'Zurück in die Welt der Medizinstudenten: Scrubs kehrt mit neuer Generation, alter Komik und dem ewigen Balanceakt zwischen Heranwachsen und Notaufnahme zurück.',
+};
+function synopsisFor(it){ return SYNOPSIS[it.slug] || `„${it.title}" — eine Serie aus dem SerienStream-Katalog. (Mockup: Beschreibung wird im echten Build aus serienstream.de übernommen.)`; }
+
+// Fortsetzen-Seed (simulierter Watch-State)
+const CONTINUE = [
+  {slug:'dexter-wiedererwachen', ep:1, pct:62},
+  {slug:'percy-jackson-die-serie', ep:3, pct:15},
+  {slug:'tulsa-king', ep:5, pct:88},
+  {slug:'the-rookie', ep:2, pct:34},
+];
+
+/* ---------- Fokus-System (Fernbedienung-Simulation) ---------- */
+let rows = [];           // [{cards:[el,...]}]
+let fr = 0, fc = 0;      // Fokus: Reihennr, Kartennr
+let view = 'browse';     // browse | detail | search | player
+let detailFocus = {list:null, idx:-1};
+
+function focusRow(r, c, scroll=true){
+  if (!rows.length) return;
+  fr = Math.max(0, Math.min(rows.length-1, r));
+  const cards = rows[fr].cards;
+  fc = Math.max(0, Math.min(cards.length-1, c));
+  cards.forEach((el,i)=>el.classList.toggle('focused', i===fc));
+  if (scroll) cards[fc].scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+}
+function clearCardFocus(){ rows.forEach(r=>r.cards.forEach(el=>el.classList.remove('focused'))); }
+
+/* ---------- Karten & Reihen bauen ---------- */
+function makeCard(it, opts={}){
+  const card=document.createElement('div');
+  card.className='card';
+  card.tabIndex=-1;
+  card.dataset.slug=it.slug;
+  if (opts.rank){
+    const rk=document.createElement('span'); rk.className='rank'; rk.textContent=opts.rank; card.appendChild(rk);
+  }
+  const frame=document.createElement('div'); frame.className='frame';
+  if (it.img){
+    const im=document.createElement('img'); im.loading='lazy'; im.src=it.img; im.alt=it.title;
+    frame.appendChild(im);
+  } else {
+    const ph=document.createElement('div'); ph.className='ph'; ph.style.background=gradCss(it.title);
+    ph.textContent=it.title; frame.appendChild(ph);
+  }
+  card.appendChild(frame);
+  if (opts.sub){ const s=document.createElement('span'); s.className='sub'; s.textContent=opts.sub; card.appendChild(s); }
+  if (opts.pct!=null){
+    const p=document.createElement('div'); p.className='prog';
+    const i=document.createElement('i'); i.style.width=opts.pct+'%'; p.appendChild(i); card.appendChild(p);
+  }
+  const lb=document.createElement('span'); lb.className='label'; lb.textContent=it.title; card.appendChild(lb);
+
+  // Hover-Info (Netflix-style)
+  const hi=document.createElement('div'); hi.className='hoverinfo';
+  hi.innerHTML =
+    `<div class="hi-btns">
+       <button data-act="play" title="Abspielen">▶</button>
+       <button data-act="list" title="Meine Liste">${myList.has(it.slug)?'✓':'＋'}</button>
+       <button data-act="info" title="Mehr Infos">⌄</button>
+     </div>
+     <div class="hi-meta">${opts.meta||'2025 · Staffel 1 · HD'}</div>
+     <div class="hi-genre">${opts.genre||'Serie · Thriller'}</div>`;
+  card.appendChild(hi);
+  hi.addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return; e.stopPropagation();
+    if (b.dataset.act==='play') startFromCard(it, opts);
+    if (b.dataset.act==='list') toggleMyList(it);
+    if (b.dataset.act==='info') openDetail(it);
+  });
+
+  card.addEventListener('click', ()=>{
+    const idx = rows.findIndex(r=>r.cards.includes(card));
+    if (idx>=0) focusRow(idx, rows[idx].cards.indexOf(card), false);
+    openDetail(it);
+  });
+  card.addEventListener('mouseenter', ()=>{
+    const idx = rows.findIndex(r=>r.cards.includes(card));
+    if (idx>=0){ fr=idx; fc=rows[idx].cards.indexOf(card); clearCardFocus(); card.classList.add('focused'); }
+  });
+  return card;
+}
+
+function makeRow(title, cards, opts={}){
+  const row=document.createElement('section');
+  row.className='row'+(opts.top10?' top10':'');
+  const h=document.createElement('h2');
+  h.innerHTML=`${esc(title)} <span class="seeall">Alle ansehen ›</span>`;
+  row.appendChild(h);
+  const slider=document.createElement('div'); slider.className='slider';
+  for (const c of cards) slider.appendChild(c);
+  row.appendChild(slider);
+  $('rows').appendChild(row);
+  return {cards:[...slider.children], row, slider};
+}
+
+let myList = new Set(JSON.parse(localStorage.getItem('ss-mock-list')||'[]'));
+function toggleMyList(it){
+  if (myList.has(it.slug)) { myList.delete(it.slug); toast(`„${it.title}" aus meiner Liste entfernt`); }
+  else { myList.add(it.slug); toast(`„${it.title}" zu meiner Liste hinzugefügt ✓`); }
+  localStorage.setItem('ss-mock-list', JSON.stringify([...myList]));
+  renderRows();
+  if (view==='detail' && detailItem && detailItem.slug===it.slug) syncDetailListBtn();
+}
+
+let detailItem=null;
+let detailZone='btns'; // 'btns' | 'eps' — Tastatur-Zonen im Detail-Overlay
+
+function renderRows(){
+  rows=[]; $('rows').innerHTML='';
+  const imgItems = D.items.filter(i=>i.img);
+  const textItems = D.items.filter(i=>!i.img);
+
+  // 1) Fortsetzen
+  const contCards = CONTINUE.map(c=>{
+    const it = bySlug[c.slug] || {slug:c.slug,title:c.slug,img:null};
+    return makeCard(it, {pct:c.pct, sub:`Folge ${c.ep}`, meta:`Fortsetzen · ${c.pct}% gesehen`});
+  });
+  rows.push(makeRow('Fortsetzen für Panda', contCards));
+
+  // 2) Top 10
+  const top = imgItems.slice(0,10);
+  while (top.length<10 && extraPool.length) top.push(extraPool.shift());
+  rows.push(makeRow('Top 10 Serien heute', top.map((it,i)=>makeCard(it,{rank:i+1})), {top10:true}));
+
+  // 3) Meine Liste (nur wenn nicht leer)
+  if (myList.size){
+    const mine=[...myList].map(s=>bySlug[s]).filter(Boolean);
+    if (mine.length) rows.push(makeRow('Meine Liste', mine.map(it=>makeCard(it,{}))));
+  }
+
+  // 4) Beliebt (echte Serien mit Bildern)
+  rows.push(makeRow('Beliebt auf SerienStream', imgItems.slice(2,14).map(it=>makeCard(it,{}))));
+
+  // 5) Playlist-artige Reihen (wie bei serienstream: K-Drama+, Thriller-Krimi, Klassiker…)
+  rows.push(makeRow('Thriller-Krimi', pickFromSearch('krimi|thriller|mord|polizei|crime|true crime',14,'t1').map(it=>makeCard(it,{genre:'Krimi · Thriller'}))));
+  rows.push(makeRow('Neu bei SerienStream', pickFromSearch(null,14,'n2').map(it=>makeCard(it,{sub:'NEU',genre:'Neu'}))));
+  rows.push(makeRow('Anime & Animation', [...pickFromSearch('hack|one piece|anime|100-man|wolf|101 dalmatiner',8,'a3'), ...textItems.slice(27,31)].map(it=>makeCard(it,{genre:'Anime'}))));
+  rows.push(makeRow('Klassiker', pickFromSearch(null,14,'k4').map(it=>makeCard(it,{genre:'Klassiker'}))));
+  rows.push(makeRow('Doku & True Crime', pickFromSearch('true crime|doku|investigation|cold case',12,'d5').map(it=>makeCard(it,{genre:'Doku · True Crime'}))));
+
+  focusRow(0,0,false);
+}
+
+function startFromCard(it, opts){
+  // Direkt in den simulierten Player (Fortsetzen-Logik wenn pct gesetzt)
+  const cw = CONTINUE.find(c=>c.slug===it.slug);
+  openPlayer(it, 1, cw && opts && opts.pct!=null ? cw.pct/100 : 0);
+}
+
+/* ---------- Hero ---------- */
+function initHero(){
+  const it = bySlug['dexter-wiedererwachen'];
+  $('heroImg').src = it.img; $('heroImg').alt = it.title;
+  $('heroTitle').textContent = it.title;
+  $('heroDesc').textContent = synopsisFor(it);
+  $('heroSeasons').textContent = '1 Staffel';
+  $('heroPlay').onclick = ()=>{ const cw=CONTINUE.find(c=>c.slug===it.slug); openPlayer(it, cw?cw.ep:1, cw?cw.pct/100:0); };
+  $('heroInfo').onclick = ()=>{ openDetail(it); };
+}
+
+/* ---------- Detail-Ansicht ---------- */
+function episodesFor(it){
+  const real = D.series[it.slug];
+  if (real && real.episodes.length){
+    return real.episodes.map(e=>({
+      season:e.season, num:e.num,
+      title: cleanEpTitle(e.title, it.title),
+      desc: (e.desc||'').replace(/^Schaue .{5,80}? online an\.\s*/,'') || 'Keine Beschreibung verfügbar.',
+      dur: 2200 + (hash(it.slug+e.key)%1800),
+    }));
+  }
+  // synthetische Staffel
+  const n = 6 + (hash(it.slug)%4); // 6-9 Folgen
+  const out=[];
+  for (let i=1;i<=n;i++){
+    out.push({season:1,num:i,title:`Folge ${i}`,desc:'Diese Folge ist im Mockup simuliert — im echten Build werden Titel & Beschreibung von serienstream.to übernommen.',dur:2200+(hash(it.slug+i)%1600)});
+  }
+  return out;
+}
+function cleanEpTitle(t, seriesTitle){
+  let x = t.replace(new RegExp('^'+seriesTitle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*','i'),'').trim();
+  const m = x.match(/S(\d{1,2})E(\d{1,2})/i);
+  if (m) return `Staffel ${+m[1]} · Folge ${+m[2]}`;
+  return x || t;
+}
+
+let seasonCurrent=1;
+function openDetail(it){
+  detailItem=it; seasonCurrent=1; view='detail'; detailZone='btns';
+  document.body.classList.add('noscroll');
+  const img=$('detailImg');
+  if (it.img){ img.src=it.img; img.style.display='block'; } else { img.style.display='none'; }
+  $('detail').querySelector('.dhero').style.background = it.img? '#000' : gradCss(it.title);
+  $('detailTitle').textContent=it.title;
+  $('detailMatch').textContent=(70+hash(it.slug)%29)+' % Übereinstimmung';
+  $('detailYear').textContent='2024 – 2025';
+  const eps=episodesFor(it);
+  const seasons=[...new Set(eps.map(e=>e.season))];
+  $('detailSeasonCount').textContent=seasons.length+' Staffel'+(seasons.length>1?'n':'');
+  $('detailDesc').textContent=synopsisFor(it);
+  $('detailSide').innerHTML=
+    `<div><b>Cast:</b> ${castFor(it)}</div>
+     <div><b>Genres:</b> ${genreFor(it)}</div>
+     <div><b>Altersfreigabe:</b> FSK 16</div>
+     <div><b>Qualität:</b> HD · 5.1 · Untertitel DE</div>
+     <div style="margin-top:10px;color:#777">Mockup-Hinweis: IMDB-Wertung & Cast wären im echten Build dynamisch.</div>`;
+  // Staffel-Selector
+  const sel=$('seasonSel'); sel.innerHTML='';
+  seasons.forEach(s=>{ const o=document.createElement('option'); o.value=s; o.textContent='Staffel '+s; sel.appendChild(o); });
+  sel.onchange=()=>{ seasonCurrent=+sel.value; renderEpisodes(it); };
+  syncDetailListBtn();
+  renderEpisodes(it);
+  $('detail').scrollTop=0;
+  $('detail').classList.remove('hidden');
+  setTimeout(()=>focusDetailButton(0),60);
+}
+function castFor(it){
+  const map={'dexter-wiedererwachen':'Michael C. Hall, Jennifer Carpenter, Jack Alcott','tulsa-king':'Sylvester Stallone, Walton Goggins','percy-jackson-die-serie':'Leah Sava Jeffries, Aaryn David Walker','game-of-thrones':'—','one-piece':'Iñaki Godoy, Emily Rudd'};
+  return map[it.slug]||'— (im echten Build von serienstream)';
+}
+function genreFor(it){
+  const t=it.title.toLowerCase();
+  if (/dexter|krimi|thriller|mobland|institute/.test(t)) return 'Krimi, Thriller, Drama';
+  if (/percy|one piece|thrones/.test(t)) return 'Fantasy, Abenteuer';
+  if (/rookie|swat/.test(t)) return 'Action, Krimi';
+  return 'Serie, Drama';
+}
+function syncDetailListBtn(){
+  const b=$('detailList');
+  const on = detailItem && myList.has(detailItem.slug);
+  b.classList.toggle('on',!!on); b.textContent = on?'✓':'＋';
+  b.title = on?'In meiner Liste':'Zu meiner Liste';
+}
+function renderEpisodes(it){
+  const box=$('epList'); box.innerHTML='';
+  const eps=episodesFor(it).filter(e=>e.season===seasonCurrent);
+  eps.forEach((e,idx)=>{
+    const row=document.createElement('div'); row.className='ep'; row.tabIndex=-1;
+    const cw = CONTINUE.find(c=>c.slug===it.slug && c.ep===e.num);
+    const thumbBg = it.img? `background-image:url('${it.img}')` : `background:${gradCss(it.title+' '+e.num)}`;
+    row.innerHTML=
+      `<div class="num">${e.num}</div>
+       <div class="thumb" style="${thumbBg}">
+         ${it.img?'':'<div class="ph">'+esc(it.title)+'</div>'}
+         <div class="pl">▶</div>
+         ${cw?`<div class="progressline" style="position:absolute;left:8px;right:8px;bottom:6px"><i style="width:${cw.pct}%"></i></div>`:''}
+       </div>
+       <div class="info">
+         <div class="t"><span>${esc(e.title)}${cw?` <span style="color:#bbb;font-weight:400">· Fortsetzen (${cw.pct}%)</span>`:''}</span><span>${fmt(e.dur)}</span></div>
+         <div class="d">${esc(e.desc)}</div>
+       </div>`;
+    row.onclick=()=>openPlayer(it,e.num, cw?cw.pct/100:0);
+    box.appendChild(row);
+  });
+  detailFocus.list=[...box.children]; detailFocus.idx=0;
+  highlightEp(0);
+}
+function highlightEp(i){
+  if(!detailFocus.list) return;
+  detailZone='eps';
+  ['detailPlay','detailList','detailLike'].forEach(id=>$(id).classList.remove('focused'));
+  detailFocus.idx=Math.max(0,Math.min(detailFocus.list.length-1,i));
+  detailFocus.list.forEach((el,j)=>el.classList.toggle('focused',j===detailFocus.idx));
+  detailFocus.list[detailFocus.idx].focus({preventScroll:true});
+  detailFocus.list[detailFocus.idx].scrollIntoView({block:'nearest'});
+}
+function focusDetailButton(i){
+  const btns=[$('detailPlay'),$('detailList'),$('detailLike')];
+  detailZone='btns';
+  document.querySelectorAll('#epList .ep.focused').forEach(el=>el.classList.remove('focused'));
+  btns.forEach((b,j)=>b.classList.toggle('focused',j===i));
+  btns[i].focus({preventScroll:true});
+  btns[i].scrollIntoView({block:'nearest'});
+}
+
+/* ---------- Suche ---------- */
+function openSearch(){
+  view='search'; document.body.classList.add('noscroll');
+  $('search').classList.remove('hidden');
+  $('searchHint').textContent = D.searchList.length.toLocaleString('de-DE')+' Titel im Katalog — tippe los.';
+  $('searchInput').value=''; renderResults('');
+  setTimeout(()=>$('searchInput').focus(),50);
+}
+function renderResults(q){
+  const box=$('results'); box.innerHTML='';
+  const query=q.trim().toLowerCase();
+  let pool = D.items;
+  if (query){
+    pool = D.searchList.filter(s=>s.title.toLowerCase().includes(query)).slice(0,40)
+      .map(s=>bySlug[s.slug]||{slug:s.slug,title:s.title,img:null});
+  } else {
+    pool = D.items.slice(0,24);
+  }
+  if (!pool.length){ box.innerHTML='<div style="color:#888;padding:30px">Keine Treffer.</div>'; return; }
+  pool.forEach(it=>box.appendChild(makeSearchCard(it)));
+  $('searchHint').textContent = query? `${pool.length} Treffer für „${q}"` : 'Beliebte Titel — oder tippe los.';
+}
+function makeSearchCard(it){
+  const card=document.createElement('div'); card.className='card'; card.tabIndex=-1;
+  const frame=document.createElement('div'); frame.className='frame';
+  if (it.img){ const im=document.createElement('img'); im.loading='lazy'; im.src=it.img; frame.appendChild(im); }
+  else { const ph=document.createElement('div'); ph.className='ph'; ph.style.background=gradCss(it.title); ph.textContent=it.title; frame.appendChild(ph); }
+  card.appendChild(frame);
+  card.addEventListener('click',()=>{ $('search').classList.add('hidden'); openDetail(it); });
+  return card;
+}
+
+/* ---------- Player (echtes Video via server.mjs · Fallback: Simulation) ---------- */
+const SERVER = { ok:false };
+let realMode = false;   // true = echter HLS-Stream, false = Simulation
+let hls = null;         // hls.js-Instanz
+const P = {
+  open:false, item:null, epNum:1, dur:2700, t:0, playing:false, speed:1,
+  timer:null, hideTimer:null, nextTimer:null, cdTimer:null, proxied:false, startFrac:0,
+};
+function epDuration(it,num){
+  const real=D.series[it.slug];
+  if (real) { const e=real.episodes.find(x=>x.season===1&&x.num===num); if(e) return 2200+(hash(it.slug+e.key)%1800); }
+  return 2400+(hash(it.slug+num)%1500);
+}
+function openPlayer(it, epNum, startFrac=0){
+  cleanupRealVideo();
+  P.item=it; P.epNum=epNum; view='player'; P.open=true;
+  P.proxied=false; P.speed=1; P.startFrac=startFrac||0;
+  document.body.classList.add('noscroll');
+  const bg=$('playerBg');
+  bg.style.background = it.img? `url('${it.img}') center/cover` : gradCss(it.title);
+  $('playerSeries').textContent=it.title;
+  $('playerEp').textContent=`Staffel 1 · Episode ${epNum}`;
+  $('playerNow').textContent='Jetzt wird abgespielt';
+  $('player').classList.remove('hidden');
+  $('player').classList.remove('hideui');
+  $('countdown').classList.remove('show');
+  $('pSpeed').textContent='1×';
+  $('skipIntro').classList.remove('show');
+  $('playerBigPlay').classList.remove('show');
+  clearInterval(P.timer); clearInterval(P.cdTimer);
+  $('realVideo').style.display='none';
+  $('centerInfo').classList.remove('hidden');
+  if (SERVER.ok && window.Hls && window.Hls.isSupported()){
+    // ECHTER Modus: Resolve über server.mjs (serienstream → voe → Player-Host → m3u8)
+    realMode=true;
+    P.playing=false; P.t=0; P.dur=0;
+    $('srcBadge').innerHTML='Quelle: serienstream.to → VOE (Deutsch) &nbsp;·&nbsp; <b style="color:#46d369">echter HLS-Stream</b>';
+    $('simNote').style.display='none';
+    $('prepNote').style.display='block';
+    $('playerNow').textContent='WIRD VORBEREITET…';
+    $('prepText').textContent=`„${it.title}" · Folge ${epNum}` + (P.startFrac>0?` · ab ${Math.round(P.startFrac*100)} %`:'') + ' — Resolve über serienstream.to (erster Start startet ggf. den Edge-Resolver, ~20 s)…';
+    updatePlayerUI();
+    resolveAndPlay(it, epNum);
+  } else {
+    realMode=false;
+    startSimulation(it, epNum, startFrac);
+  }
+  armHideUI();
+}
+function startSimulation(it, epNum, startFrac){
+  $('srcBadge').innerHTML='Quelle: serienstream.to &nbsp;·&nbsp; Player simuliert (server.mjs offline oder Resolve fehlgeschlagen)';
+  P.dur=epDuration(it,epNum);
+  P.t=Math.floor(P.dur*startFrac);
+  P.playing=true;
+  $('playerNow').textContent = startFrac>0? 'Fortsetzen' : 'Jetzt wird abgespielt';
+  $('simNote').style.display='block';
+  $('prepNote').style.display='none';
+  updatePlayerUI(); showBigPlay(false);
+  clearInterval(P.timer);
+  P.timer=setInterval(playerTick,250);
+  if (startFrac>0) toast(`Fortgesetzt bei ${Math.round(startFrac*100)} %`);
+}
+async function resolveAndPlay(it, epNum){
+  try {
+    const r = await fetch(`/resolve?slug=${encodeURIComponent(it.slug)}&season=1&ep=${epNum}`);
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP '+r.status));
+    if (!P.open || P.item!==it || P.epNum!==epNum) return;   // Nutzer ist zwischendurch weiter
+    startRealVideo(j.file, it, epNum);
+  } catch(err){
+    if (!P.open || P.item!==it || P.epNum!==epNum) return;
+    toast('Resolve fehlgeschlagen — Simulationsmodus ('+(err && err.message || err)+')');
+    realMode=false;
+    startSimulation(it, epNum, 0);
+  }
+}
+function startRealVideo(file, it, epNum){
+  const video=$('realVideo');
+  $('playerBg').style.display='none';
+  video.style.display='block';
+  $('centerInfo').classList.add('hidden');
+  if (hls){ try{hls.destroy();}catch{} hls=null; }
+  hls = new Hls({ enableWorker:true, capLevelToPlayerSize:true });
+  hls.on(Hls.Events.MANIFEST_PARSED, ()=>{
+    P.dur = (video.duration && isFinite(video.duration)) ? video.duration : epDuration(it,epNum);
+    if (P.startFrac>0.01 && isFinite(video.duration)) video.currentTime = Math.floor(P.startFrac*video.duration);
+    const pr = video.play();
+    if (pr && pr.catch) pr.catch(()=>{
+      video.muted=true;
+      video.play().catch(()=>{});
+      toast('🔇 Autoplay-Policy: Ton stumm — erneut auf ▶ klicken für Ton');
+    });
+    updatePlayerUI(); armHideUI();
+  });
+  hls.on(Hls.Events.ERROR, (ev,d)=>{
+    if (!d || !d.fatal) return;
+    if (d.type===Hls.ErrorTypes.NETWORK_ERROR && !P.proxied){
+      P.proxied=true;
+      toast('Direkt-Stream blockiert — Proxy-Modus…');
+      try { hls.loadSource('/proxy?url='+encodeURIComponent(file)); hls.startLoad(); }
+      catch(e){ hardFallback(it, epNum, e); }
+    } else if (d.type===Hls.ErrorTypes.MEDIA_ERROR){
+      try { hls.recoverMediaError(); } catch(e){ hardFallback(it, epNum, e); }
+    } else {
+      hardFallback(it, epNum);
+    }
+  });
+  hls.loadSource(file);
+  hls.attachMedia(video);
+}
+function hardFallback(it, epNum, err){
+  toast('Stream nicht abspielbar — Simulationsmodus'+(err && err.message?' ('+err.message+')':''));
+  realMode=false;
+  cleanupRealVideo();
+  startSimulation(it, epNum, 0);
+}
+function cleanupRealVideo(){
+  const video=$('realVideo');
+  try { if (hls){ hls.destroy(); hls=null; } } catch {}
+  try { video.pause(); video.removeAttribute('src'); video.load(); video.muted=false; } catch {}
+  video.style.display='none';
+  $('playerBg').style.display='';
+  $('centerInfo').classList.remove('hidden');
+}
+function playerTick(){
+  if (!P.playing) return;
+  P.t += 0.25*60*P.speed;   // 250ms real = 15s simuliert → Demo- Tempo
+  if (P.t>=P.dur){ P.t=P.dur; P.playing=false; onEpisodeEnd(); }
+  updatePlayerUI(); maybeSkipIntro();
+}
+function updatePlayerUI(){
+  const pct=P.t/P.dur*100;
+  $('tlPos').style.width=pct+'%'; $('tlKnob').style.left=pct+'%';
+  $('tlBuf').style.width=Math.min(100,pct+12+hash(P.item.slug+P.epNum)%10)+'%';
+  $('pTime').textContent=fmt(P.t)+' / '+fmt(P.dur);
+  $('pPlay').textContent=P.playing?'❚❚':'▶';
+  $('playerBigPlay').classList.toggle('show',!P.playing);
+}
+function showBigPlay(v){ $('playerBigPlay').classList.toggle('show',v); }
+function armHideUI(){
+  clearTimeout(P.hideTimer);
+  if (P.playing) P.hideTimer=setTimeout(()=>$('player').classList.add('hideui'),3500);
+  else $('player').classList.remove('hideui');
+}
+function maybeSkipIntro(){
+  const show = P.playing && P.t>15 && P.t<300;
+  $('skipIntro').classList.toggle('show',show);
+}
+function playerToggle(){
+  if (realMode){
+    const video=$('realVideo');
+    if (!video || !video.src) return;
+    if (video.paused){ const pr=video.play(); if(pr&&pr.catch) pr.catch(()=>{}); }
+    else video.pause();
+    return;
+  }
+  P.playing=!P.playing;
+  if(P.playing && P.t>=P.dur) P.t=0;
+  updatePlayerUI(); armHideUI();
+}
+function playerSeek(d){
+  if (realMode){
+    const video=$('realVideo');
+    if (!video || !isFinite(video.duration)) return;
+    video.currentTime = Math.max(0, Math.min(video.duration-0.5, video.currentTime+d));
+    armHideUI();
+    return;
+  }
+  P.t=Math.max(0,Math.min(P.dur,P.t+d));
+  if(P.t<P.dur){ $('countdown').classList.remove('show'); clearInterval(P.cdTimer);}
+  updatePlayerUI(); maybeSkipIntro();
+}
+function nextEpisode(){
+  const n=P.epNum+1;
+  openPlayer(P.item,n,0);
+  toast('Nächste Folge');
+}
+function onEpisodeEnd(){
+  const next={slug:P.item.slug,num:P.epNum+1};
+  $('cdTitle').textContent=`${P.item.title} — Folge ${next.num}`;
+  $('countdown').classList.add('show');
+  let n=5; $('cdNum').textContent=n; $('cdNum2').textContent=n;
+  clearInterval(P.cdTimer);
+  P.cdTimer=setInterval(()=>{
+    n--; $('cdNum').textContent=Math.max(0,n); $('cdNum2').textContent=Math.max(0,n);
+    if(n<=0){ clearInterval(P.cdTimer); $('countdown').classList.remove('show'); openPlayer(P.item,next.num,0); }
+  },1000);
+}
+function closePlayer(){
+  clearInterval(P.timer); clearInterval(P.cdTimer); clearTimeout(P.hideTimer);
+  P.open=false; P.playing=false;
+  if (realMode){ realMode=false; cleanupRealVideo(); }
+  $('player').classList.add('hidden');
+  view = detailItem? 'detail':'browse';
+  if (!detailItem) document.body.classList.remove('noscroll');
+  if (detailItem){ $('detail').classList.remove('hidden'); }
+  else focusRow(fr,fc,false);
+}
+
+/* ---------- Globale Tastatur (Fernbedienung) ---------- */
+document.addEventListener('keydown', (e)=>{
+  const k=e.key;
+
+  // Suche ist offen?
+  if (view==='search'){
+    if (k==='Escape'){ e.preventDefault(); closeSearch(); return; }
+    if (k==='Enter'){
+      const first=$('results').querySelector('.card');
+      if (first){ e.preventDefault(); first.click(); }
+      return;
+    }
+    return; // Das Such-Input fängt die restlichen Keys selbst ab
+  }
+
+  // Player?
+  if (view==='player'){
+    if (k==='Escape'){ e.preventDefault(); closePlayer(); return; }
+    if (k===' '||k==='Enter'){ e.preventDefault(); playerToggle(); return; }
+    if (k==='ArrowLeft'){ e.preventDefault(); playerSeek(-10); armHideUI(); return; }
+    if (k==='ArrowRight'){ e.preventDefault(); playerSeek(10); armHideUI(); return; }
+    if (k==='n'||k==='N'){ e.preventDefault(); nextEpisode(); return; }
+    if (k==='s'||k==='S'){ e.preventDefault(); $('skipIntro').click(); return; }
+    if (k==='ArrowUp'||k==='ArrowDown'){ e.preventDefault(); $('player').classList.remove('hideui'); armHideUI(); return; }
+    return;
+  }
+
+  // Detail?
+  if (view==='detail'){
+    if (k==='Escape'){ e.preventDefault(); closeDetail(); return; }
+    if (k==='ArrowDown'||k==='ArrowUp'){
+      e.preventDefault();
+      const dir = k==='ArrowDown'? 1 : -1;
+      if (detailZone==='btns'){
+        if (dir>0) highlightEp(0);            // Netflix-Logik: Runter = direkt zu den Episoden
+        else focusDetailButton(0);
+      } else {
+        const ni = detailFocus.idx + dir;
+        if (ni<0) focusDetailButton(0);       // erste Folge → zurück zu den Buttons
+        else highlightEp(ni);
+      }
+      return;
+    }
+    if (k==='ArrowLeft'||k==='ArrowRight'){
+      if (detailZone==='btns'){
+        e.preventDefault();
+        const btns=[$('detailPlay'),$('detailList'),$('detailLike')];
+        const cur=btns.findIndex(b=>b.classList.contains('focused'));
+        const from = cur<0?0:cur;
+        const d2 = k==='ArrowRight'? 1 : -1;
+        focusDetailButton(Math.max(0, Math.min(btns.length-1, from+d2)));
+      }
+      return;
+    }
+    if (k==='Enter'){
+      e.preventDefault();
+      if (detailZone==='btns'){
+        const b=document.activeElement;
+        if (b && b.classList && b.classList.contains('focused')) b.click();
+        else focusDetailButton(0);
+      } else if (detailFocus.idx>=0 && detailFocus.list && detailFocus.list[detailFocus.idx]) {
+        detailFocus.list[detailFocus.idx].click();
+      }
+      return;
+    }
+    return;
+  }
+
+  // Browse?
+  if (k==='s'||k==='S'){ if(document.activeElement && document.activeElement.tagName==='INPUT') return; e.preventDefault(); openSearch(); return; }
+  if (k==='ArrowRight'){ e.preventDefault(); focusRow(fr, fc+1); return; }
+  if (k==='ArrowLeft'){ e.preventDefault(); focusRow(fr, fc-1); return; }
+  if (k==='ArrowDown'){
+    e.preventDefault();
+    const r=Math.min(rows.length-1, fr+1);
+    const len=rows[r].cards.length;
+    focusRow(r, Math.min(fc, len-1));
+    return;
+  }
+  if (k==='ArrowUp'){
+    e.preventDefault();
+    const r=Math.max(0, fr-1);
+    const len=rows[r].cards.length;
+    focusRow(r, Math.min(fc, len-1));
+    return;
+  }
+  if (k==='Enter'){
+    e.preventDefault();
+    const card=document.activeElement;
+    if (card && card.classList && card.classList.contains('card')) card.click();
+    else if (rows[fr] && rows[fr].cards[fc]) rows[fr].cards[fc].click();
+    return;
+  }
+});
+
+function closeDetail(){
+  $('detail').classList.add('hidden');
+  view='browse'; document.body.classList.remove('noscroll');
+  detailItem=null;
+  focusRow(fr,fc,false);
+}
+function closeSearch(){
+  $('search').classList.add('hidden');
+  view='browse'; document.body.classList.remove('noscroll');
+  $('searchInput').blur();
+}
+
+/* ---------- UI-Events ---------- */
+$('detailClose').onclick=closeDetail;
+$('detailPlay').onclick=()=>{ if(detailItem){ const cw=CONTINUE.find(c=>c.slug===detailItem.slug); openPlayer(detailItem, cw?cw.ep:1, cw?cw.pct/100:0); } };
+$('detailList').onclick=()=>{ if(detailItem) toggleMyList(detailItem); };
+$('detailLike').onclick=()=>toast('👍 Notiert —_mockup');
+$('searchBtn').onclick=openSearch;
+$('searchClose').onclick=closeSearch;
+$('bellBtn').onclick=()=>toast('🔔 Keine neuen Benachrichtigungen');
+let searchDebounce=null;
+$('searchInput').addEventListener('input',e=>{
+  clearTimeout(searchDebounce);
+  searchDebounce=setTimeout(()=>renderResults(e.target.value),120);
+});
+
+// Player-Controls
+$('pPlay').onclick=playerToggle;
+$('playerBigPlay').parentElement.addEventListener('click',e=>{ if(e.target.id==='playerBigPlay'||e.target.closest('.stage')){ if(e.target.closest('.centerinfo'))return; playerToggle(); } });
+$('pBack10').onclick=()=>{playerSeek(-10);armHideUI();};
+$('pFwd10').onclick=()=>{playerSeek(10);armHideUI();};
+$('pNext').onclick=nextEpisode;
+$('playerBack').onclick=closePlayer;
+$('skipIntro').onclick=()=>{
+  if (realMode){ const v=$('realVideo'); if(isFinite(v.duration)) v.currentTime=300; }
+  else P.t=300;
+  $('skipIntro').classList.remove('show'); updatePlayerUI(); toast('Intro übersprungen ⏭');
+};
+$('pSubs').onclick=function(){ this.classList.toggle('on'); toast(this.classList.contains('on')?'Untertitel DE an':'Untertitel aus'); };
+$('pSpeed').onclick=function(){ const seq=['1×','1.25×','1.5×','2×','0.5×']; const i=seq.indexOf(this.textContent); this.textContent=seq[(i+1)%seq.length]; const v=parseFloat(this.textContent); toast('Geschwindigkeit: '+this.textContent); if (realMode){ $('realVideo').playbackRate=v; } else { P.speed=v; } };
+$('pVol').onclick=function(){ this.textContent=this.textContent==='🔊'?'🔇':'🔊'; };
+$('timeline').addEventListener('click',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  const frac=(e.clientX-r.left)/r.width;
+  if (realMode){
+    const video=$('realVideo');
+    if (isFinite(video.duration)) video.currentTime=Math.floor(video.duration*Math.max(0,Math.min(0.999,frac)));
+    return;
+  }
+  P.t=Math.floor(P.dur*Math.max(0,Math.min(1,frac)));
+  $('countdown').classList.remove('show'); clearInterval(P.cdTimer);
+  updatePlayerUI(); maybeSkipIntro();
+});
+$('player').addEventListener('mousemove',()=>{ $('player').classList.remove('hideui'); armHideUI(); });
+$('cdPlay').onclick=()=>{ clearInterval(P.cdTimer); $('countdown').classList.remove('show'); openPlayer(P.item,P.epNum+1,0); };
+$('cdCancel').onclick=()=>{ clearInterval(P.cdTimer); $('countdown').classList.remove('show'); P.playing=true; updatePlayerUI(); };
+
+// Nav
+$('mainnav').addEventListener('click',e=>{
+  const a=e.target.closest('a'); if(!a) return; e.preventDefault();
+  document.querySelectorAll('#mainnav a').forEach(x=>x.classList.remove('active'));
+  a.classList.add('active');
+  if (a.dataset.nav==='listen'){ window.scrollTo({top:0,behavior:'smooth'}); toast(myList.size? 'Meine Liste oben in den Reihen ✓':'Meine Liste ist noch leer — drücke ＋ auf einer Karte'); }
+  else window.scrollTo({top:0,behavior:'smooth'});
+});
+window.addEventListener('scroll',()=>{ $('topnav').classList.toggle('scrolled', window.scrollY>30); },{passive:true});
+$('helpClose').onclick=()=>$('helpbar').remove();
+setTimeout(()=>{ const hb=$('helpbar'); if(hb) hb.style.opacity='1'; },300);
+setTimeout(()=>{ const hb=$('helpbar'); if(hb && !hb.dataset.keep){ hb.style.transition='opacity 1s'; hb.style.opacity='.35'; } },9000);
+
+/* ---------- Echte-Video-Verdrahtung + Server-Erkennung ---------- */
+(function(){
+  const video=$('realVideo');
+  video.addEventListener('timeupdate',()=>{ if(!realMode) return; P.t=video.currentTime; updatePlayerUI(); maybeSkipIntro(); });
+  video.addEventListener('play',()=>{ P.playing=true; updatePlayerUI(); armHideUI(); });
+  video.addEventListener('pause',()=>{ if(!realMode) return; P.playing=false; updatePlayerUI(); });
+  video.addEventListener('ended',()=>{ if(!realMode) return; P.playing=false; P.t=P.dur; updatePlayerUI(); onEpisodeEnd(); });
+  video.addEventListener('waiting',()=>{ if(realMode && P.playing){ $('playerNow').textContent='Pufferen…'; $('centerInfo').classList.remove('hidden'); } });
+  video.addEventListener('playing',()=>{ if(realMode){ $('centerInfo').classList.add('hidden'); } });
+})();
+
+fetch('/health').then(r=>r.ok?r.json():null).then(j=>{
+  SERVER.ok=!!(j&&j.ok);
+  const hb=$('helpbar');
+  if (hb){
+    if (SERVER.ok) hb.insertAdjacentHTML('beforeend','<br>🎬 <b>Echte Videos aktiv</b> — Resolve via server.mjs (erster Start dauert ~20 s, danach cached)');
+    else if (location.protocol==='file:') hb.insertAdjacentHTML('beforeend','<br>💡 Für echte Videos: <b>node server.mjs</b> starten → http://localhost:8787');
+  }
+}).catch(()=>{ SERVER.ok=false; });
+
+/* ---------- Start ---------- */
+initHero();
+renderRows();
+</script>
+</body>
+</html>
