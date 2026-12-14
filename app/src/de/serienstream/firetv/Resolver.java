@@ -139,6 +139,17 @@ public final class Resolver {
     private static volatile int generation = 0;
 
     /**
+     * Turnstile-Solver-API auf dem Raspberry Pi (LAN). Löst die Cloudflare-
+     * Challenge in einem echten Stealth-Chromium (~15-25 s) und liefert das
+     * Token. Token-IP-Bindung passt, weil TV + Pi im selben Heimnetz hängen.
+     * Fällt der Pi aus, greift der WebView-Turnstile-Fallback.
+     */
+    private static final String SOLVER_BASE = "http://192.168.178.167:5000";
+
+    /** TEST-SCHALTER (lokal): true = Fast-Path ueberspringen, um den Pi-Solver zu pruefen. */
+    private static final boolean SKIP_FAST_TEST = false;
+
+    /**
      * Safety-Net: wenn das iframe-Bridge-Gate im WebView selbst einen 302 liefert,
      * laeuft der Player im (cross-origin) iframe — da kann kein evaluateJavascript
      * ran. Aber der JW-Player im iframe holt die signierte m3u8 per HTTP; jeder
@@ -235,15 +246,18 @@ public final class Resolver {
                         }
                     });
 
-                    // --- Phase 1: HTTP-Fast-Path (funktioniert nur noch bei 302-Gates)
-                    java.util.List<String> candidates;
+                    // --- Phase 0: Seite per HTTP holen (Kandidaten + Sitekey + CSRF + Cookies)
+                    PageInfo pi = null;
                     try {
-                        candidates = fetchPlayUrls(slug, season, ep);
+                        pi = fetchPage(slug, season, ep);
                     } catch (Throwable t) {
-                        candidates = new java.util.ArrayList<>(); // WebView-Flow holt die Seite selbst
+                        Log.w(TAG, "Resolver: fetchPage fehlgeschlagen: " + t.getMessage());
                     }
+                    java.util.List<String> candidates = pi != null ? pi.candidates : new java.util.ArrayList<String>();
+
+                    // --- Phase 1: HTTP-Fast-Path (funktioniert nur noch bei 302-Gates)
                     StringBuilder errors = new StringBuilder();
-                    for (String playUrl : candidates) {
+                    for (String playUrl : SKIP_FAST_TEST ? new java.util.ArrayList<String>() : candidates) {
                         if (gen != generation) { err = "cancelled"; break; }
                         try {
                             String target = followGate(playUrl);           // 2)
@@ -259,7 +273,27 @@ public final class Resolver {
                         }
                     }
 
-                    // --- Phase 2: Turnstile-WebView-Flow (der Regelfall inzwischen)
+                    // --- Phase 2: Pi-Solver (Turnstile in echtem Chromium auf dem RasPi)
+                    if (m3u8 == null && !"cancelled".equals(err)
+                            && pi != null && !pi.candidates.isEmpty() && !pi.sitekey.isEmpty()) {
+                        try {
+                            cb.onPrepare("Sicherheitscheck wird auf dem Raspberry gelöst… (~20 s)");
+                            String t = tFromPlayUrl(pi.candidates.get(0));
+                            String target = solveWithSolver(pageUrl, pi.sitekey, t, pi.csrf, pi.cookies);
+                            if (gen != generation) { err = "cancelled"; }
+                            else {
+                                String playerUrl = extractPlayerTarget(target);
+                                m3u8 = pollPlayerHost(a, host, playerUrl, gen);
+                            }
+                        } catch (Throwable t) {
+                            String msg = (t.getMessage() != null) ? t.getMessage() : String.valueOf(t);
+                            Log.w(TAG, "Resolver: Pi-Solver fehlgeschlagen: " + msg);
+                            errors.append("Solver: ").append(msg).append(" | ");
+                            if ("cancelled".equals(msg)) { err = "cancelled"; }
+                        }
+                    }
+
+                    // --- Phase 3: Turnstile-WebView-Flow (letzter Ausweg)
                     if (m3u8 == null && !"cancelled".equals(err)) {
                         cb.onPrepare("Sicherheitscheck wird vorbereitet…");
                         try {
@@ -535,6 +569,11 @@ public final class Resolver {
      */
     private static String postGateWithTurnstile(String t, String csrf, String turnstile,
                                                 String referer) throws Exception {
+        return postGateWithTurnstile(t, csrf, turnstile, referer, "");
+    }
+
+    private static String postGateWithTurnstile(String t, String csrf, String turnstile,
+                                                String referer, String sessionCookies) throws Exception {
         String url = "https://serienstream.to/r?t=" + enc(t);
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         try {
@@ -547,11 +586,13 @@ public final class Resolver {
             c.setRequestProperty("Referer", referer);
             c.setRequestProperty("Origin", "https://serienstream.to");
             c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
-            String cookies = "";
-            try {
-                String ck = CookieManager.getInstance().getCookie("https://serienstream.to/");
-                if (ck != null) cookies = ck;
-            } catch (Throwable ignored) { }
+            String cookies = sessionCookies != null ? sessionCookies : "";
+            if (cookies.isEmpty()) {
+                try {
+                    String ck = CookieManager.getInstance().getCookie("https://serienstream.to/");
+                    if (ck != null) cookies = ck;
+                } catch (Throwable ignored) { }
+            }
             if (!cookies.isEmpty()) c.setRequestProperty("Cookie", cookies);
 
             String body = "_token=" + enc(csrf) + "&t=" + enc(t)
@@ -604,14 +645,59 @@ public final class Resolver {
 
     // ------------------------------------------------------------- HTTP-Teile
 
+    /** Alles, was die Episode-Seite fuer die Resolve-Wege hergibt. */
+    private static final class PageInfo {
+        final java.util.List<String> candidates;
+        final String sitekey;
+        final String csrf;
+        final String cookies; // "__ddg1_=..; __ddg9_=.." fuer den Gate-POST
+        PageInfo(java.util.List<String> candidates, String sitekey, String csrf, String cookies) {
+            this.candidates = candidates; this.sitekey = sitekey; this.csrf = csrf; this.cookies = cookies;
+        }
+    }
+
     /**
-     * Episode-Seite -> sortierte data-play-url-Kandidaten
-     * (VOE Deutsch > VOE > Dood Deutsch > erster Link), dedupliziert.
+     * Episode-Seite per HTTP: Play-Link-Kandidaten (VOE/DE priorisiert),
+     * Turnstile-Sitekey, CSRF-Token und Session-Cookies mitschneiden.
      */
-    private static java.util.List<String> fetchPlayUrls(String slug, int season, int ep) throws Exception {
+    private static PageInfo fetchPage(String slug, int season, int ep) throws Exception {
         String url = "https://serienstream.to/serie/" + slug + "/staffel-" + season + "/episode-" + ep;
-        String html = Util.httpGet(url, "text/html", Util.UA);
-        if (html == null) throw new Exception("Episode-Seite nicht erreichbar");
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        String html;
+        String cookies = "";
+        try {
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(10000);
+            c.setRequestProperty("User-Agent", Util.UA);
+            c.setRequestProperty("Accept", "text/html");
+            int code = c.getResponseCode();
+            if (code != 200) throw new Exception("Episode-Seite HTTP " + code);
+            java.io.BufferedReader r = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            r.close();
+            html = sb.toString();
+            // Set-Cookie-Header einsammeln (name=value-Parts, fuer den spaeteren POST)
+            StringBuilder ck = new StringBuilder();
+            for (java.util.Map.Entry<String, java.util.List<String>> e : c.getHeaderFields().entrySet()) {
+                if ("Set-Cookie".equalsIgnoreCase(e.getKey()) && e.getValue() != null) {
+                    for (String sc : e.getValue()) {
+                        int semi = sc.indexOf(';');
+                        String nv = (semi > 0) ? sc.substring(0, semi) : sc;
+                        if (nv.contains("=")) {
+                            if (ck.length() > 0) ck.append("; ");
+                            ck.append(nv.trim());
+                        }
+                    }
+                }
+            }
+            cookies = ck.toString();
+        } finally {
+            try { c.disconnect(); } catch (Throwable ignored) { }
+        }
+
         Pattern p = Pattern.compile("<\\w+\\b[^>]*data-play-url=\"([^\"]+)\"[^>]*>");
         Matcher m = p.matcher(html);
         String first = null, voeDe = null, voe = null, doodDe = null;
@@ -633,9 +719,79 @@ public final class Resolver {
             if (cand != null && seen.add(cand)) out.add(cand);
         }
         if (out.isEmpty()) throw new Exception("Keine data-play-url-Links auf Episode-Seite");
+
+        String sitekey = "";
+        Matcher ms = Pattern.compile("data-turnstile-sitekey=\"([^\"]+)\"").matcher(html);
+        if (ms.find()) sitekey = ms.group(1);
+        String csrf = "";
+        Matcher mc = Pattern.compile("name=\"_token\"\\s+value=\"([^\"]+)\"").matcher(html);
+        if (mc.find()) csrf = mc.group(1);
+
         Log.i(TAG, "Resolver: " + out.size() + " Play-Link-Kandidaten (beste: "
-                + (voeDe != null ? "VOE/DE" : voe != null ? "VOE" : doodDe != null ? "DOOD/DE" : "erster") + ")");
-        return out;
+                + (voeDe != null ? "VOE/DE" : voe != null ? "VOE" : doodDe != null ? "DOOD/DE" : "erster")
+                + ") sitekey=" + (sitekey.isEmpty() ? "kein" : "ja") + " cookies=" + (cookies.isEmpty() ? "keine" : "ja"));
+        return new PageInfo(out, sitekey, csrf, cookies);
+    }
+
+    /** t-Token (URL-dekodiert) aus einem /r?t=...-Play-Link holen. */
+    private static String tFromPlayUrl(String playUrl) throws Exception {
+        int i = playUrl.indexOf("t=");
+        if (i < 0) throw new Exception("Play-Link ohne t-Parameter");
+        String tEnc = playUrl.substring(i + 2);
+        int amp = tEnc.indexOf('&');
+        if (amp >= 0) tEnc = tEnc.substring(0, amp);
+        return java.net.URLDecoder.decode(tEnc, "UTF-8");
+    }
+
+    /** Einfacher GET, Body als String ( fuer Solver-API ). */
+    private static String httpGetBody(String urlStr) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
+        try {
+            c.setConnectTimeout(6000);
+            c.setReadTimeout(15000);
+            c.setRequestProperty("User-Agent", Util.UA);
+            int code = c.getResponseCode();
+            java.io.InputStream is = (code >= 200 && code < 300) ? c.getInputStream() : c.getErrorStream();
+            return readAll(is);
+        } finally {
+            try { c.disconnect(); } catch (Throwable ignored) { }
+        }
+    }
+
+    /**
+     * Pi-Solver-Pfad: Turnstile auf dem RasPi loessen lassen, dann Gate-POST
+     * mit Token + CSRF + Session-Cookies. Liefert das Redirect-Ziel (voe/Player).
+     */
+    private static String solveWithSolver(String pageUrl, String sitekey, String t,
+                                          String csrf, String cookies) throws Exception {
+        String start = httpGetBody(SOLVER_BASE + "/turnstile?url="
+                + enc(pageUrl) + "&sitekey=" + enc(sitekey));
+        JSONObject jo;
+        try { jo = new JSONObject(start); } catch (Throwable tt) {
+            throw new Exception("Solver-Antwort unlesbar: " + start.substring(0, Math.min(120, start.length())));
+        }
+        String taskId = jo.optString("task_id", "");
+        if (taskId.isEmpty()) throw new Exception("Solver ohne task_id");
+        Log.i(TAG, "Resolver: Solver-Task gestartet, warte…");
+
+        long deadline = System.currentTimeMillis() + 100_000;
+        String token = null;
+        while (System.currentTimeMillis() < deadline) {
+            Thread.sleep(3000);
+            String res = httpGetBody(SOLVER_BASE + "/result?id=" + enc(taskId));
+            JSONObject jr;
+            try { jr = new JSONObject(res); } catch (Throwable tt) { continue; }
+            String val = jr.optString("value", "");
+            if (!val.isEmpty()) { token = val; break; }
+            String status = jr.optString("status", "");
+            if (!status.isEmpty() && !"processing".equals(status)) {
+                throw new Exception("Solver-Status: " + status);
+            }
+        }
+        if (token == null) throw new Exception("Solver-Timeout (100s)");
+        Log.i(TAG, "Resolver: Solver-Token erhalten (" + token.length() + " Zeichen)");
+
+        return postGateWithTurnstile(t, csrf, token, pageUrl, cookies);
     }
 
     private static String attr(String tag, String name) {
