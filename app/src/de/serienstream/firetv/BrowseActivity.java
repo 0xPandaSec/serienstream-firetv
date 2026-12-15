@@ -42,7 +42,7 @@ import java.util.Set;
 public class BrowseActivity extends Activity {
 
     private static final String TAG = "SerienStream";
-    private static final int CURRENT_VERSION_CODE = 9;
+    private static final int CURRENT_VERSION_CODE = 10;
 
     private Catalog catalog;
     private SharedPreferences prefs;
@@ -118,6 +118,9 @@ public class BrowseActivity extends Activity {
             @Override public void run() { openSearch(); } }));
         nav.addView(navButton("Meine Liste", new Runnable() {
             @Override public void run() { rebuildRows(); Util.toast(BrowseActivity.this, "Meine Liste aktualisiert"); } }));
+        nav.addView(navButton("Optionen", new Runnable() {
+            @Override public void run() {
+                startActivity(new Intent(BrowseActivity.this, OptionsActivity.class)); } }));
         nav.addView(navButton("Web-Modus", new Runnable() {
             @Override public void run() {
                 startActivity(new Intent(BrowseActivity.this, MainActivity.class)); } }));

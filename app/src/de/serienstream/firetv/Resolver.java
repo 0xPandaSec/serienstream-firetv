@@ -139,12 +139,12 @@ public final class Resolver {
     private static volatile int generation = 0;
 
     /**
-     * Turnstile-Solver-API auf dem Raspberry Pi (LAN). Löst die Cloudflare-
-     * Challenge in einem echten Stealth-Chromium (~15-25 s) und liefert das
-     * Token. Token-IP-Bindung passt, weil TV + Pi im selben Heimnetz hängen.
-     * Fällt der Pi aus, greift der WebView-Turnstile-Fallback.
+     * Standard-Adresse der Turnstile-Solver-API auf dem Raspberry Pi (LAN).
+     * Ueberschreibbar ueber die Optionen-Seite (prefs "solver_url").
+     * Löst die Cloudflare-Challenge in einem echten Stealth-Chromium (~15-25 s);
+     * Token-IP-Bindung passt, weil TV + Pi im selben Heimnetz haengen.
      */
-    private static final String SOLVER_BASE = "http://192.168.178.167:5000";
+    public static final String SOLVER_BASE_DEFAULT = "http://192.168.178.167:5000";
 
     /** TEST-SCHALTER (lokal): true = Fast-Path ueberspringen, um den Pi-Solver zu pruefen. */
     private static final boolean SKIP_FAST_TEST = false;
@@ -273,13 +273,19 @@ public final class Resolver {
                         }
                     }
 
+                    // --- Solver-Modus aus den Optionen (pi | manual | off)
+                    android.content.SharedPreferences sp = a.getSharedPreferences(
+                            "serienstream-native", android.content.Context.MODE_PRIVATE);
+                    String solverMode = sp.getString("solver_mode", "pi");
+                    String solverUrl = sp.getString("solver_url", SOLVER_BASE_DEFAULT);
+
                     // --- Phase 2: Pi-Solver (Turnstile in echtem Chromium auf dem RasPi)
-                    if (m3u8 == null && !"cancelled".equals(err)
+                    if (m3u8 == null && !"cancelled".equals(err) && "pi".equals(solverMode)
                             && pi != null && !pi.candidates.isEmpty() && !pi.sitekey.isEmpty()) {
                         try {
                             cb.onPrepare("Sicherheitscheck wird auf dem Raspberry gelöst… (~20 s)");
                             String t = tFromPlayUrl(pi.candidates.get(0));
-                            String target = solveWithSolver(pageUrl, pi.sitekey, t, pi.csrf, pi.cookies);
+                            String target = solveWithSolver(solverUrl, pageUrl, pi.sitekey, t, pi.csrf, pi.cookies);
                             if (gen != generation) { err = "cancelled"; }
                             else {
                                 String playerUrl = extractPlayerTarget(target);
@@ -293,8 +299,8 @@ public final class Resolver {
                         }
                     }
 
-                    // --- Phase 3: Turnstile-WebView-Flow (letzter Ausweg)
-                    if (m3u8 == null && !"cancelled".equals(err)) {
+                    // --- Phase 3: Turnstile-WebView-Flow (selbst lösen / letzter Ausweg)
+                    if (m3u8 == null && !"cancelled".equals(err) && !"off".equals(solverMode)) {
                         cb.onPrepare("Sicherheitscheck wird vorbereitet…");
                         try {
                             m3u8 = turnstileFlow(a, host, pageUrl, gen, cb);
@@ -762,9 +768,9 @@ public final class Resolver {
      * Pi-Solver-Pfad: Turnstile auf dem RasPi loessen lassen, dann Gate-POST
      * mit Token + CSRF + Session-Cookies. Liefert das Redirect-Ziel (voe/Player).
      */
-    private static String solveWithSolver(String pageUrl, String sitekey, String t,
+    private static String solveWithSolver(String base, String pageUrl, String sitekey, String t,
                                           String csrf, String cookies) throws Exception {
-        String start = httpGetBody(SOLVER_BASE + "/turnstile?url="
+        String start = httpGetBody(base + "/turnstile?url="
                 + enc(pageUrl) + "&sitekey=" + enc(sitekey));
         JSONObject jo;
         try { jo = new JSONObject(start); } catch (Throwable tt) {
@@ -778,7 +784,7 @@ public final class Resolver {
         String token = null;
         while (System.currentTimeMillis() < deadline) {
             Thread.sleep(3000);
-            String res = httpGetBody(SOLVER_BASE + "/result?id=" + enc(taskId));
+            String res = httpGetBody(base + "/result?id=" + enc(taskId));
             JSONObject jr;
             try { jr = new JSONObject(res); } catch (Throwable tt) { continue; }
             String val = jr.optString("value", "");
