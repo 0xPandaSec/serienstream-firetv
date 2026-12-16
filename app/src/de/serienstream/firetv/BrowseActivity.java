@@ -42,7 +42,7 @@ import java.util.Set;
 public class BrowseActivity extends Activity {
 
     private static final String TAG = "SerienStream";
-    private static final int CURRENT_VERSION_CODE = 11;
+    private static final int CURRENT_VERSION_CODE = 12;
 
     private Catalog catalog;
     private SharedPreferences prefs;

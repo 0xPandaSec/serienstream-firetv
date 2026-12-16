@@ -895,6 +895,7 @@ public final class Resolver {
                 Log.i(TAG, "Resolver: Playlist nach " + polls + " Polls / "
                         + ((System.currentTimeMillis() - start) / 1000) + "s");
                 quietWebView(a, host); // JW-Seite darf nicht heimlich weiterlaufen
+                shrinkWebView(a, host); // fullscreen-seite wuerst sonst dem Video weg
                 return v;
             }
         }

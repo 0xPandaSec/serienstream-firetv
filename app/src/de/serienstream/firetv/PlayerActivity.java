@@ -533,6 +533,9 @@ public class PlayerActivity extends Activity {
         countdownOverlay.setVisibility(View.GONE);
         skipIntro.setVisibility(View.GONE);
         bufferingBadge.setVisibility(View.GONE);
+        // WebView wieder sichtbar (letzter Lauf hat es beim Start verdeckt) —
+        // Turnstile-Phase braucht es, Fast-Path wird vom Overlay abgedeckt.
+        try { resolverWeb.setVisibility(View.VISIBLE); } catch (Throwable ignored) { }
         prepareText.setText("WIRD VORBEREITET…");
         prepareSub.setText(title + " · Staffel " + season + " · Episode " + ep
                 + (startFrac > 0.01 ? " · ab " + Math.round(startFrac * 100) + " %" : ""));
@@ -576,6 +579,12 @@ public class PlayerActivity extends Activity {
     private void startPlayback(String m3u8) {
         String logUrl = m3u8.length() > 140 ? m3u8.substring(0, 140) + "…" : m3u8;
         Log.i(TAG, "Player: m3u8: " + logUrl);
+        // WICHTIG: Resolver-WebView (fullscreen, zeigt zuletzt die voe-Player-Seite)
+        // darf das Video-Surface nicht verdecken — ausblenden + Restload stoppen.
+        try {
+            resolverWeb.setVisibility(View.GONE);
+            resolverWeb.stopLoading();
+        } catch (Throwable ignored) { }
         releasePlayer();
         try {
             player = new ExoPlayer.Builder(this).build();
@@ -642,6 +651,9 @@ public class PlayerActivity extends Activity {
     private void handlePlaybackState(int state) {
         if (isFinishing() || player == null) return;
         if (state == Player.STATE_READY) {
+            // Badge immer verstecken — auch wenn dazwischen einmal pufferte
+            // (der alte Code tat es nur beim allerersten READY).
+            bufferingBadge.setVisibility(View.GONE);
             if (!playerReady) {
                 playerReady = true;
                 durationMs = player.getDuration();
