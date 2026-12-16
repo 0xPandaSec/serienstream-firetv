@@ -42,7 +42,7 @@ import java.util.Set;
 public class BrowseActivity extends Activity {
 
     private static final String TAG = "SerienStream";
-    private static final int CURRENT_VERSION_CODE = 10;
+    private static final int CURRENT_VERSION_CODE = 11;
 
     private Catalog catalog;
     private SharedPreferences prefs;
@@ -51,12 +51,24 @@ public class BrowseActivity extends Activity {
     private LinearLayout content;
     private TextView navLogo;
 
-    // Themen-Reihen wie im Mockup (Name, Regex-Filter ueber den Such-Index)
+    // --- Manuelle Reihen-/Fokussteuerung (Netflix-style, deterministisch).
+    // rows.get(0) ist immer die Navbar; danach die Inhaltsreihen.
+    private static final class Row {
+        final List<View> cards = new ArrayList<>();
+        HorizontalScrollView hsv; // null = Navbar (keine HSV, immer sichtbar)
+    }
+    private final List<Row> rows = new ArrayList<>();
+    private Row navRow;
+    private int curRow = 1;  // Startfokus: erste Inhaltsreihe
+    private int curCol = 0;
+
+    // Themen-Reihen: Genre-Schluessel (Komma-getrennt) filtert Katalog-Items
+    // mit echtem Poster. Leere Reihen werden uebersprungen.
     private static final String[][] ROWS = {
-            { "Beliebt bei dir", "" },
-            { "Thriller & Krimi", "(?i)(crime|killer|thriller|detective|mord|rimi|krimi)" },
-            { "Serien zum Durchschauen", "" },
-            { "Doku & Reality", "(?i)(doc|reality|netflix)" },
+            { "Thriller & Krimi", "crime,thriller,mystery" },
+            { "Sci-Fi, Fantasy & Horror", "scifi,fantasy,horror" },
+            { "Action & Abenteuer", "action,adventure" },
+            { "Doku & Reality", "doc,reality" },
     };
 
     @Override protected void onCreate(Bundle savedInstanceState) {
@@ -114,22 +126,30 @@ public class BrowseActivity extends Activity {
         View spacer = new View(this);
         nav.addView(spacer, new LinearLayout.LayoutParams(0, 0, 1f));
 
-        nav.addView(navButton("Suche", new Runnable() {
-            @Override public void run() { openSearch(); } }));
-        nav.addView(navButton("Meine Liste", new Runnable() {
-            @Override public void run() { rebuildRows(); Util.toast(BrowseActivity.this, "Meine Liste aktualisiert"); } }));
-        nav.addView(navButton("Optionen", new Runnable() {
+        navRow = new Row();
+        addNav(nav, "Suche", new Runnable() {
+            @Override public void run() { openSearch(); } });
+        addNav(nav, "Meine Liste", new Runnable() {
+            @Override public void run() { rebuildRows(); Util.toast(BrowseActivity.this, "Meine Liste aktualisiert"); } });
+        addNav(nav, "Optionen", new Runnable() {
             @Override public void run() {
-                startActivity(new Intent(BrowseActivity.this, OptionsActivity.class)); } }));
-        nav.addView(navButton("Web-Modus", new Runnable() {
+                startActivity(new Intent(BrowseActivity.this, OptionsActivity.class)); } });
+        addNav(nav, "Web-Modus", new Runnable() {
             @Override public void run() {
-                startActivity(new Intent(BrowseActivity.this, MainActivity.class)); } }));
-        nav.addView(navButton("DNS-Check", new Runnable() {
-            @Override public void run() { Updater.checkDns(BrowseActivity.this, true); } }));
-        nav.addView(navButton("Update", new Runnable() {
-            @Override public void run() { Updater.check(BrowseActivity.this, true, CURRENT_VERSION_CODE); } }));
+                startActivity(new Intent(BrowseActivity.this, MainActivity.class)); } });
+        addNav(nav, "DNS-Check", new Runnable() {
+            @Override public void run() { Updater.checkDns(BrowseActivity.this, true); } });
+        addNav(nav, "Update", new Runnable() {
+            @Override public void run() { Updater.check(BrowseActivity.this, true, CURRENT_VERSION_CODE); } });
 
         return nav;
+    }
+
+    /** Nav-Button erstellen, anordnen und in der Navigations-Reihe registrieren. */
+    private void addNav(LinearLayout nav, String label, final Runnable action) {
+        TextView t = navButton(label, action);
+        nav.addView(t);
+        navRow.cards.add(t);
     }
 
     private TextView navButton(final String label, final Runnable action) {
@@ -154,6 +174,8 @@ public class BrowseActivity extends Activity {
     /** Rows komplett neu aufbauen (nach Suche/Liste-Aenderung). */
     private void rebuildRows() {
         content.removeAllViews();
+        rows.clear();
+        if (navRow != null) rows.add(navRow);
 
         addSectionTitle("Fortsetzen");
         List<Map.Entry<Catalog.Item, CardTile>> cont = continueWatching();
@@ -168,15 +190,37 @@ public class BrowseActivity extends Activity {
         if (my.isEmpty()) {
             addEmptyHint("In der Detailseite mit „＋ Meine Liste“ füllen.");
         } else {
-            addRow(itemsToCards(my, null, 0), null);
+            addRowWithOpeners(itemsToCards(my, null, 0), null);
+        }
+
+        // "Beliebt bei dir": echte Serien (mit Genre/Poster), deterministische Auswahl
+        List<Catalog.Item> popular = catalog.featuredPicks(14, "beliebt");
+        if (!popular.isEmpty()) {
+            addSectionTitle("Beliebt bei dir");
+            addRowWithOpeners(itemsToCards(popular, null, 0), null);
         }
 
         for (String[] r : ROWS) {
+            List<Catalog.Item> picks = catalog.pickByGenre(r[1], 14, r[0]);
+            if (picks.isEmpty()) continue; // leere Reihe komplett ueberspringen
             addSectionTitle(r[0]);
-            List<Catalog.Item> picks = catalog.pickFromSearch(r[1], 14, r[0]);
-            if (picks.isEmpty()) addEmptyHint("(Reihe derzeit leer)");
-            else addRow(itemsToCards(picks, null, 0), null);
+            addRowWithOpeners(itemsToCards(picks, null, 0), null);
         }
+
+        refocusTrackedPosition();
+    }
+
+    /** Nach dem rebuild: Fokus auf gemerkte Zeile/Spalte setzen. */
+    private void refocusTrackedPosition() {
+        content.post(new Runnable() {
+            @Override public void run() {
+                if (rows.size() <= 1) return;
+                curRow = clamp(curRow, 1, rows.size() - 1);
+                Row row = rows.get(curRow);
+                curCol = clamp(curCol, 0, Math.max(0, row.cards.size() - 1));
+                focusInRow(row, curCol);
+            }
+        });
     }
 
     private void addSectionTitle(String t) {
@@ -200,12 +244,8 @@ public class BrowseActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
-    /** Horizontale Reihe aus Kacheln (HorizontalScrollView + Fokus-scroll-Logik). */
-    private void addRow(List<Map.Entry<Catalog.Item, CardTile>> cards, String unused) {
-        addRowWithOpeners(cards, null);
-    }
-
-    /** Wie addRow, aber openers (Item -> Folge) erlaubt Direkt-Resume statt Detailseite. */
+    /** Horizontale Reihe aus Kacheln; registriert die Reihe fuer die Fernbedienungssteuerung.
+     *  openers (Item -> Folge) erlauben Direkt-Resume statt Detailseite. */
     private void addRowWithOpeners(List<Map.Entry<Catalog.Item, CardTile>> cards,
                                    final Map<Catalog.Item, Integer> openers) {
         HorizontalScrollView hsv = new HorizontalScrollView(this);
@@ -213,6 +253,8 @@ public class BrowseActivity extends Activity {
         LinearLayout inner = new LinearLayout(this);
         inner.setOrientation(LinearLayout.HORIZONTAL);
         inner.setPadding(Util.dp(this, 40), Util.dp(this, 4), Util.dp(this, 40), Util.dp(this, 10));
+        Row row = new Row();
+        row.hsv = hsv;
         for (Map.Entry<Catalog.Item, CardTile> e : cards) {
             final Catalog.Item item = e.getKey();
             final CardTile card = e.getValue();
@@ -230,10 +272,12 @@ public class BrowseActivity extends Activity {
                 }
             });
             inner.addView(card);
+            row.cards.add(card);
         }
         hsv.addView(inner);
         content.addView(hsv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        rows.add(row);
     }
 
     /** Player direkt mit gespeicherter Folge starten (Resume passiert im Player). */
@@ -436,12 +480,96 @@ public class BrowseActivity extends Activity {
         });
     }
 
+    // ------------------------------------------------------------------ Fernbedienungs-Navigation
+    // Deterministische Reihen-/Spaltensteuerung (Netflix-style). WICHTIG:
+    // UP/DOWN werden im View-Baum (ScrollView-Kette) verschluckt, bevor sie
+    // Activity.onKeyDown erreichen — deshalb greift dispatchKeyEvent frueher.
+    // LEFT/RIGHT kommen durch; der DownTime-Guard verhindert Doppel-Handling.
+
+    private long navHandledDownTime = -1;
+
+    private static boolean isArrow(int keyCode) {
+        return keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN
+                || keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT;
+    }
+
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        int kc = event.getKeyCode();
+        if (event.getAction() == KeyEvent.ACTION_DOWN && isArrow(kc)) {
+            navHandledDownTime = event.getDownTime();
+            handleArrow(kc);
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
     @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (isArrow(keyCode)) {
+            if (event.getDownTime() == navHandledDownTime) return true; // schon in dispatchKeyEvent
+            if (handleArrow(keyCode)) return true;
+        }
         if (keyCode == KeyEvent.KEYCODE_SEARCH || keyCode == KeyEvent.KEYCODE_BUTTON_C) {
             openSearch();
             return true;
         }
         return super.onKeyDown(keyCode, event);
+    }
+
+    private boolean handleArrow(int keyCode) {
+        if (rows.isEmpty()) return false;
+        curRow = clamp(curRow, 0, rows.size() - 1);
+        Row row = rows.get(curRow);
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+                curCol = clamp(curCol - 1, 0, Math.max(0, row.cards.size() - 1));
+                break;
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                curCol = clamp(curCol + 1, 0, Math.max(0, row.cards.size() - 1));
+                break;
+            case KeyEvent.KEYCODE_DPAD_UP:
+                if (curRow == 0) return true;
+                curRow--;
+                curCol = clamp(curCol, 0, Math.max(0, rows.get(curRow).cards.size() - 1));
+                break;
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                if (curRow >= rows.size() - 1) return true;
+                curRow++;
+                curCol = clamp(curCol, 0, Math.max(0, rows.get(curRow).cards.size() - 1));
+                break;
+            default:
+                return false;
+        }
+        focusInRow(rows.get(curRow), curCol);
+        return true;
+    }
+
+    private void focusInRow(Row row, int col) {
+        if (row == null || col < 0 || col >= row.cards.size()) return;
+        View v = row.cards.get(col);
+        v.requestFocus();
+        ensureVisible(row, v);
+    }
+
+    /** Vertical scroll the outer ScrollView so the card's row is fully visible.
+     *  Horizontal scrolling is handled by the card's focus listener (HSV). */
+    private void ensureVisible(Row row, View v) {
+        if (row.hsv == null) return; // navbar: always visible
+        int y = v.getTop();
+        View p = (View) v.getParent();
+        while (p != null && p != content) { y += p.getTop(); p = (View) p.getParent(); }
+        int top = y - Util.dp(this, 12);
+        int bottom = y + v.getHeight() + Util.dp(this, 12);
+        int sy = scroll.getScrollY();
+        int vh = scroll.getHeight();
+        if (vh <= 0) return;
+        if (top < sy) scroll.scrollTo(0, Math.max(0, top));
+        else if (bottom > sy + vh) {
+            scroll.scrollTo(0, Math.min(Math.max(0, content.getHeight() - vh), bottom - vh));
+        }
+    }
+
+    private static int clamp(int v, int lo, int hi) {
+        return Math.max(lo, Math.min(hi, v));
     }
 
     @Override protected void onResume() {

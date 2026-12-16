@@ -55,8 +55,9 @@ public class CardTile extends LinearLayout {
             img = null;
             gradientTitle = new TextView(c);
             gradientTitle.setText(item.title);
-            gradientTitle.setTextColor(0xD9FFFFFF);
-            gradientTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            gradientTitle.setTextColor(0xE6FFFFFF);
+            gradientTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            gradientTitle.setTypeface(null, android.graphics.Typeface.BOLD);
             gradientTitle.setGravity(Gravity.CENTER);
             gradientTitle.setPadding(dp(c, 10), dp(c, 10), dp(c, 10), dp(c, 10));
             gradientTitle.setBackground(gradientFor(item.title));
@@ -127,8 +128,10 @@ public class CardTile extends LinearLayout {
         setScaleX(target);
         setScaleY(target);
         stroke.setStroke(focused ? dp(getContext(), 3) : 0, 0xFFFFFF);
-        if (focused) bringToFront();
-        requestLayout();
+        // Z-Order statt bringToFront(): Das Umhaengen der Children hat die
+        // Fokus-Traversierung durcheinandergebracht (Kacheln "hebelten" fest).
+        setTranslationZ(focused ? 20f : 0f);
+        invalidate();
     }
 
     public static GradientDrawable gradientFor(String title) {

@@ -27,10 +27,19 @@ public final class Catalog {
         public final String slug;
         public final String title;
         public final String img;   // Asset-Pfad "img/xxx.jpg" oder null
+        public final String[] genres; // z. B. {"crime","thriller"} — steuert Themen-Reihen
         public Item(String slug, String title, String img) {
-            this.slug = slug; this.title = title; this.img = img;
+            this(slug, title, img, null);
+        }
+        public Item(String slug, String title, String img, String[] genres) {
+            this.slug = slug; this.title = title; this.img = img; this.genres = genres;
         }
         public boolean hasImg() { return img != null && !img.isEmpty(); }
+        public boolean hasGenre(String g) {
+            if (genres == null) return false;
+            for (String x : genres) if (x != null && x.equalsIgnoreCase(g)) return true;
+            return false;
+        }
         // Value-Semantik ueber den Slug: itemForSlug erzeugt frische Instanzen,
         // Dedup/Map-Lookups muessen trotzdem zusammenfallen.
         @Override public boolean equals(Object o) {
@@ -72,7 +81,13 @@ public final class Catalog {
                 String title = o.optString("title", "");
                 String img = o.optString("img", "");
                 if (slug.isEmpty()) continue;
-                Item it = new Item(slug, title, img.isEmpty() ? null : img);
+                String[] genres = null;
+                JSONArray ga = o.optJSONArray("genres");
+                if (ga != null && ga.length() > 0) {
+                    genres = new String[ga.length()];
+                    for (int gi = 0; gi < ga.length(); gi++) genres[gi] = ga.optString(gi, "");
+                }
+                Item it = new Item(slug, title, img.isEmpty() ? null : img, genres);
                 items.add(it);
                 bySlug.put(slug, it);
                 if (it.hasImg()) featured.add(it);
@@ -217,6 +232,39 @@ public final class Catalog {
             out.add(new Item(slugify(title), title, null));
         }
         return out;
+    }
+
+    /** "Beliebt bei dir": echte Serien (mit Genres), deterministische Auswahl. */
+    public List<Item> featuredPicks(int n, String salt) {
+        List<Item> matches = new ArrayList<>();
+        for (Item it : items) if (it.genres != null && it.genres.length > 0) matches.add(it);
+        return deterministicPick(matches, n, salt);
+    }
+
+    /** Items mit mindestens einem der Genome (Komma-Liste), deterministisch. */
+    public List<Item> pickByGenre(String genreCsv, int n, String salt) {
+        List<Item> matches = new ArrayList<>();
+        if (genreCsv == null || genreCsv.isEmpty()) return matches;
+        String[] gs = genreCsv.split(",");
+        for (Item it : items) {
+            for (String g : gs) {
+                if (it.hasGenre(g.trim())) { matches.add(it); break; }
+            }
+        }
+        return deterministicPick(matches, n, salt);
+    }
+
+    /** Stabile Pseudo-Zufallsauswahl (Hash-Ordnung mit Salt) — gleiche Auswahl
+     *  ueber App-Neustarts, aber fuer den Nutzer "abwechselnd". */
+    private static List<Item> deterministicPick(List<Item> src, int n, String salt) {
+        if (src.size() <= n) return new ArrayList<>(src);
+        List<Item> sorted = new ArrayList<>(src);
+        java.util.Collections.sort(sorted, new java.util.Comparator<Item>() {
+            @Override public int compare(Item a, Item b) {
+                return Integer.compare(Util.hash(a.slug + "|" + salt), Util.hash(b.slug + "|" + salt));
+            }
+        });
+        return new ArrayList<>(sorted.subList(0, n));
     }
 
     private static String slugify(String title) {
