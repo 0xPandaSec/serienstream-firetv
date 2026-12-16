@@ -65,11 +65,13 @@ public final class Catalog {
 
     public final List<Item> items = new ArrayList<>();
     public final List<Item> featured = new ArrayList<>();   // echte Serien mit Bild
-    public final List<String> searchTitles = new ArrayList<>();
+    /** 11k-Such-Index mit ECHTEN Slugs (von /serien gescrapt), ohne Bild. */
+    public final List<Item> searchEntries = new ArrayList<>();
     public final Map<String, List<Episode>> realEpisodes = new HashMap<>();
 
     private final Map<String, Bitmap> bitmapCache = new HashMap<>();
     private final Map<String, Item> bySlug = new HashMap<>();
+    private final Map<String, Item> searchBySlug = new HashMap<>();
 
     private Catalog(JSONObject root) throws Exception {
         JSONArray itemsArr = root.optJSONArray("items");
@@ -97,7 +99,14 @@ public final class Catalog {
         if (search != null) {
             for (int i = 0; i < search.length(); i++) {
                 JSONObject o = search.optJSONObject(i);
-                if (o != null) searchTitles.add(o.optString("title", ""));
+                if (o == null) continue;
+                String slug = o.optString("slug", "");
+                String title = o.optString("title", "");
+                if (slug.isEmpty() || title.isEmpty()) continue;
+                if (bySlug.containsKey(slug)) continue; // echtes Item (mit Bild) gewinnt
+                Item it = new Item(slug, title, null);
+                searchEntries.add(it);
+                searchBySlug.put(slug, it);
             }
         }
         JSONObject series = root.optJSONObject("series");
@@ -156,6 +165,8 @@ public final class Catalog {
 
     public Item bySlug(String slug) {
         Item it = bySlug.get(slug);
+        if (it != null) return it;
+        it = searchBySlug.get(slug);
         return it != null ? it : new Item(slug, slug, null);
     }
 
@@ -166,8 +177,10 @@ public final class Catalog {
     public Item itemForSlug(String slug) {
         Item it = bySlug.get(slug);
         if (it != null) return it;
-        for (String title : searchTitles) {
-            if (slugify(title).equals(slug)) return new Item(slug, title, null);
+        Item hit = searchBySlug.get(slug);
+        if (hit != null) return hit;
+        for (Item s : searchEntries) {
+            if (slugify(s.title).equals(slug)) return s;
         }
         return null;
     }
@@ -216,22 +229,39 @@ public final class Catalog {
         }
     }
 
-    /** Deterministische Titel-Picks aus dem Such-Index fuer Fuell-Reihen. */
-    public List<Item> pickFromSearch(String regexFilter, int n, String salt) {
+    /** Volltextsuche (Case-Insensitiv) ueber echte Items + 11k-Such-Index. */
+    public List<Item> search(String qLower) {
         List<Item> out = new ArrayList<>();
-        Pattern p = regexFilter == null ? null : Pattern.compile(regexFilter, Pattern.CASE_INSENSITIVE);
-        java.util.Set<String> seen = new java.util.HashSet<>();
-        for (String title : searchTitles) {
-            if (out.size() >= n) break;
-            String lower = title.toLowerCase();
-            if (seen.contains(lower)) continue;
-            if (p != null && !p.matcher(title).find()) continue;
-            if (bySlug.containsKey(slugify(title))) continue;
-            if (!Util.passPick(title, salt)) continue;
-            seen.add(lower);
-            out.add(new Item(slugify(title), title, null));
+        for (Item it : items) {
+            if (out.size() >= 30) return out;
+            if (it.title.toLowerCase().contains(qLower)) out.add(it);
+        }
+        for (Item it : searchEntries) {
+            if (out.size() >= 30) break;
+            if (it.title.toLowerCase().contains(qLower)) out.add(it);
         }
         return out;
+    }
+
+    /** Titel, die mit dem Buchstaben anfangen (max. n). "#" = Nicht-A-Z. */
+    public List<Item> entriesStartingWith(String letter, int n) {
+        List<Item> out = new ArrayList<>();
+        if (letter == null || letter.isEmpty()) return out;
+        for (Item it : items) {
+            if (out.size() >= n) break;
+            if (String.valueOf(firstChar(it.title)).equals(letter)) out.add(it);
+        }
+        for (Item it : searchEntries) {
+            if (out.size() >= n) break;
+            if (String.valueOf(firstChar(it.title)).equals(letter)) out.add(it);
+        }
+        return out;
+    }
+
+    private static char firstChar(String title) {
+        if (title == null || title.isEmpty()) return '#';
+        char c = Character.toUpperCase(title.charAt(0));
+        return (c >= 'A' && c <= 'Z') ? c : '#';
     }
 
     /** "Beliebt bei dir": echte Serien (mit Genres), deterministische Auswahl. */

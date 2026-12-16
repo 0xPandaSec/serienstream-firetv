@@ -113,7 +113,8 @@ public class PlayerActivity extends Activity {
     };
 
     private long ffPressTime = 0;
-    private boolean ffLongFired = false;
+    private long ffLastSpeedStep = 0;
+    private int ffSpeedIdx = 0;
     private int countdownValue = 5;
 
     // ------------------------------------------------------------- Lifecycle
@@ -831,6 +832,12 @@ public class PlayerActivity extends Activity {
     private void hideControls() {
         controlsOverlay.setVisibility(View.GONE);
         skipIntro.setVisibility(View.GONE);
+        // Fokus aus den Controls holen — sonst bleibt RIGHT/LEFT im
+        // Fokus-Modus haengen (und nicht als Vorspulen durch).
+        if (controlsHasFocus()) {
+            View f = getCurrentFocus();
+            if (f != null) f.clearFocus();
+        }
     }
 
     private boolean controlsHasFocus() {
@@ -877,29 +884,18 @@ public class PlayerActivity extends Activity {
     // dispatchKeyEvent (vor der View-Hierarchie!) — die Activity behaelt die Keys.
 
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        int kc = event.getKeyCode();
+        if (kc == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD || kc == KeyEvent.KEYCODE_MEDIA_REWIND) {
+            return handleFfKey(kc, event);
+        }
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
-            switch (event.getKeyCode()) {
+            switch (kc) {
                 case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
                 case KeyEvent.KEYCODE_MEDIA_PLAY:
                 case KeyEvent.KEYCODE_MEDIA_PAUSE:
                 case KeyEvent.KEYCODE_HEADSETHOOK:
                     togglePlay();
                     return true;
-                case KeyEvent.KEYCODE_MEDIA_REWIND:
-                    seekBy(-10_000);
-                    return true;
-                case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD: {
-                    long now = SystemClock.uptimeMillis();
-                    if (event.getRepeatCount() == 0) {
-                        ffPressTime = now;
-                        ffLongFired = false;
-                        seekBy(10_000);
-                    } else if (now - ffPressTime > 700 && !ffLongFired) {
-                        ffLongFired = true;
-                        playNext(); // Long-Press = naechste Folge
-                    }
-                    return true;
-                }
                 case KeyEvent.KEYCODE_MEDIA_STOP:
                     if (playerReady && playing) togglePlay();
                     return true;
@@ -913,19 +909,69 @@ public class PlayerActivity extends Activity {
         return super.dispatchKeyEvent(event);
     }
 
+    /** ⏩/⏪: Tap = ±10 s, Halten = Geschwindigkeit stufenweise (2/4/8/16x
+     *  bzw. reverse). Halten springt nicht mehr zur naechsten Folge — das
+     *  fruehere 700-ms-Langpress hat beim normalen Vorspulen gestört.
+     *  Folge-Wechsel: ⏭-Knopf in den Controls oder MEDIA_NEXT-Taste. */
+    private boolean handleFfKey(int kc, KeyEvent event) {
+        boolean fwd = kc == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD;
+        int action = event.getAction();
+        long now = SystemClock.uptimeMillis();
+        if (action == KeyEvent.ACTION_UP) {
+            setSpeed(1f);
+            ffSpeedIdx = 0;
+            ffPressTime = 0;
+            return true;
+        }
+        if (action != KeyEvent.ACTION_DOWN) return true;
+        if (event.getRepeatCount() == 0) {
+            ffPressTime = now;
+            ffLastSpeedStep = 0;
+            ffSpeedIdx = 0;
+            setSpeed(1f);
+            seekBy(fwd ? 10_000 : -10_000);
+            return true;
+        }
+        // Halten: alle ~700 ms eine Stufe schneller
+        if (now - ffPressTime > 450 && now - ffLastSpeedStep > 700) {
+            ffLastSpeedStep = now;
+            int cap = fwd ? 4 : 3;
+            if (ffSpeedIdx < cap) {
+                ffSpeedIdx++;
+                if (fwd) setSpeed(ffSpeedIdx == 1 ? 2f : ffSpeedIdx == 2 ? 4f : ffSpeedIdx == 3 ? 8f : 16f);
+                else setSpeed(ffSpeedIdx == 1 ? -2f : ffSpeedIdx == 2 ? -4f : -8f);
+            }
+        }
+        return true;
+    }
+
+    private void setSpeed(float s) {
+        try { if (player != null && playerReady) player.setPlaybackSpeed(s); } catch (Throwable ignored) { }
+    }
+
     @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode) {
             case KeyEvent.KEYCODE_BACK:
                 savePosition();
                 finish();
                 return true;
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                // Vorspulen, solange die Controls nicht den Fokus haben
+                if (!controlsHasFocus()) { seekBy(10_000); showControls(); return true; }
+                break;
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+                // Zurueckspulen (wie oben)
+                if (!controlsHasFocus()) { seekBy(-10_000); showControls(); return true; }
+                break;
             case KeyEvent.KEYCODE_DPAD_CENTER:
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_DPAD_DOWN:
             case KeyEvent.KEYCODE_DPAD_UP:
-            case KeyEvent.KEYCODE_DPAD_LEFT:
-            case KeyEvent.KEYCODE_DPAD_RIGHT:
-                showControls(); // jeder D-pad-Druck zeigt die Controls
+                // Controls zeigen und Fokus hineinlegen (damit sie bedienbar sind)
+                if (!controlsHasFocus()) {
+                    showControls();
+                    if (btnPlay != null) btnPlay.requestFocus();
+                }
                 break;
             default:
                 break;

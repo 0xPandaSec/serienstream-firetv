@@ -1,18 +1,13 @@
 package de.serienstream.firetv;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -20,7 +15,6 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
@@ -42,7 +36,7 @@ import java.util.Set;
 public class BrowseActivity extends Activity {
 
     private static final String TAG = "SerienStream";
-    private static final int CURRENT_VERSION_CODE = 12;
+    private static final int CURRENT_VERSION_CODE = 13;
 
     private Catalog catalog;
     private SharedPreferences prefs;
@@ -392,71 +386,7 @@ public class BrowseActivity extends Activity {
     // ------------------------------------------------------------------ Suche
 
     private void openSearch() {
-        final EditText input = new EditText(this);
-        input.setHint("Titel suchen… (z. B. Dexter)");
-        input.setTextColor(Color.WHITE);
-        input.setHintTextColor(0xFF777777);
-        input.setTextSize(17);
-        input.setPadding(Util.dp(this, 20), Util.dp(this, 14), Util.dp(this, 20), Util.dp(this, 14));
-
-        final TextView results = new TextView(this);
-        results.setTextColor(0xFFB3B3B3);
-        results.setTextSize(14);
-        results.setPadding(Util.dp(this, 20), 0, Util.dp(this, 20), Util.dp(this, 10));
-
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.addView(input);
-        box.addView(results);
-
-        final AlertDialog[] holder = new AlertDialog[1];
-        input.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void afterTextChanged(Editable s) {
-                String q = s.toString().trim().toLowerCase();
-                if (q.length() < 2) { results.setText(""); return; }
-                final List<Catalog.Item> hits = search(q);
-                StringBuilder sb = new StringBuilder();
-                for (int i = 0; i < Math.min(hits.size(), 8); i++) {
-                    sb.append("▶ ").append(hits.get(i).title)
-                      .append(hits.get(i).hasImg() ? "" : "   (ohne Bild)")
-                      .append("\n");
-                }
-                if (hits.size() > 8) sb.append("… ").append(hits.size() - 8).append(" weitere Treffer\n");
-                if (hits.isEmpty()) sb.append("Keine Treffer für „").append(q).append("“");
-                results.setText(sb.toString());
-                // Erster Treffer per Enter oeffnen: Dialog-Default-Action ist der Positive-Button
-                if (!hits.isEmpty() && holder[0] != null) {
-                    holder[0].getButton(AlertDialog.BUTTON_POSITIVE).setText("Öffnen: " + hits.get(0).title);
-                    holder[0].getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() {
-                        @Override public void onClick(View v) {
-                            holder[0].dismiss();
-                            openDetail(hits.get(0));
-                        }
-                    });
-                }
-            }
-        });
-
-        new AlertDialog.Builder(this)
-                .setTitle("Suche (11.000+ Titel)")
-                .setView(box)
-                .setPositiveButton("Öffnen", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) { }
-                })
-                .setNegativeButton("Schließen", null)
-                .show();
-    }
-
-    /** Simple case-insensitive substring search over the catalog. */
-    private List<Catalog.Item> search(String qLower) {
-        List<Catalog.Item> out = new ArrayList<>();
-        for (Catalog.Item it : catalog.items) {
-            if (out.size() >= 50) break;
-            if (it.title.toLowerCase().contains(qLower)) out.add(it);
-        }
-        return out;
+        startActivity(new Intent(this, SearchActivity.class));
     }
 
     // ------------------------------------------------------------------ Fokus-Look + Tasten
