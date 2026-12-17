@@ -1,13 +1,14 @@
 {
  "items": [
   {
-   "slug": "s-w-a-t-exiles",
+   "slug": "swat-exiles",
    "title": "S.W.A.T. Exiles",
    "img": "img/swat-exiles-HHxnXYJ2.jpg",
    "genres": [
     "action",
     "crime"
-   ]
+   ],
+   "desc": "Schaue S.W.A.T. Exiles Staffel 1 an. Alle Episoden verfügbar zum Streamen online. Nachdem eine im Zentrum des öffentlichen Interesses stehende Mission fehl..."
   },
   {
    "slug": "dexter-wiedererwachen",
@@ -25,7 +26,8 @@
    "genres": [
     "fantasy",
     "adventure"
-   ]
+   ],
+   "desc": "Percy Jackson ist zwölf und hat sich längst daran gewöhnt, dass..."
   },
   {
    "slug": "tulsa-king",
@@ -34,16 +36,18 @@
    "genres": [
     "crime",
     "drama"
-   ]
+   ],
+   "desc": "Im Zentrum von „Tulsa King“ steht Dwight „The General“ Manfredi, ein italienis..."
   },
   {
-   "slug": "das-institut",
+   "slug": "the-institute",
    "title": "Das Institut",
    "img": "img/the-institute-cBnzRp5x.jpg",
    "genres": [
     "scifi",
     "mystery"
-   ]
+   ],
+   "desc": "In „The Institute“ wird der vierzehnjährige Luke Ellis entführt und erwacht..."
   },
   {
    "slug": "nocturne",
@@ -51,7 +55,8 @@
    "img": "img/nocturne-photo-010814jpgphoto-modal-show-home-large-1797037711.jpg",
    "genres": [
     "drama"
-   ]
+   ],
+   "desc": "Als ein totgeglaubtes Opfer des berüchtigten Serienmörders Jurek Walter unerwart..."
   },
   {
    "slug": "mobland",
@@ -60,7 +65,8 @@
    "genres": [
     "crime",
     "thriller"
-   ]
+   ],
+   "desc": "Die Serie zeigt zwei Generationen von Gangstern, ihre Geschäfte, die Beziehungen,..."
   },
   {
    "slug": "scrubs-2026",
@@ -68,7 +74,8 @@
    "img": "img/scrubs-2026-EtKQxpk4.jpg",
    "genres": [
     "comedy"
-   ]
+   ],
+   "desc": "Die Geschichte folgt JD Dorian und Christopher Turk, die nach langer Zeit z..."
   },
   {
    "slug": "trinity",
@@ -76,17 +83,20 @@
    "img": "img/trinity-Meq6cEil.jpg",
    "genres": [
     "thriller"
-   ]
+   ],
+   "desc": "„Trinity“ folgt der heldenhaften Marine-Offizierin Katherine Decker (Gugu Mbatha-..."
   },
   {
    "slug": "das-heilige-juwel",
    "title": "Das heilige Juwel",
-   "img": "img/das-heilige-juwel-th0WZLco.jpg"
+   "img": "img/das-heilige-juwel-th0WZLco.jpg",
+   "desc": "Korea 1258 – in der Zeit der Goryeo-Dynastie. Seit 25 Jahren verteidigt..."
   },
   {
    "slug": "who-the-hell-is-hamish",
    "title": "Who the Hell Is Hamish?",
-   "img": "img/who-the-hell-is-hamish-TwEwY4jS.jpg"
+   "img": "img/who-the-hell-is-hamish-TwEwY4jS.jpg",
+   "desc": "Die Dramaserie „Wer zur Hölle ist Hamish?“ ist von realen Ereigni..."
   },
   {
    "slug": "game-of-thrones",
@@ -94,7 +104,8 @@
    "img": "img/game-of-thrones-JURoxf8N.jpg",
    "genres": [
     "fantasy"
-   ]
+   ],
+   "desc": "Die fiktive Welt von Westeros, in der Jahreszeiten sich über Jahre hinzie..."
   },
   {
    "slug": "the-walking-dead",
@@ -102,7 +113,8 @@
    "img": "img/the-walking-dead-ASxQFmXv.jpg",
    "genres": [
     "horror"
-   ]
+   ],
+   "desc": "Der Polizist Rick Grimes (Andrew Lincoln) wurde nach einem misslungenen..."
   },
   {
    "slug": "the-rookie",
@@ -111,7 +123,8 @@
    "genres": [
     "crime",
     "action"
-   ]
+   ],
+   "desc": "In einem Alter, in dem sich andere zur Ruhe setzen wollen, tauscht John Nolan..."
   },
   {
    "slug": "one-piece",
@@ -120,7 +133,8 @@
    "genres": [
     "action",
     "adventure"
-   ]
+   ],
+   "desc": "Reichtum, Macht und Ruhm. Der Mann, der sich dies alles erkämpft hatte, war Gol..."
   },
   {
    "slug": "k-drama",
@@ -185,202 +199,242 @@
   {
    "slug": "und-dann-noch-paula",
    "title": "...und dann noch Paula",
-   "img": null
+   "img": null,
+   "desc": "Schaue ...und dann noch Paula Staffel 1 an. Alle Episoden verfügbar zum Streamen online. Der ausgebrannte Sternekoch Oliver (Alexander Schubert) will nach..."
   },
   {
    "slug": "hack-legend-of-the-twilight",
    "title": ".hack//Legend of the Twilight",
-   "img": null
+   "img": null,
+   "desc": "Schaue .hack//Legend of the Twilight Staffel 1 an. Alle Episoden verfügbar zum Streamen online. Shugo und seine Zwillingsschwester Rena, die seit der Schei..."
   },
   {
    "slug": "hack-roots",
    "title": ".hack//Roots",
-   "img": null
+   "img": null,
+   "desc": "Schaue .hack//Roots Staffel 1 an. Alle Episoden verfügbar zum Streamen online. Nachdem das Onlinegame &quot;The World&quot; 2015 in einem Brand zerstört wurde, nutzt..."
   },
   {
    "slug": "hack-sign",
    "title": ".hack//Sign",
-   "img": null
+   "img": null,
+   "desc": "Schaue .hack//Sign Staffel 1 an. Alle Episoden verfügbar zum Streamen online. „The World“ ist ein Onlinespiel, mit dem 20 Millionen Spieler tagtäglich virt..."
   },
   {
    "slug": "unwell",
    "title": "(Un)Well",
-   "img": null
+   "img": null,
+   "desc": "Diese Dokumentation taucht tief in die lukrative Wellnessbranche ein, die für Ge..."
   },
   {
    "slug": "blackaf",
    "title": "#blackAF",
-   "img": null
+   "img": null,
+   "desc": "Trotz ihres Geldes und Erfolges sind Kenya Barris und seine Familie in dieser Co..."
   },
   {
    "slug": "compass20-animation-project",
    "title": "#COMPASS2.0 ANIMATION PROJECT",
-   "img": null
+   "img": null,
+   "desc": "Schaue #COMPASS2.0 ANIMATION PROJECT Staffel 1 an. Alle Episoden verfügbar zum Streamen online. Im Kampfsimulationssystem „COMPASS2.0“ versammeln sich Held..."
   },
   {
    "slug": "likeme",
    "title": "#LikeMe",
-   "img": null
+   "img": null,
+   "desc": "Ein 17-jähriges Mädchen kommt auf eine neue Schule. Hier merkt sie jedoch schnell..."
   },
   {
    "slug": "textmewhenyougethome",
    "title": "#TextMeWhenYouGetHome",
-   "img": null
+   "img": null,
+   "desc": "True Crime-Serie über Verbrechen, die an Frauen begangen wuden, die..."
   },
   {
    "slug": "unteralmans-migrantische-geschichten",
    "title": "#unterAlmans – Migrantische Geschichte(n)",
-   "img": null
+   "img": null,
+   "desc": "`Ich bin Salwa Houmsi. Berlinerin. Meine Famili..."
   },
   {
    "slug": "07-ghost",
    "title": "07-Ghost",
-   "img": null
+   "img": null,
+   "desc": "Teito besitzt eine besondere Fähigkeit, von der viele nur träumen können. Seit e..."
   },
   {
    "slug": "130-mit-teddy-teclebrhan",
    "title": "1:30 mit Teddy Teclebrhan",
-   "img": null
+   "img": null,
+   "desc": "In der „schnellsten Entertainment-Show der Welt“ begrüßt Tedros..."
   },
   {
    "slug": "10-toedlicher-einsatz",
    "title": "10 - Tödlicher Einsatz",
-   "img": null
+   "img": null,
+   "desc": "Schauplatz dieser ungewöhnlichen Thrillerserie aus der Schweiz ist..."
   },
   {
    "slug": "10-dinge-die-ich-an-dir-hasse",
    "title": "10 Dinge, die ich an dir hasse",
-   "img": null
+   "img": null,
+   "desc": "Bianca und Kat sind Schwestern und sind gerade nach Kalifo..."
   },
   {
    "slug": "10-years-with-hayao-miyazaki",
    "title": "10 Years with Hayao Miyazaki",
-   "img": null
+   "img": null,
+   "desc": "Eine exklusive 4-teilige Dokumentation, die den kreativen Pr..."
   },
   {
    "slug": "10-8-officers-on-duty",
    "title": "10-8: Officers on Duty",
-   "img": null
+   "img": null,
+   "desc": "Rico Amonte ist als Straßenkind und Kleinkrimineller in New York a..."
   },
   {
    "slug": "100-code",
    "title": "100 Code",
-   "img": null
+   "img": null,
+   "desc": "Nachdem seit mehr als zwölf Monaten regelmäßig junge, blonde, blauäugige Frauen..."
   },
   {
    "slug": "100-days-wild-das-survival-abenteuer",
    "title": "100 Days Wild - Das Survival-Abenteuer",
-   "img": null
+   "img": null,
+   "desc": "Das Sozial-Experiment begleitet sieben Männer und..."
   },
   {
    "slug": "100-dinge-bis-zur-highschool",
    "title": "100 Dinge bis zur Highschool",
-   "img": null
+   "img": null,
+   "desc": "Im Zentrum von „100 Things“ stehen drei beste Freunde und ih..."
   },
   {
    "slug": "100-karat",
    "title": "100 Karat",
-   "img": null
+   "img": null,
+   "desc": "1880: Jamie McGregor kommt von Irland nach Südafrika, um Diamanten zu finden. D..."
   },
   {
    "slug": "100-questions",
    "title": "100 Questions",
-   "img": null
+   "img": null,
+   "desc": "Charlotte Payne (Sophie Winkleman) sucht nach Liebe aber den Richtigen hat..."
   },
   {
    "slug": "100-man-no-inochi-no-ue-ni-ore-wa-tatteiru",
    "title": "100-man no Inochi no Ue ni Ore wa Tatteiru",
-   "img": null
+   "img": null,
+   "desc": "Yuusuke Yotsuya wurde zusammen mit seinen Klas..."
   },
   {
    "slug": "100-wolf-die-legende-des-mondsteins",
    "title": "100% Wolf -Die Legende des Mondsteins",
-   "img": null
+   "img": null,
+   "desc": "Freddy Lupin hat einen großen Traum. Er möchte Schü..."
   },
   {
    "slug": "1000-wege-ins-gras-zu-beissen",
    "title": "1000 Wege, ins Gras zu beißen",
-   "img": null
+   "img": null,
+   "desc": "In der Dokureihe werden ungewöhnliche, spektakuläre und biz..."
   },
   {
    "slug": "101-dalmatiner",
    "title": "101 Dalmatiner",
-   "img": null
+   "img": null,
+   "desc": "Der Computerentwickler Roger Dearley zieht mit seiner Frau Anita, der Haus..."
   },
   {
    "slug": "1066-die-schlacht-um-englands-thron",
    "title": "1066 – Die Schlacht um Englands Thron",
-   "img": null
+   "img": null,
+   "desc": "Die dreiteilige BBC-Dokumentation stellt die Ereign..."
   },
   {
    "slug": "11-22-63-der-anschlag",
    "title": "11.22.63 - Der Anschlag",
-   "img": null
+   "img": null,
+   "desc": "Schaue 11.22.63 - Der Anschlag Staffel 1 an. Alle Episoden verfügbar zum Streamen online. Der bescheidene, geschiedene Englischlehrer Jake Epping (James Fr..."
   },
   {
    "slug": "110-hannover-im-visier-der-polizei",
    "title": "110 Hannover - Im Visier der Polizei",
-   "img": null
+   "img": null,
+   "desc": "Sie verfolgen Raser, entschärfen Gefahrenlagen und s..."
   },
   {
    "slug": "112-feuerwehr-im-einsatz",
    "title": "112: Feuerwehr im Einsatz",
-   "img": null
+   "img": null,
+   "desc": "Sie befreien schwer verletzte Unfallopfer aus demolierten Autow..."
   },
   {
    "slug": "11eyes",
    "title": "11eyes",
-   "img": null
+   "img": null,
+   "desc": "[Ger Sub] Kakeru Satsuki hat den Tod seines letzten verbliebenen Familienmitgliede..."
   },
   {
    "slug": "12-12-12",
    "title": "12 12 12",
-   "img": null
+   "img": null,
+   "desc": "Im Fokus der Serie „12 12 12“ steht ein spektakulärer Raubüberfall, dessen Handl..."
   },
   {
    "slug": "12-monkeys",
    "title": "12 Monkeys",
-   "img": null
+   "img": null,
+   "desc": "Aus einer Zukunft, in der eine Pandemie die Welt heimgesucht und die menschlic..."
   },
   {
    "slug": "12-oz-mouse",
    "title": "12 oz. Mouse",
-   "img": null
+   "img": null,
+   "desc": "Schaue 12 oz. Mouse Staffel 1 an. Alle Episoden verfügbar zum Streamen online. Maus, die Geschichte einer betrunkenen Maus, namens Maus. Gelegentlich wird..."
   },
   {
    "slug": "13-geboden",
    "title": "13 Geboden",
-   "img": null
+   "img": null,
+   "desc": "Die belgische Ermittlerein Vicky Degraeve (Marie Vinck) erhält den Auftrag, zu..."
   },
   {
    "slug": "1600-penn",
    "title": "1600 Penn",
-   "img": null
+   "img": null,
+   "desc": "Eigentlich sind die Gilchrists eine ganz normale amerikanische Familie – wäre d..."
   },
   {
    "slug": "1670",
    "title": "1670",
-   "img": null
+   "img": null,
+   "desc": "In dieser satirischen Komödie trotzt ein exzentrischer Adliger sogar Familien- und B..."
   },
   {
    "slug": "16bit-sensation-another-layer",
    "title": "16bit Sensation: Another Layer",
-   "img": null
+   "img": null,
+   "desc": "Im Jahre 1992 sah die Computerindustrie noch ganz anders a..."
   },
   {
    "slug": "18-allein-unter-maedchen",
    "title": "18 - Allein Unter Mädchen",
-   "img": null
+   "img": null,
+   "desc": "Das Mädcheninternat Heiligendorf war für Jungs schon immer tabu..."
   },
   {
    "slug": "180-byou-de-kimi-no-mimi-o-shiawase-ni-dekiru-ka",
    "title": "180 Byou de Kimi no Mimi o Shiawase ni Dekiru ka?",
-   "img": null
+   "img": null,
+   "desc": "[Can I Make Your Ears Happy in 180 Seco..."
   },
   {
    "slug": "1806-die-nrnberg-saga",
    "title": "1806 - Die Nürnberg Saga",
-   "img": null
+   "img": null,
+   "desc": "1806 machte Napoleon seinen Verbündeten Bayern zum Königreich –..."
   },
   {
    "slug": "breaking-bad",
@@ -389,7 +443,8 @@
    "genres": [
     "crime",
     "thriller"
-   ]
+   ],
+   "desc": "Nachdem er von seiner lebensbedrohlichen Krankheit erfahren hat, begleitet W..."
   },
   {
    "slug": "better-call-saul",
@@ -398,7 +453,8 @@
    "genres": [
     "crime",
     "thriller"
-   ]
+   ],
+   "desc": "Die Serie Better Call Saul ist ein Spin-Off der Serie „Breaking Bad“ und..."
   },
   {
    "slug": "ozark",
@@ -407,7 +463,8 @@
    "genres": [
     "crime",
     "thriller"
-   ]
+   ],
+   "desc": "Marty Byrde (Jason Bateman) beschäftigt sich beruflich als Finanzberater nur mit Ge..."
   },
   {
    "slug": "mindhunter",
@@ -416,7 +473,8 @@
    "genres": [
     "crime",
     "thriller"
-   ]
+   ],
+   "desc": "FBI-Agent Bill Tench (Holt McCallany) ist neuen Methoden aufgeschlossen. So be..."
   },
   {
    "slug": "peaky-blinders-gangs-of-birmingham",
@@ -424,7 +482,8 @@
    "img": "img/peaky-blinders-gangs-of-birmingham.jpg",
    "genres": [
     "crime"
-   ]
+   ],
+   "desc": "England 1919: Tommy Shelby (Cillian Murphy) und sein..."
   },
   {
    "slug": "the-blacklist",
@@ -433,7 +492,8 @@
    "genres": [
     "crime",
     "thriller"
-   ]
+   ],
+   "desc": "Raymond „Red“ Reddington ist ein ehemaliger amerikanischer Marineoffizier u..."
   },
   {
    "slug": "lucifer",
@@ -441,7 +501,8 @@
    "img": "img/lucifer.jpg",
    "genres": [
     "crime"
-   ]
+   ],
+   "desc": "Lucifer ist gelangweilt und gibt die Hölle und seinen Thron auf, um in Los Angel..."
   },
   {
    "slug": "fargo",
@@ -450,7 +511,8 @@
    "genres": [
     "crime",
     "thriller"
-   ]
+   ],
+   "desc": "Die US-Serie „Fargo“ basiert auf dem gleichnamigen Film „Fargo - Blutiger Schnee“ v..."
   },
   {
    "slug": "true-detective",
@@ -460,7 +522,8 @@
     "crime",
     "thriller",
     "mystery"
-   ]
+   ],
+   "desc": "True Detective ist eine US-amerikanische Krimi-Fernsehserie, die seit 2014..."
   },
   {
    "slug": "mare-of-easttown",
@@ -469,7 +532,8 @@
    "genres": [
     "crime",
     "mystery"
-   ]
+   ],
+   "desc": "In der siebenteiligen Miniserie Mare of Easttown versucht die Ermittleri..."
   },
   {
    "slug": "you",
@@ -477,7 +541,8 @@
    "img": "img/you.jpg",
    "genres": [
     "thriller"
-   ]
+   ],
+   "desc": "Der brillante Buchhändler Joe Goldberg (Penn Badgley) nutzt di..."
   },
   {
    "slug": "narcos",
@@ -485,7 +550,8 @@
    "img": "img/narcos.jpg",
    "genres": [
     "crime"
-   ]
+   ],
+   "desc": "Die Geschichte von Narcos dreht sich rund um die zwielichtigen Machenschaften eine..."
   },
   {
    "slug": "snowfall",
@@ -493,7 +559,8 @@
    "img": "img/snowfall.jpg",
    "genres": [
     "crime"
-   ]
+   ],
+   "desc": "Die Serie erzählt davon, wie sich Crack und Kokain zu Beginn der 1980er Jahre in..."
   },
   {
    "slug": "slow-horses-ein-fall-fr-jackson-lamb",
@@ -501,7 +568,8 @@
    "img": "img/slow-horses-ein-fall-fr-jackson-lamb.jpg",
    "genres": [
     "thriller"
-   ]
+   ],
+   "desc": "Jackson Lamb (Gary Oldman), ist ein brillanter un..."
   },
   {
    "slug": "the-night-manager",
@@ -509,7 +577,8 @@
    "img": "img/the-night-manager.jpg",
    "genres": [
     "thriller"
-   ]
+   ],
+   "desc": "Der ehemalige britische Soldat Jonathan Pine (Tom Hiddleston) wird von..."
   },
   {
    "slug": "bodyguard",
@@ -517,7 +586,8 @@
    "img": "img/bodyguard.jpg",
    "genres": [
     "thriller"
-   ]
+   ],
+   "desc": "David Budd (Richard Madden) ist ein heldenhafter, dekorierter Veteran, der alle..."
   },
   {
    "slug": "reacher",
@@ -526,7 +596,8 @@
    "genres": [
     "action",
     "thriller"
-   ]
+   ],
+   "desc": "Als Ex Militärpolizist Jack Reacher wegen eines Mordes, den er nicht begangen hat..."
   },
   {
    "slug": "tatort",
@@ -534,7 +605,8 @@
    "img": "img/tatort.jpg",
    "genres": [
     "crime"
-   ]
+   ],
+   "desc": "Der Sonntagabend ist für Millionen von deutschen Fernsehzuschauern seit Jahrzehnte..."
   },
   {
    "slug": "the_night_of_die_wahrheit_einer_nacht",
@@ -542,7 +614,8 @@
    "img": "img/the_night_of_die_wahrheit_einer_nacht.jpg",
    "genres": [
     "crime"
-   ]
+   ],
+   "desc": "Student Naz Khan ist in Manhattan auf die Party ei..."
   },
   {
    "slug": "mr-mercedes",
@@ -550,7 +623,8 @@
    "img": "img/mr-mercedes.jpg",
    "genres": [
     "thriller"
-   ]
+   ],
+   "desc": "Schaue Mr. Mercedes Staffel 1 an. Alle Episoden verfügbar zum Streamen online. Ein der Öffentlichkeit unbekannter Psychopath (Harry Treadaway) begeht einen..."
   },
   {
    "slug": "chernobyl",
@@ -559,7 +633,8 @@
    "genres": [
     "drama",
     "thriller"
-   ]
+   ],
+   "desc": "Chernobyl dramatisiert die wahre Geschichte einer der schlimmsten von Menschen..."
   },
   {
    "slug": "stranger-things",
@@ -569,7 +644,8 @@
     "scifi",
     "fantasy",
     "horror"
-   ]
+   ],
+   "desc": "Die Mystery-Horror-Serie spielt in den 1980er Jahren und präsentiert Newc..."
   },
   {
    "slug": "dark",
@@ -578,7 +654,8 @@
    "genres": [
     "scifi",
     "mystery"
-   ]
+   ],
+   "desc": "Dark entführt in eine deutsche Kleinstadt, die auf den ersten Blick kaum durchschnit..."
   },
   {
    "slug": "1899",
@@ -587,7 +664,8 @@
    "genres": [
     "scifi",
     "mystery"
-   ]
+   ],
+   "desc": "Im Jahr 1899 befindet sich das Passagierschiff Kerberos auf der Überfahrt von Europa..."
   },
   {
    "slug": "from",
@@ -596,7 +674,8 @@
    "genres": [
     "horror",
     "mystery"
-   ]
+   ],
+   "desc": "Eine albtraumhafte Kulisse in einer Kleinstadt im Herzen von Amerika: Keiner, der si..."
   },
   {
    "slug": "fallout",
@@ -606,7 +685,8 @@
     "scifi",
     "action",
     "adventure"
-   ]
+   ],
+   "desc": "Die Spielereihe Live-Adaption ist im 22. Jahrhundert angesiedelt und setzt nach e..."
   },
   {
    "slug": "severance",
@@ -615,7 +695,8 @@
    "genres": [
     "scifi",
     "mystery"
-   ]
+   ],
+   "desc": "Wie wäre es, wenn man die Arbeit am Ende des Tages tatsächlich komplett hinter..."
   },
   {
    "slug": "westworld",
@@ -623,7 +704,8 @@
    "img": "img/westworld.jpg",
    "genres": [
     "scifi"
-   ]
+   ],
+   "desc": "Die US-Serie Westworld ist eine Serienadaption des gleichnamigen Films von 1973..."
   },
   {
    "slug": "black-mirror",
@@ -632,7 +714,8 @@
    "genres": [
     "scifi",
     "thriller"
-   ]
+   ],
+   "desc": "Die Anthologieserie Black Mirror erzählt aus einer Welt, in der die technolo..."
   },
   {
    "slug": "the-witcher",
@@ -642,7 +725,8 @@
     "fantasy",
     "action",
     "adventure"
-   ]
+   ],
+   "desc": "Geralt von Riva (Henry Cavill) ist ein Hexer und verdient seinen Lebensunterh..."
   },
   {
    "slug": "house-of-the-dragon",
@@ -650,7 +734,8 @@
    "img": "img/house-of-the-dragon.jpg",
    "genres": [
     "fantasy"
-   ]
+   ],
+   "desc": "Die Geschichte des Adelsgeschlechts Targaryen: Nach dem Fall ihrer He..."
   },
   {
    "slug": "the-last-of-us",
@@ -659,7 +744,8 @@
    "genres": [
     "horror",
     "drama"
-   ]
+   ],
+   "desc": "Zwanzig Jahre nachdem die moderne Zivilisation zerstört wurde -  Joel, ein..."
   },
   {
    "slug": "alice-in-borderland",
@@ -668,7 +754,8 @@
    "genres": [
     "scifi",
     "thriller"
-   ]
+   ],
+   "desc": "Arisu, der eigentlich nur nach seinen Videospielen lebt, ein echter N..."
   },
   {
    "slug": "silo",
@@ -677,7 +764,8 @@
    "genres": [
     "scifi",
     "mystery"
-   ]
+   ],
+   "desc": "„Silo“ spielt in naher Zukunft: Das Leben auf der Erde ist toxisch geworden. So exis..."
   },
   {
    "slug": "the-expanse",
@@ -685,7 +773,8 @@
    "img": "img/the-expanse.jpg",
    "genres": [
     "scifi"
-   ]
+   ],
+   "desc": "200 Jahre in der Zukunft ist die Menschheit weit in den Weltraum vorgedrungen..."
   },
   {
    "slug": "foundation",
@@ -693,7 +782,8 @@
    "img": "img/foundation.jpg",
    "genres": [
     "scifi"
-   ]
+   ],
+   "desc": "Die Handlung erzählt von dem Untergang eines galaktischen Imperiums und dem an..."
   },
   {
    "slug": "squid-game",
@@ -701,7 +791,8 @@
    "img": "img/squid-game.jpg",
    "genres": [
     "thriller"
-   ]
+   ],
+   "desc": "Ein mysteriöses Überlebens-Spiel verspricht einen Gewinn von 45.6 Milliarden W..."
   },
   {
    "slug": "attack-on-titan",
@@ -711,7 +802,8 @@
     "action",
     "adventure",
     "fantasy"
-   ]
+   ],
+   "desc": "Vor knapp einem Jahrhundert wurde die Menschheit nahezu von Titanen, die..."
   },
   {
    "slug": "wednesday",
@@ -720,7 +812,8 @@
    "genres": [
     "mystery",
     "comedy"
-   ]
+   ],
+   "desc": "Wednesday ist eine düstere Coming-of-Age-Mystery-Serie, die auf den Figuren der..."
   },
   {
    "slug": "the-mandalorian",
@@ -730,7 +823,8 @@
     "scifi",
     "action",
     "adventure"
-   ]
+   ],
+   "desc": "Ein mandalorianischer Kopfgeldjäger, der sich frappierend von Boba Fett u..."
   },
   {
    "slug": "loki",
@@ -740,7 +834,8 @@
     "scifi",
     "fantasy",
     "action"
-   ]
+   ],
+   "desc": "Loki gerät in die Fänge der Time Variance Authority (TVA), einer Gesellschaft, die s..."
   },
   {
    "slug": "wandavision",
@@ -750,7 +845,8 @@
     "scifi",
     "action",
     "comedy"
-   ]
+   ],
+   "desc": "Wanda Maximoff (Elizabeth Olsen) aka Scarlett Witch hat ihren Lebensgefährten..."
   },
   {
    "slug": "vikings",
@@ -760,7 +856,8 @@
     "action",
     "adventure",
     "drama"
-   ]
+   ],
+   "desc": "Die Serie erzählt die Geschichte des Wikingers Ragnar Lodbrok und seiner Familie..."
   },
   {
    "slug": "the-100",
@@ -769,7 +866,8 @@
    "genres": [
     "scifi",
     "action"
-   ]
+   ],
+   "desc": "Die Serie beginnt 97 Jahre nach dem die Erde durch einen Atomkrieg durch die Radi..."
   },
   {
    "slug": "24",
@@ -778,7 +876,8 @@
    "genres": [
     "action",
     "thriller"
-   ]
+   ],
+   "desc": "CTU-Agent Jack Bauer erlebt seinen schlimmsten Tag und muss eine Katastrophe verhinder..."
   },
   {
    "slug": "vigil",
@@ -786,7 +885,8 @@
    "img": "img/vigil.jpg",
    "genres": [
     "thriller"
-   ]
+   ],
+   "desc": "Polizistin DCI Amy Silva (Suranne Jones) wird in eine knifflige Untersuchung gezoge..."
   },
   {
    "slug": "succession",
@@ -794,7 +894,8 @@
    "img": "img/succession.jpg",
    "genres": [
     "drama"
-   ]
+   ],
+   "desc": "Die Roys sind die Besitzer eines weltweiten Medienimperiums, haben im Privatle..."
   },
   {
    "slug": "the-bear",
@@ -803,7 +904,8 @@
    "genres": [
     "drama",
     "comedy"
-   ]
+   ],
+   "desc": "Ein junger Koch (Carmy Berzatto) kehrt nach einem Todesfall zurück nach Chicago,..."
   },
   {
    "slug": "the-crown",
@@ -811,7 +913,8 @@
    "img": "img/the-crown.jpg",
    "genres": [
     "drama"
-   ]
+   ],
+   "desc": "The Crown beleuchtet sowohl das private als auch öffentliche Leben der britisch..."
   },
   {
    "slug": "wild-wild-country",
@@ -819,7 +922,8 @@
    "img": "img/wild-wild-country.jpg",
    "genres": [
     "doc"
-   ]
+   ],
+   "desc": "6-tlg. Dokumentation über einen kontroversen Guru, der in der Wüste von..."
   },
   {
    "slug": "making-a-murderer",
@@ -828,7 +932,8 @@
    "genres": [
     "doc",
     "crime"
-   ]
+   ],
+   "desc": "10-tlg. Dokumentation über die Auseinandersetzungen des Angeklagten Ste..."
   },
   {
    "slug": "what-we-do-in-the-shadows",
@@ -837,7 +942,8 @@
    "genres": [
     "comedy",
     "fantasy"
-   ]
+   ],
+   "desc": "Eine Gruppe Vampire lebt als WG in einem Haus zusammen. Neben F..."
   },
   {
    "slug": "the-good-place",
@@ -846,7 +952,8 @@
    "genres": [
     "comedy",
     "fantasy"
-   ]
+   ],
+   "desc": "Im Mittelpunkt der Geschichte von The Good Place befindet sich Eleanor She..."
   },
   {
    "slug": "abbott-elementary",
@@ -854,7 +961,8 @@
    "img": "img/abbott-elementary.jpg",
    "genres": [
     "comedy"
-   ]
+   ],
+   "desc": "In einer öffentlichen Schule in Philadelphia arbeitet eine Gruppe engag..."
   },
   {
    "slug": "crash-landing-on-you",
@@ -863,7 +971,8 @@
    "genres": [
     "drama",
     "comedy"
-   ]
+   ],
+   "desc": "Aufgrund ungünstiger Windverhältnisse landet eine südkoreanische Erb..."
   },
   {
    "slug": "queen-of-tears",
@@ -871,7 +980,8 @@
    "img": "img/queen-of-tears.jpg",
    "genres": [
     "drama"
-   ]
+   ],
+   "desc": "Die Königin der Kaufhäuser und der Prinz der Supermärkte durchstehen eine..."
   },
   {
    "slug": "american-horror-story-die-dunkle-seite-in-dir",
@@ -879,7 +989,8 @@
    "img": "img/american-horror-story-die-dunkle-seite-in-dir.jpg",
    "genres": [
     "horror"
-   ]
+   ],
+   "desc": "„American Horror Story“ ist eine US-amerikanische Horror – Fernsehs..."
   },
   {
    "slug": "schitts-creek",
@@ -887,7 +998,8 @@
    "img": "img/schitts-creek.jpg",
    "genres": [
     "comedy"
-   ]
+   ],
+   "desc": "Der Videotheken-Gigant Johnny Rose hat die Zeichen der Zeit verschlafen. N..."
   },
   {
    "slug": "the-lincoln-lawyer",
@@ -895,7 +1007,8 @@
    "img": "img/the-lincoln-lawyer.jpg",
    "genres": [
     "crime"
-   ]
+   ],
+   "desc": "Anwalt Mickey Haller übt seinen Beruf von seinem Fahrzeug aus, aus – e..."
   },
   {
    "slug": "tom-clancys-jack-ryan",
@@ -904,7 +1017,8 @@
    "genres": [
     "action",
     "thriller"
-   ]
+   ],
+   "desc": "Nach einem überlebten Hubschrauberabsturz hat der traumatisierte M..."
   },
   {
    "slug": "unser-planet-our-planet",
@@ -912,7 +1026,8 @@
    "img": "img/unser-planet-our-planet.jpg",
    "genres": [
     "doc"
-   ]
+   ],
+   "desc": "8-tlg. Naturdokumentation, die wie schon „Unser blauer Planet“..."
   }
  ],
  "searchList": [
@@ -45130,6 +45245,261 @@
   }
  ],
  "series": {
+  "24": {
+   "title": "24",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 23,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 24,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "1670": {
+   "title": "1670",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "1899": {
+   "title": "1899",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
   "dexter-wiedererwachen": {
    "title": "Dexter: Wiedererwachen",
    "episodes": [
@@ -45138,70 +45508,7932 @@
      "season": 1,
      "num": 1,
      "title": "Dexter: Wiedererwachen S01E01",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 1 online an. Dexter erwacht aus einem zehnwöchigen Koma. Während er um seine Genesung kämpft und erfährt, d..."
+     "desc": "Dexter erwacht aus einem zehnwöchigen Koma. Während er um seine Genesung kämpft und erfährt, d..."
     },
     {
      "key": "1-2",
      "season": 1,
      "num": 2,
      "title": "Dexter: Wiedererwachen S01E02",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 2 online an. Dexter mischt sich in die New Yorker Mitfahrgemeinschaft ein, um einen Serienmörder aufzuspüre..."
+     "desc": "Dexter mischt sich in die New Yorker Mitfahrgemeinschaft ein, um einen Serienmörder aufzuspüre..."
     },
     {
      "key": "1-3",
      "season": 1,
      "num": 3,
      "title": "Dexter: Wiedererwachen S01E03",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 3 online an. Dexter muss Blessing Kamaras Versuche, ihm bei der Eingewöhnung zu helfen, sorgfältig abwägen,..."
+     "desc": "Dexter muss Blessing Kamaras Versuche, ihm bei der Eingewöhnung zu helfen, sorgfältig abwägen,..."
     },
     {
      "key": "1-4",
      "season": 1,
      "num": 4,
      "title": "Dexter: Wiedererwachen S01E04",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 4 online an. Dexter besucht ein mysteriöses Treffen bei einer sehr einflussreichen Person mit makabren Inte..."
+     "desc": "Dexter besucht ein mysteriöses Treffen bei einer sehr einflussreichen Person mit makabren Inte..."
     },
     {
      "key": "1-5",
      "season": 1,
      "num": 5,
      "title": "Dexter: Wiedererwachen S01E05",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 5 online an. Eine Begegnung treibt Harrison tiefer in seine eigene Dunkelheit und verstärkt seine Angst vor..."
+     "desc": "Eine Begegnung treibt Harrison tiefer in seine eigene Dunkelheit und verstärkt seine Angst vor..."
     },
     {
      "key": "1-6",
      "season": 1,
      "num": 6,
      "title": "Dexter: Wiedererwachen S01E06",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 6 online an. Während Dexter einem narzisstischen Mörder auf die Spur kommt, kämpft Harrison mit einer Ident..."
+     "desc": "Während Dexter einem narzisstischen Mörder auf die Spur kommt, kämpft Harrison mit einer Ident..."
     },
     {
      "key": "1-7",
      "season": 1,
      "num": 7,
      "title": "Dexter: Wiedererwachen S01E07",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 7 online an. In Praters Refugium entdeckt Dexter beunruhigende Fakten über Gareth. Harrison denkt über sein..."
+     "desc": "In Praters Refugium entdeckt Dexter beunruhigende Fakten über Gareth. Harrison denkt über sein..."
     },
     {
      "key": "1-8",
      "season": 1,
      "num": 8,
      "title": "Dexter: Wiedererwachen S01E08",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 8 online an. Dexter lenkt seine Aufmerksamkeit auf eine neue Ebene, um seine Rolle als Vater zu stärken. Cl..."
+     "desc": "Dexter lenkt seine Aufmerksamkeit auf eine neue Ebene, um seine Rolle als Vater zu stärken. Cl..."
     },
     {
      "key": "1-9",
      "season": 1,
      "num": 9,
      "title": "Dexter: Wiedererwachen S01E09",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 9 online an. Prater und Charley geben bekannt, dass sie eine wichtige Information kennen, was Dexter zu ext..."
+     "desc": "Prater und Charley geben bekannt, dass sie eine wichtige Information kennen, was Dexter zu ext..."
     },
     {
      "key": "1-10",
      "season": 1,
      "num": 10,
      "title": "Dexter: Wiedererwachen S01E10",
-     "desc": "Schaue Dexter: Wiedererwachen Staffel 1 Episode 10 online an. Charleys Loyalität zu Prater wird auf eine harte Probe gestellt. Daraufhin muss er eine Entsc..."
+     "desc": "Charleys Loyalität zu Prater wird auf eine harte Probe gestellt. Daraufhin muss er eine Entsc..."
+    }
+   ]
+  },
+  "scrubs-2026": {
+   "title": "Scrubs (2026)",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "trinity": {
+   "title": "Trinity",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "das-heilige-juwel": {
+   "title": "Das heilige Juwel",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "who-the-hell-is-hamish": {
+   "title": "Who the Hell Is Hamish?",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "game-of-thrones": {
+   "title": "Game of Thrones",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-walking-dead": {
+   "title": "The Walking Dead",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-rookie": {
+   "title": "The Rookie",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "one-piece": {
+   "title": "One Piece",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 23,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 24,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 25,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 26,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 27,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 28,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 29,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 30,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 31,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 32,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 33,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 34,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 35,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 36,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 37,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 38,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 39,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 40,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 41,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 42,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 43,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 44,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 45,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 46,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 47,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 48,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 49,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 50,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 51,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 52,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 53,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 54,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 55,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 56,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 57,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 58,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 59,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 60,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 61,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "und-dann-noch-paula": {
+   "title": "...und dann noch Paula",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "hack-legend-of-the-twilight": {
+   "title": ".hack//Legend of the Twilight",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "hack-roots": {
+   "title": ".hack//Roots",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 23,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 24,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 25,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 26,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "hack-sign": {
+   "title": ".hack//Sign",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 23,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 24,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 25,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 26,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "unwell": {
+   "title": "(Un)Well",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "blackaf": {
+   "title": "#blackAF",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "compass20-animation-project": {
+   "title": "#COMPASS2.0 ANIMATION PROJECT",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "likeme": {
+   "title": "#LikeMe",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "textmewhenyougethome": {
+   "title": "#TextMeWhenYouGetHome",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "unteralmans-migrantische-geschichten": {
+   "title": "#unterAlmans – Migrantische Geschichte(n)",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "07-ghost": {
+   "title": "07-Ghost",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 23,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 24,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 25,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "130-mit-teddy-teclebrhan": {
+   "title": "1:30 mit Teddy Teclebrhan",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "10-toedlicher-einsatz": {
+   "title": "10 - Tödlicher Einsatz",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "10-dinge-die-ich-an-dir-hasse": {
+   "title": "10 Dinge, die ich an dir hasse",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "10-years-with-hayao-miyazaki": {
+   "title": "10 Years with Hayao Miyazaki",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "10-8-officers-on-duty": {
+   "title": "10-8: Officers on Duty",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "100-code": {
+   "title": "100 Code",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "100-days-wild-das-survival-abenteuer": {
+   "title": "100 Days Wild - Das Survival-Abenteuer",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "100-dinge-bis-zur-highschool": {
+   "title": "100 Dinge bis zur Highschool",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 23,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 24,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 25,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 26,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "100-karat": {
+   "title": "100 Karat",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "100-questions": {
+   "title": "100 Questions",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "100-man-no-inochi-no-ue-ni-ore-wa-tatteiru": {
+   "title": "100-man no Inochi no Ue ni Ore wa Tatteiru",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "100-wolf-die-legende-des-mondsteins": {
+   "title": "100% Wolf -Die Legende des Mondsteins",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 23,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 24,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 25,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 26,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "1000-wege-ins-gras-zu-beissen": {
+   "title": "1000 Wege, ins Gras zu beißen",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "101-dalmatiner": {
+   "title": "101 Dalmatiner",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "1066-die-schlacht-um-englands-thron": {
+   "title": "1066 – Die Schlacht um Englands Thron",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "11-22-63-der-anschlag": {
+   "title": "11.22.63 - Der Anschlag",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "110-hannover-im-visier-der-polizei": {
+   "title": "110 Hannover - Im Visier der Polizei",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "112-feuerwehr-im-einsatz": {
+   "title": "112: Feuerwehr im Einsatz",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "11eyes": {
+   "title": "11eyes",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "12-12-12": {
+   "title": "12 12 12",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "12-monkeys": {
+   "title": "12 Monkeys",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "12-oz-mouse": {
+   "title": "12 oz. Mouse",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "13-geboden": {
+   "title": "13 Geboden",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "1600-penn": {
+   "title": "1600 Penn",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "16bit-sensation-another-layer": {
+   "title": "16bit Sensation: Another Layer",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "18-allein-unter-maedchen": {
+   "title": "18 - Allein Unter Mädchen",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "180-byou-de-kimi-no-mimi-o-shiawase-ni-dekiru-ka": {
+   "title": "180 Byou de Kimi no Mimi o Shiawase ni Dekiru ka?",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "1806-die-nrnberg-saga": {
+   "title": "1806 - Die Nürnberg Saga",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "breaking-bad": {
+   "title": "Breaking Bad",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "better-call-saul": {
+   "title": "Better Call Saul",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "ozark": {
+   "title": "Ozark",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "mindhunter": {
+   "title": "Mindhunter",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "peaky-blinders-gangs-of-birmingham": {
+   "title": "Peaky Blinders – Gangs of Birmingham",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-blacklist": {
+   "title": "The Blacklist",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "lucifer": {
+   "title": "Lucifer",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "fargo": {
+   "title": "Fargo",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "true-detective": {
+   "title": "True Detective",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "mare-of-easttown": {
+   "title": "Mare of Easttown",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "you": {
+   "title": "You - Du wirst mich lieben",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "narcos": {
+   "title": "Narcos",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "snowfall": {
+   "title": "Snowfall",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "slow-horses-ein-fall-fr-jackson-lamb": {
+   "title": "Slow Horses - Ein Fall für Jackson Lamb",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-night-manager": {
+   "title": "The Night Manager",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "bodyguard": {
+   "title": "Bodyguard",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "reacher": {
+   "title": "Reacher",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "tatort": {
+   "title": "Tatort",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the_night_of_die_wahrheit_einer_nacht": {
+   "title": "The Night Of: Die Wahrheit einer Nacht",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "mr-mercedes": {
+   "title": "Mr. Mercedes",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "chernobyl": {
+   "title": "Chernobyl",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "stranger-things": {
+   "title": "Stranger Things",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "dark": {
+   "title": "Dark",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "from": {
+   "title": "From",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "fallout": {
+   "title": "Fallout",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "severance": {
+   "title": "Severance",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "westworld": {
+   "title": "Westworld",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "black-mirror": {
+   "title": "Black Mirror",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-witcher": {
+   "title": "The Witcher",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "house-of-the-dragon": {
+   "title": "House of the Dragon",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-last-of-us": {
+   "title": "The Last of Us",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "alice-in-borderland": {
+   "title": "Alice in Borderland",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "silo": {
+   "title": "Silo",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-expanse": {
+   "title": "The Expanse",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "foundation": {
+   "title": "Foundation",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "squid-game": {
+   "title": "Squid Game",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "attack-on-titan": {
+   "title": "Attack on Titan",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 17,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 18,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 19,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 20,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 21,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 22,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 23,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 24,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 25,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "wednesday": {
+   "title": "Wednesday",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-mandalorian": {
+   "title": "The Mandalorian",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "loki": {
+   "title": "Loki",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "wandavision": {
+   "title": "WandaVision",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "vikings": {
+   "title": "Vikings",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-100": {
+   "title": "The 100",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "vigil": {
+   "title": "Vigil",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "succession": {
+   "title": "Succession",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-bear": {
+   "title": "The Bear",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-crown": {
+   "title": "The Crown",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "wild-wild-country": {
+   "title": "Wild Wild Country",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "making-a-murderer": {
+   "title": "Making a Murderer",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "what-we-do-in-the-shadows": {
+   "title": "What We Do in the Shadows",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-good-place": {
+   "title": "The Good Place",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "abbott-elementary": {
+   "title": "Abbott Elementary",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "crash-landing-on-you": {
+   "title": "Crash Landing on You",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "queen-of-tears": {
+   "title": "Queen of Tears",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 14,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 15,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 16,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "american-horror-story-die-dunkle-seite-in-dir": {
+   "title": "American Horror Story",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "schitts-creek": {
+   "title": "Schitt’s Creek",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 11,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 12,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 13,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-lincoln-lawyer": {
+   "title": "The Lincoln Lawyer",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "tom-clancys-jack-ryan": {
+   "title": "Tom Clancy’s Jack Ryan",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "unser-planet-our-planet": {
+   "title": "Unser Planet",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "swat-exiles": {
+   "title": "S.W.A.T. Exiles",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "percy-jackson-die-serie": {
+   "title": "Percy Jackson: Die Serie",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "tulsa-king": {
+   "title": "Tulsa King",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "the-institute": {
+   "title": "Das Institut",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "nocturne": {
+   "title": "Nocturne",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
+    }
+   ]
+  },
+  "mobland": {
+   "title": "MobLand",
+   "episodes": [
+    {
+     "season": 1,
+     "num": 1,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 2,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 3,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 4,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 5,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 6,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 7,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 8,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 9,
+     "title": "",
+     "desc": ""
+    },
+    {
+     "season": 1,
+     "num": 10,
+     "title": "",
+     "desc": ""
     }
    ]
   }

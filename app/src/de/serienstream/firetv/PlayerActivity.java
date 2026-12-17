@@ -337,7 +337,7 @@ public class PlayerActivity extends Activity {
         btnSubs = controlButton(this, "CC");
         btnSubs.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                Util.toast(PlayerActivity.this, "Untertitel: DE (simuliert — im echten Build von serienstream)");
+                Util.toast(PlayerActivity.this, "Untertitel: im nativen Player nicht verfuegbar");
             }
         });
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(

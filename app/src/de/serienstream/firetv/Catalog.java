@@ -27,14 +27,19 @@ public final class Catalog {
         public final String slug;
         public final String title;
         public final String img;   // Asset-Pfad "img/xxx.jpg" oder null
+        public final String desc;  // Serien-Synopsis (Meta-Description, gescrapt) oder null
         public final String[] genres; // z. B. {"crime","thriller"} — steuert Themen-Reihen
         public Item(String slug, String title, String img) {
-            this(slug, title, img, null);
+            this(slug, title, img, null, null);
         }
         public Item(String slug, String title, String img, String[] genres) {
-            this.slug = slug; this.title = title; this.img = img; this.genres = genres;
+            this(slug, title, img, null, genres);
+        }
+        public Item(String slug, String title, String img, String desc, String[] genres) {
+            this.slug = slug; this.title = title; this.img = img; this.desc = desc; this.genres = genres;
         }
         public boolean hasImg() { return img != null && !img.isEmpty(); }
+        public boolean hasDesc() { return desc != null && !desc.isEmpty(); }
         public boolean hasGenre(String g) {
             if (genres == null) return false;
             for (String x : genres) if (x != null && x.equalsIgnoreCase(g)) return true;
@@ -82,6 +87,7 @@ public final class Catalog {
                 String slug = o.optString("slug", "");
                 String title = o.optString("title", "");
                 String img = o.optString("img", "");
+                String desc = o.optString("desc", "");
                 if (slug.isEmpty()) continue;
                 String[] genres = null;
                 JSONArray ga = o.optJSONArray("genres");
@@ -89,7 +95,8 @@ public final class Catalog {
                     genres = new String[ga.length()];
                     for (int gi = 0; gi < ga.length(); gi++) genres[gi] = ga.optString(gi, "");
                 }
-                Item it = new Item(slug, title, img.isEmpty() ? null : img, genres);
+                Item it = new Item(slug, title, img.isEmpty() ? null : img,
+                        desc.isEmpty() ? null : desc, genres);
                 items.add(it);
                 bySlug.put(slug, it);
                 if (it.hasImg()) featured.add(it);
@@ -193,9 +200,9 @@ public final class Catalog {
         List<Episode> out = new ArrayList<>();
         for (int i = 1; i <= n; i++) {
             long dur = 2200 + (Util.hash(it.slug + i) % 1600);
-            out.add(new Episode(1, i, "Folge " + i,
-                    "Diese Folge ist im Katalog-Snapshot simuliert — Titel und Beschreibung "
-                            + "werden im Live-Build von serienstream.to uebernommen.", dur));
+            // Leere Beschreibung: die Detailseite blendet die Zeile dann aus
+            // (kein Demo-Text mehr).
+            out.add(new Episode(1, i, "Folge " + i, "", dur));
         }
         return out;
     }
@@ -310,7 +317,9 @@ public final class Catalog {
 
     private static String cleanDesc(String d) {
         if (d == null) return "";
-        String x = d.replaceFirst("^Schaue .{5,90}? online an\\.\\s*", "");
+        String x = d.replaceFirst("^Schaue [^.]{5,140}? an\\.\\s*", "");
+        x = x.replaceFirst("^Schaue .{5,90}? online an\\.\\s*", "");
+        x = x.replaceFirst("^Alle Episoden [^.]{5,80}\\.\\s*", "");
         return x.trim();
     }
 }

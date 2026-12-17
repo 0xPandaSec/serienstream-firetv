@@ -114,6 +114,18 @@ public class DetailActivity extends Activity {
         meta.setPadding(0, Util.dp(this, 6), 0, 0);
         text.addView(meta);
 
+        // Serien-Synopsis (gescrapte Meta-Description), falls vorhanden
+        if (item.hasDesc()) {
+            TextView synopsis = new TextView(this);
+            synopsis.setText(item.desc);
+            synopsis.setTextColor(0xFFB3B3B3);
+            synopsis.setTextSize(14);
+            synopsis.setMaxLines(3);
+            synopsis.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            synopsis.setPadding(0, Util.dp(this, 8), Util.dp(this, 48), 0);
+            text.addView(synopsis);
+        }
+
         hero.addView(text);
         return hero;
     }
@@ -281,14 +293,18 @@ public class DetailActivity extends Activity {
         titleRow.addView(dur);
         info.addView(titleRow);
 
-        TextView d = new TextView(this);
-        d.setText(ep.desc);
-        d.setTextColor(0xFFCFCFCF);
-        d.setTextSize(13);
-        d.setMaxLines(2);
-        d.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        d.setPadding(0, Util.dp(this, 4), 0, 0);
-        info.addView(d);
+        // Beschreibung nur wenn vorhanden (leere Zeilen spare ich aus —
+        // synthetische Folgen haben keine Beschreibung mehr)
+        if (ep.desc != null && !ep.desc.isEmpty()) {
+            TextView d = new TextView(this);
+            d.setText(ep.desc);
+            d.setTextColor(0xFFCFCFCF);
+            d.setTextSize(13);
+            d.setMaxLines(2);
+            d.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            d.setPadding(0, Util.dp(this, 4), 0, 0);
+            info.addView(d);
+        }
 
         row.addView(info);
         applyTvFocus(row);
