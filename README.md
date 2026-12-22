@@ -149,6 +149,32 @@ und lehnt den Push-Benachrichtigungs-Prompt ab. Strg/⌘-Klick bleibt erlaubt
 Ergänzend netzwerkweit: die drei Popunder-Domains `llvpn.com`, `ueuee.com`,
 `adbmi.com` in die Pi-hole-Blockliste eintragen (Vorschlag in `pihole-blocklist.txt`).
 
+### Pi-hole-Status (Dez 2026, verifiziert)
+
+Die volle Liste (`pihole-blocklist.txt`, 27 Domains) läuft als Wildcard-Deny im
+Pi-hole (Docker auf `192.168.178.167`, Web-UI `:8080`): eingetragen per
+`pihole --wild <domains>` + `pihole reloaddns` — Subdomains werden mit erfasst.
+Upstream dort ist Cloudflare (`1.1.1.1`), CUII läuft über den Pi-hole nicht mit.
+**Nicht** blockieren (sonst stirbt das Video): `serienstream.to`, `voe.*`,
+`dood.*`, `allisonargueworker.com`. Deckung greift erst, wenn die Geräte den
+Pi-hole als DNS nutzen (Router-DHCP oder pro Gerät); Browser-DoH ausschalten.
+
+## Testumgebung
+
+Drei Bausteine, die alles abnehmen (alle lauffähig von diesem Repo):
+
+1. **Pi-hole:** `powershell -File tools/pihole-test.ps1` — fragt den Pi-hole an:
+   alle 27 Domains + Subdomain-Stichproben müssen blockiert sein
+   (0.0.0.0/NXDOMAIN), Serie + Player-Domains müssen auflösen.
+   Stand: 35 PASS / 0 FAIL.
+2. **Fire-TV-App:** `powershell -File tools/tv-smoke-test.ps1` — adb: Verbindung,
+   versionCode, Launcher-Start, Crash-Check (logcat), UI-Dump, TV-DNS-Ausgabe.
+3. **Userscript:** `node pc/test/server.js` →
+   `http://127.0.0.1:8765/test/test-popups.html` — 7 automatische Tests der
+   Logik gegen die echte Datei (window.open-Verankerung, Kill, Dialoge, Push,
+   Re-Assertion, Observer, _blank-Prevent) + manuelle Checks (Konsole `[SS]`,
+   Klick-Verhalten, echte Seite mit Tampermonkey).
+
 ## Neu bauen (nach Änderungen am Code)
 
 ```powershell
