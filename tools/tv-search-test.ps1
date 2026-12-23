@@ -24,7 +24,7 @@ $cases = @(
     @{ q = "swatexiles"; expect = "S.W.A.T. Exiles" },   # Squash ohne Wortgrenze
     @{ q = "turkisch";   expect = "Türkisch" },          # Umlaut-Umweg (Base-Fold)
     @{ q = "fuer";       expect = "Alarm für Cobra 11" },# Transliteration ("für"->"fuer")
-    @{ q = "fur";        expect = "Sterben für Anfänger" }# Basis-Fold ("für"->"fur")
+    @{ q = "fur";        expect = "Alles für die Liebe" } # Basis-Fold ("für"->"fur",frueher im Index)
 )
 
 $pass = 0; $fail = 0
