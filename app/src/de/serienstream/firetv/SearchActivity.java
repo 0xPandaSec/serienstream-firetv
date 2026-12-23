@@ -33,8 +33,12 @@ public class SearchActivity extends Activity {
             { "S", "T", "U", "V", "W", "X", "Y", "Z", "#" },
     };
 
+    /** Deep-Link: --es query "swat" fuellt das Feld und sucht sofort. */
+    public static final String EXTRA_QUERY = "query";
+
     private Catalog catalog;
     private LinearLayout resultsBox;
+    private EditText searchInput;
     private String selectedLetter = null;
     private TextView[] chipViews = null;
 
@@ -48,6 +52,11 @@ public class SearchActivity extends Activity {
             first.post(new Runnable() {
                 @Override public void run() { first.requestFocus(); }
             });
+        }
+        // Deep-Link/Test: Text setzen loest den TextWatcher -> Trefferliste
+        String q0 = getIntent() != null ? getIntent().getStringExtra(EXTRA_QUERY) : null;
+        if (q0 != null && !q0.trim().isEmpty() && searchInput != null) {
+            searchInput.setText(q0.trim());
         }
     }
 
@@ -76,6 +85,7 @@ public class SearchActivity extends Activity {
         input.setHintTextColor(0xFF777777);
         input.setTextSize(16);
         input.setSingleLine(true);
+        searchInput = input;
         input.setPadding(Util.dp(this, 16), Util.dp(this, 10), Util.dp(this, 16), Util.dp(this, 10));
         input.setBackgroundColor(0xFF232323);
         LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(

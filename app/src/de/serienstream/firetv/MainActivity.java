@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
     /** Öffentliches GitHub-Repo für den Update-Check (Releases mit APK). */
     private static final String GITHUB_REPO = "0xPandaSec/serienstream-firetv";
     /** Installierte Version – muss zu android:versionCode im Manifest passen. */
-    private static final int CURRENT_VERSION_CODE = 7;
+    private static final int CURRENT_VERSION_CODE = 15;
 
     /** Eingebaute Blockliste (Domains, Subdomains werden automatisch mit erfasst). */
     private static final List<String> BUILTIN_BLOCKED = Arrays.asList(

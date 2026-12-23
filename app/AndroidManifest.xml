@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="de.serienstream.firetv"
-    android:versionCode="14"
+    android:versionCode="15"
     android:versionName="2.5">
 
     <uses-sdk
@@ -74,7 +74,7 @@
         <!-- TV-Suche: Buchstaben-Chips + Trefferliste (ohne Tippen-Zwang) -->
         <activity
             android:name=".SearchActivity"
-            android:exported="false"
+            android:exported="true"
             android:screenOrientation="sensorLandscape"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|smallestScreenSize|uiMode|density|touchscreen|navigation|keyboard"
             android:windowSoftInputMode="adjustResize" />

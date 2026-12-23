@@ -236,18 +236,141 @@ public final class Catalog {
         }
     }
 
-    /** Volltextsuche (Case-Insensitiv) ueber echte Items + 11k-Such-Index. */
-    public List<Item> search(String qLower) {
+    /**
+     * Volltextsuche (UNSCHARF) ueber echte Items + 11k-Such-Index.
+     * Punktuation/Umlaute sind egal ("swat" findet "S.W.A.T. Exiles",
+     * "turkisch" findet "Türkisch fuer Anfänger"), Wortanfaenge reichen,
+     * Squash-Treffer ("swatexiles") und Slug-Tokens zaehlen auch.
+     * Rangordnung: exakter Titel > Wortanfang > Squash-Contains > Slug.
+     */
+    public List<Item> search(String q) {
+        String qn = normSearch(q);        // "S.W.A.T. exiles" -> "swat exiles"
+        String qs = qn.replace(" ", "");  // Squash-Variante (ohne Wortgrenzen)
+        if (qs.isEmpty()) return new ArrayList<>();
+        String[] qt = qn.split(" ");
+        List<Item> exact = new ArrayList<>();
+        List<Item> token = new ArrayList<>();
+        List<Item> squash = new ArrayList<>();
+        List<Item> slugHit = new ArrayList<>();
+        for (Item it : items) searchHit(it, qt, qs, exact, token, squash, slugHit);
+        for (Item it : searchEntries) searchHit(it, qt, qs, exact, token, squash, slugHit);
         List<Item> out = new ArrayList<>();
-        for (Item it : items) {
-            if (out.size() >= 30) return out;
-            if (it.title.toLowerCase().contains(qLower)) out.add(it);
-        }
-        for (Item it : searchEntries) {
-            if (out.size() >= 30) break;
-            if (it.title.toLowerCase().contains(qLower)) out.add(it);
-        }
+        appendCapped(out, exact, 30);
+        appendCapped(out, token, 30);
+        appendCapped(out, squash, 30);
+        appendCapped(out, slugHit, 30);
+        if (out.size() > 30) out = new ArrayList<>(out.subList(0, 30));
         return out;
+    }
+
+    /** Ein Item in die appropriate Rang-Stufen einordnen. */
+    private static void searchHit(Item it, String[] qt, String qs,
+                                  List<Item> exact, List<Item> token,
+                                  List<Item> squash, List<Item> slugHit) {
+        // Beide Umlaut-Faltungen: Basis ("für"->"fur") UND Transliteration
+        // ("für"->"fuer") — so findet "fuer" UND "fur" beide Schreibweisen.
+        String tn = normSearch(it.title);
+        String tnT = normSearchT(it.title);
+        String qJoin = String.join(" ", qt);
+        if (tn.equals(qs) || tnT.equals(qs) || tn.equals(qJoin) || tnT.equals(qJoin)) {
+            exact.add(it);
+            return;
+        }
+        String[] tt = tn.split(" ");
+        String[] ttT = tnT.split(" ");
+        boolean allTokens = true;
+        for (String q : qt) {
+            if (!tokHit(tt, q) && !tokHit(ttT, q)) { allTokens = false; break; }
+        }
+        if (allTokens) { token.add(it); return; }
+        if (tn.replace(" ", "").contains(qs) || tnT.replace(" ", "").contains(qs)) {
+            squash.add(it);
+            return;
+        }
+        // Letzter Zug: Slug-Tokens ("swat-exiles" -> swat, exiles),
+        // jeweils in beiden Faltungen (Slugs sind mal ue-, mal u-varianten).
+        boolean slugAll = true;
+        for (String q : qt) {
+            boolean hit = false;
+            for (String s : it.slug.split("-")) {
+                if (candHit(s, q)) { hit = true; break; }
+            }
+            if (!hit) { slugAll = false; break; }
+        }
+        if (slugAll) slugHit.add(it);
+    }
+
+    /** Gleichstand / Wortanfang / kurze Query darf vorangestellt sein. */
+    private static boolean tokHit(String[] tt, String q) {
+        for (String t : tt) {
+            if (t.equals(q) || t.startsWith(q)
+                    || (q.length() >= 4 && q.startsWith(t))) return true;
+        }
+        return false;
+    }
+
+    /** Slug-Token in allen Faltungen gegen die Query pruefen. */
+    private static boolean candHit(String s, String q) {
+        String b = normSearch(s);
+        String t = normSearchT(s);
+        return s.equals(q) || s.startsWith(q)
+                || b.equals(q) || b.startsWith(q)
+                || t.equals(q) || t.startsWith(q)
+                || (q.length() >= 4 && q.startsWith(t));
+    }
+
+    private static void appendCapped(List<Item> out, List<Item> src, int cap) {
+        for (Item it : src) {
+            if (out.size() >= cap) return;
+            out.add(it);
+        }
+    }
+
+    /**
+     * Such-Normalisierung: Kleinbuchstaben, Umlaute auf Basis折alten
+     * (ä->a, ö->o, ü->u, ß->ss — Remote hat keine Umlaut-Tasten),
+     * Punktuation ENTFAELLT ohne Leerzeichen ("S.W.A.T." -> "swat"),
+     * echte Leerzeichen bleiben als Wortgrenzen, Mehrfach-Spaces kollabieren.
+     */
+    private static String normSearch(String s) {
+        return stripSearchChars(foldBase(s));
+    }
+
+    /** Transliterations-Faltung: ü->ue, ö->oe, ä->ae, ß->ss (zweite Variante). */
+    private static String normSearchT(String s) {
+        return stripSearchChars(foldTranslit(s));
+    }
+
+    private static String foldBase(String s) {
+        return s.toLowerCase()
+                .replace("ä", "a").replace("ö", "o").replace("ü", "u")
+                .replace("ß", "ss").replace("é", "e").replace("è", "e")
+                .replace("à", "a").replace("ù", "u").replace("ç", "c")
+                .replace("ñ", "n").replace("á", "a").replace("â", "a");
+    }
+
+    private static String foldTranslit(String s) {
+        return s.toLowerCase()
+                .replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
+                .replace("ß", "ss").replace("é", "e").replace("è", "e")
+                .replace("à", "a").replace("ù", "u").replace("ç", "c")
+                .replace("ñ", "n").replace("á", "a").replace("â", "a");
+    }
+
+    /** PunktuationEntfernen (ohne Leerzeichen zu setzen), Space-Kollabierung. */
+    private static String stripSearchChars(String r) {
+        StringBuilder sb = new StringBuilder();
+        boolean pendingSpace = false;
+        for (int i = 0; i < r.length(); i++) {
+            char c = r.charAt(i);
+            if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) {
+                if (pendingSpace && sb.length() > 0) { sb.append(' '); pendingSpace = false; }
+                sb.append(c);
+            } else if (c == ' ') {
+                pendingSpace = true;   // Wortgrenze bleibt
+            } // sonst (Punktuation/Symbole): einfach weg
+        }
+        return sb.toString();
     }
 
     /** Titel, die mit dem Buchstaben anfangen (max. n). "#" = Nicht-A-Z. */
