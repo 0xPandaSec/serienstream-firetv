@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="de.serienstream.firetv"
-    android:versionCode="15"
+    android:versionCode="16"
     android:versionName="2.5">
 
     <uses-sdk
@@ -69,6 +69,14 @@
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|smallestScreenSize|uiMode|density|touchscreen|navigation|keyboard"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Konto-Anmeldung (Sync gesehene Episoden + Wunschliste, v16) -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|uiMode|density|touchscreen|navigation|keyboard"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- TV-Suche: Buchstaben-Chips + Trefferliste (ohne Tippen-Zwang) -->

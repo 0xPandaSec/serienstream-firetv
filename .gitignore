@@ -1,3 +1,2 @@
-build/
-*.log
-vorschau/clone/
+# Login-Credentials fuer den TV-Handoff (tools/tv-login.ps1) — NIEMALS commiten
+tools/credentials.local.txt

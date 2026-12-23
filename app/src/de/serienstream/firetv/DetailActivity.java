@@ -16,8 +16,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Netflix-Aehnliche Detailseite: Backdrop-Hero, Meta, Beschreibung,
@@ -32,6 +34,8 @@ public class DetailActivity extends Activity {
     private Catalog catalog;
     private SharedPreferences prefs;
     private LinearLayout episodeBox;
+    /** Konto-Seen-Status (season-ep -> true), async von der Serien-Seite. */
+    private Map<String, Boolean> siteSeen = new HashMap<>();
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,6 +44,7 @@ public class DetailActivity extends Activity {
         String slug = getIntent().getStringExtra(EXTRA_SLUG);
         item = catalog.bySlug(slug == null ? "" : slug);
         buildUi();
+        refreshSiteSeen();
     }
 
     private void buildUi() {
@@ -279,8 +284,10 @@ public class DetailActivity extends Activity {
         LinearLayout titleRow = new LinearLayout(this);
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         TextView t = new TextView(this);
-        t.setText(ep.title);
-        t.setTextColor(0xFFF5F5F5);
+        Boolean seen = siteSeen.get(ep.season + "-" + ep.num);
+        boolean isSeen = seen != null && seen;
+        t.setText(isSeen ? "✅  " + ep.title : ep.title);
+        t.setTextColor(isSeen ? 0xFF8C8C8C : 0xFFF5F5F5);
         t.setTextSize(15);
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -320,6 +327,27 @@ public class DetailActivity extends Activity {
         return row;
     }
 
+    /** Konto-Seen-Status (gesehene Episoden vom PC) asynchron nachladen. */
+    private void refreshSiteSeen() {
+        final Account acc = Account.get(this);
+        if (!acc.isLoggedIn()) return;
+        acc.fetchSeriesAsync(item.slug, new Account.Callback() {
+            @Override public void onResult(boolean ok, String msg) {
+                Map<String, Account.EpInfo> m = acc.cachedEpisodes(item.slug);
+                if (m == null) return;
+                Map<String, Boolean> seen = new HashMap<>();
+                for (Map.Entry<String, Account.EpInfo> e : m.entrySet())
+                    seen.put(e.getKey(), e.getValue().seen);
+                siteSeen = seen;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        if (!isFinishing()) fillEpisodes();
+                    }
+                });
+            }
+        });
+    }
+
     private String posKeyStr(int epNum) {
         return "pos_" + item.slug + "_" + 1 + "_" + epNum;
     }
@@ -340,6 +368,8 @@ public class DetailActivity extends Activity {
     private void playFirstUnwatched() {
         List<Catalog.Episode> eps = catalog.episodesFor(item);
         for (Catalog.Episode ep : eps) {
+            Boolean seen = siteSeen.get(ep.season + "-" + ep.num);
+            if (seen != null && seen) continue;  // kontoseitig schon gesehen
             long pos = prefs.getLong(posKeyStr(ep.num), 0);
             if (pos <= 30_000 || pos >= ep.durSec * 1000 - 30_000) { openPlayer(ep); return; }
         }

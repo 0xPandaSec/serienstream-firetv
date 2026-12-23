@@ -36,7 +36,7 @@ import java.util.Set;
 public class BrowseActivity extends Activity {
 
     private static final String TAG = "SerienStream";
-    private static final int CURRENT_VERSION_CODE = 15;
+    private static final int CURRENT_VERSION_CODE = 16;
 
     private Catalog catalog;
     private SharedPreferences prefs;
@@ -125,6 +125,9 @@ public class BrowseActivity extends Activity {
             @Override public void run() { openSearch(); } });
         addNav(nav, "Meine Liste", new Runnable() {
             @Override public void run() { rebuildRows(); Util.toast(BrowseActivity.this, "Meine Liste aktualisiert"); } });
+        addNav(nav, "Konto", new Runnable() {
+            @Override public void run() {
+                startActivity(new Intent(BrowseActivity.this, LoginActivity.class)); } });
         addNav(nav, "Optionen", new Runnable() {
             @Override public void run() {
                 startActivity(new Intent(BrowseActivity.this, OptionsActivity.class)); } });
@@ -185,6 +188,29 @@ public class BrowseActivity extends Activity {
             addEmptyHint("In der Detailseite mit „＋ Meine Liste“ füllen.");
         } else {
             addRowWithOpeners(itemsToCards(my, null, 0), null);
+        }
+
+        // Konto-Wunschliste (serienstream.to /api/collections/my), async
+        Account acc = Account.get(this);
+        if (acc.isLoggedIn()) {
+            addSectionTitle("Wunschliste (Konto)");
+            List<Catalog.Item> wish = acc.wishlistCached();
+            if (wish == null) {
+                addEmptyHint("Wird geladen…");
+                acc.fetchWishlistAsync(new Account.WishlistCallback() {
+                    @Override public void onResult(List<Catalog.Item> items) {
+                        runOnUiThread(new Runnable() {
+                            @Override public void run() {
+                                if (!isFinishing()) rebuildRows();
+                            }
+                        });
+                    }
+                });
+            } else if (wish.isEmpty()) {
+                addEmptyHint("Konto-Wunschliste ist leer.");
+            } else {
+                addRowWithOpeners(itemsToCards(wish, null, 0), null);
+            }
         }
 
         // "Beliebt bei dir": echte Serien (mit Genre/Poster), deterministische Auswahl

@@ -74,6 +74,7 @@ public class PlayerActivity extends Activity {
     private boolean playerReady = false;
     private boolean playing = false;
     private boolean userPaused = false;
+    private boolean seenMarkedThisEp = false;
     private long durationMs = 0;
 
     private AudioManager audioManager;
@@ -96,6 +97,11 @@ public class PlayerActivity extends Activity {
                 }
                 timeLabel.setText(Util.fmtDur(pos / 1000) + " / " + Util.fmtDur(durationMs / 1000));
                 updateSkipIntro(pos);
+                if (!seenMarkedThisEp && durationMs > 0 && pos > durationMs * 0.9) {
+                    seenMarkedThisEp = true;
+                    try { Account.get(PlayerActivity.this).markSeen(slug, season, ep); }
+                    catch (Throwable ignored) { }
+                }
                 long now = SystemClock.uptimeMillis();
                 if (now - lastPosLog > 10_000) {
                     lastPosLog = now;
@@ -523,6 +529,7 @@ public class PlayerActivity extends Activity {
         playerReady = false;
         playing = false;
         userPaused = false;
+        seenMarkedThisEp = false;
         durationMs = 0;
         releasePlayer();
         ui.removeCallbacks(progressRunnable);
@@ -702,6 +709,7 @@ public class PlayerActivity extends Activity {
         Log.i(TAG, "Player: Folge zu Ende");
         playing = false;
         prefs.edit().remove(posKey()).remove(posTimeKey()).commit();
+        try { Account.get(this).markSeen(slug, season, ep); } catch (Throwable ignored) { }
         ui.removeCallbacks(progressRunnable);
         ui.removeCallbacks(saveRunnable);
         bufferingBadge.setVisibility(View.GONE);
